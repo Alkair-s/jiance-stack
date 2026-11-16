@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 - 2026-11-17
+
+Stage 1 validated end to end. No skill changes.
+
+- Checked: install from the marketplace, router injection at session start, the brainstorming visual companion
+  (scripted and in a browser), the full script and validation suite.
+- Eval re-run at three runs per case; results and open follow-ups are in `docs/PROGRESS.md`.
+- Repo instructions for Claude Code in `.claude/CLAUDE.md` and the eval guide in `docs/EVALS.md`.
+
 ## 0.1.0 - 2026-10-24
 
 Stage 1: the existing-project area and the core general skills.

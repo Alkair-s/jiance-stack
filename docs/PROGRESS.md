@@ -40,8 +40,16 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
       Unverified:" rule into the router, or make it more prominent in the skill; re-measure at `--runs 3`.
 - [ ] `router-change-request`: 0 vs 0. With the plugin, `change-request` fires every time, but the agent loads
       `onboard-project` and `testing` and starts a test without asking about intent, then hits `max_turns: 6`.
-      Decide whether a clear one-line request should get an intent question (if not, the criterion is wrong
-      and must be fixed and both arms re-run); 6 turns is also tight for three skill loads.
+      **Decided 2026-11-17: the behaviour is wrong, not the case.** The router says "a small flag or fix gets
+      the one question that matters most" unless the request settles the intent, and "add a `--dry-run` flag"
+      leaves open what a dry run prints or checks. The criterion matches the rule, so it stays (EVALS.md: edit a
+      grader only when it is wrong). To do: make the intent question happen before `onboard-project` and
+      `testing` take over (router or `change-request` step order), then re-run both arms at `--runs 3`.
+
+### Validation release (v0.2.0, 2026-11-17)
+
+- [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
+      added and released (owner's decision).
 
 ### Stage 2: new projects (not started)
 
@@ -129,6 +137,8 @@ Rulings made while building (each can be revisited):
   - Evals at `--runs 3`, plugin arm vs no-plugin baseline: `change-request-fix` 0.83 vs 0 (gain; 2 of 3 pass,
     test before fix in all 3 runs); `helper-gate-new` 1 vs 1 (regression guard, skill never fired);
     `router-change-request` 0 vs 0 (see the follow-ups above). Estimated plan usage about 5 USD.
+  - Released as v0.2.0 (manifests, README and CHANGELOG bumped). Next session: the two eval follow-ups, then
+    the stage-2 plan.
 
 - 2026-10-25: Added `.claude/CLAUDE.md` (repo rules for future sessions: credit format and pins, adaptation
   rules, encoding, models, commands) and `docs/EVALS.md` (how to write and run eval cases, Windows limits,

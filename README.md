@@ -7,8 +7,8 @@ default engineering principles. It is adapted from superpowers and pstack, and i
 
 ## Status
 
-Stage 1 is version 0.1.0: the existing-project area and the core general skills. Stage 2, the new-project
-area, is planned.
+The current version is 0.2.0: stage 1, the existing-project area and the core general skills, first released as
+0.1.0 and validated end to end in 0.2.0. Stage 2, the new-project area, is planned.
 
 ## What is in it
 
