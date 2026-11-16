@@ -26,14 +26,22 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 
 **Open checks for stage 1:**
 
-- [ ] Owner: local install check. In Claude Code run `/plugin marketplace add Alkair-s/jiance-stack`, then
-      `/plugin install jiance-stack@jiance-stack`, start a new session, and confirm the router text is injected and
-      `/jiance-stack:teach` is listed. Disable superpowers first (the hook warns if it is still installed).
-- [ ] Re-run the unstable eval cases at `--runs 3` after the usage limit resets (see the log below):
-      `change-request-fix`, `helper-gate-new`, `router-change-request`.
-- [ ] Run the brainstorming visual companion once on a machine with Node.js (`skills/brainstorming/scripts/`);
-      it was edited but never executed.
-- [ ] Create a GitHub Release for `v0.1.0` (optional; the tag exists).
+- [x] Owner: local install check from the marketplace; `/jiance-stack:teach` listed; router injected in a new
+      session (2026-11-17, see the log).
+- [x] Re-run the unstable eval cases at `--runs 3`: done 2026-11-17. Two follow-ups are open below.
+- [x] Run the brainstorming visual companion on a machine with Node.js: scripted check and an interactive
+      browser trial both pass (2026-11-17).
+- [x] GitHub Release `v0.1.0: stage 1` published (2026-11-17).
+
+**Follow-ups from the 2026-11-17 eval re-run (owner decision before any skill change):**
+
+- [ ] `change-request-fix`: improved, still flaky (0.83 vs 0). One run in three opened its reply with "I've
+      changed ..." before saying it was untested, instead of "Unverified:". Options: move the "open with
+      Unverified:" rule into the router, or make it more prominent in the skill; re-measure at `--runs 3`.
+- [ ] `router-change-request`: 0 vs 0. With the plugin, `change-request` fires every time, but the agent loads
+      `onboard-project` and `testing` and starts a test without asking about intent, then hits `max_turns: 6`.
+      Decide whether a clear one-line request should get an intent question (if not, the criterion is wrong
+      and must be fixed and both arms re-run); 6 turns is also tight for three skill loads.
 
 ### Stage 2: new projects (not started)
 
@@ -65,8 +73,11 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - `scripts/validate-skills.sh` checks only the credit-line prefix and one-line descriptions.
 - `scripts/check-encoding.sh`: a tracked file deleted locally reports `read-error`; the explicit-directory branch
   does not use `-z`; files with NUL bytes are skipped as binary.
-- `how-walkthrough`, `onboard-structured` and `helper-gate-private` pass without the plugin too: they guard
-  against regressions, they do not show a gain.
+- `how-walkthrough`, `onboard-structured`, `helper-gate-private` and `helper-gate-new` pass without the plugin
+  too: they guard against regressions, they do not show a gain. In `helper-gate-new` the gate skill never fired
+  (0 of 3); the agent reused the existing helper without it.
+- `costUsd` in eval results is an API-price estimate of plan usage, not a charge. Run evals only on the owner's
+  subscription login (`claude auth status` shows `claude.ai`), never with an API key.
 - No eval covers: remembering a declined structure offer (the eval sandbox blocks the memory folder),
   `setup-structure` itself, the `why` MCP sources, the shell path of `blast-radius`.
 
@@ -101,6 +112,23 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **Stage 1 validated.** Re-checked on `main`: `bash tests/run.sh`, `scripts/validate-skills.sh
+  skills`, `scripts/check-encoding.sh` and `claude plugin validate --strict .` all exit 0; no `superpowers:`
+  references left.
+  - Install: the owner installed from the marketplace (`/plugin marketplace add`, `/plugin install`);
+    `/jiance-stack:teach` is listed.
+  - Router injection: the installed hook prints valid SessionStart JSON with the full router; a headless
+    `claude -p --include-hook-events` session shows the `SessionStart:startup` hook response and the model
+    names `jiance-stack:using-jiance`; the owner confirmed the same in a new interactive session. The
+    superpowers warning also showed: a disabled synced copy is on disk, which the warning text covers.
+  - Visual companion (Node 26): key gate (403 without key, WebSocket rejected without key), newest screen
+    served, click recorded in `state/events`, events cleared on a new screen, clean stop. Then an
+    interactive trial in the owner's browser: two screens, auto-reload, both clicks matched the owner's replies.
+  - GitHub Release `v0.1.0: stage 1` published.
+  - Evals at `--runs 3`, plugin arm vs no-plugin baseline: `change-request-fix` 0.83 vs 0 (gain; 2 of 3 pass,
+    test before fix in all 3 runs); `helper-gate-new` 1 vs 1 (regression guard, skill never fired);
+    `router-change-request` 0 vs 0 (see the follow-ups above). Estimated plan usage about 5 USD.
 
 - 2026-10-25: Added `.claude/CLAUDE.md` (repo rules for future sessions: credit format and pins, adaptation
   rules, encoding, models, commands) and `docs/EVALS.md` (how to write and run eval cases, Windows limits,
