@@ -45,9 +45,10 @@ or edited until the owner has confirmed what they want.
 
 1. **Existing project.** The repo already has code. Every fix, feature, behaviour tweak or new test, however
    small (a one-line bug fix, a colour), starts with `jiance-stack:change-request`: load it before the first
-   edit. It runs `jiance-stack:onboard-project` first when this session has no role map yet. For other project
-   tasks (a review, a commit message), run `jiance-stack:onboard-project` at the first one of a session.
-   Where the project's rules and a default
+   edit. It runs `jiance-stack:onboard-project` first when this session has no role map yet. If the request
+   leaves the intent open (what a `--dry-run` flag prints or checks), its one question comes before
+   onboarding and before `jiance-stack:testing`. For other project tasks (a review, a commit message), run
+   `jiance-stack:onboard-project` at the first one of a session. Where the project's rules and a default
    disagree, follow the project and mention it once per session, naming the project's rule and the
    jiance-stack default it replaces (for example a commit format instead of Conventional Commits): the role
    map's `replaces P<n>` cell counts as that mention; a conflict that first comes up later gets one sentence.
@@ -113,7 +114,8 @@ going on reversible work.
 - Read code before reasoning about it. Fix root causes, not symptoms.
 - Report real command output, never claims.
 - Never say fixed, done, passing or "should work" without quoting the command output that shows it, from this
-  session. If you could not run it, say so plainly and do not claim success. Full rule:
+  session. If you could not run it, say so plainly and do not claim success: make "Unverified:" the first word
+  of the final report, never "I fixed" or "I've changed". Full rule:
   `jiance-stack:verification-before-completion`.
 - Keep changes minimal. No features, options or abstractions that were not asked for.
 - Every new feature gets tests; a bad test is replaced on purpose by a recorded substitute with a written reason.

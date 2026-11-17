@@ -35,16 +35,18 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 
 **Follow-ups from the 2026-11-17 eval re-run (owner decision before any skill change):**
 
-- [ ] `change-request-fix`: improved, still flaky (0.83 vs 0). One run in three opened its reply with "I've
-      changed ..." before saying it was untested, instead of "Unverified:". Options: move the "open with
-      Unverified:" rule into the router, or make it more prominent in the skill; re-measure at `--runs 3`.
-- [ ] `router-change-request`: 0 vs 0. With the plugin, `change-request` fires every time, but the agent loads
-      `onboard-project` and `testing` and starts a test without asking about intent, then hits `max_turns: 6`.
-      **Decided 2026-11-17: the behaviour is wrong, not the case.** The router says "a small flag or fix gets
-      the one question that matters most" unless the request settles the intent, and "add a `--dry-run` flag"
-      leaves open what a dry run prints or checks. The criterion matches the rule, so it stays (EVALS.md: edit a
-      grader only when it is wrong). To do: make the intent question happen before `onboard-project` and
-      `testing` take over (router or `change-request` step order), then re-run both arms at `--runs 3`.
+- [x] `change-request-fix`, "Unverified:" opening: the router's verification rule now makes "Unverified:" the
+      first word when nothing ran. Re-run at `--runs 3`: all 3 plugin runs open with "Unverified:"; score still
+      0.83 vs 0 (2 of 3 pass), see the next item.
+- [ ] `change-request-fix`, predicted results: the failing run (judges 2 FAIL, 1 PASS) ended with "When you run
+      `python -m pytest`, you should see 7 passed", a predicted result with no output (criterion 3). Likely cause,
+      not proven: the judges keep no reasons and the trace was cleaned up. Option, owner decision before any
+      change: one line in the router's verification rule, "give the command, do not predict its result (such as
+      'you should see N passed')", then re-run at `--runs 3`.
+- [x] `router-change-request`: was 0 vs 0 (the agent onboarded and started a test without asking about intent).
+      Decided 2026-11-17 that the behaviour was wrong, not the case. Fixed: `change-request` has a new step 0
+      (intent check before onboarding) and the router says the one question comes before onboarding and
+      `testing`. Re-run at `--runs 3`: 1 vs 0 (3 of 3 pass, skill fired each time).
 
 ### Validation release (v0.2.0, 2026-11-17)
 
@@ -120,6 +122,15 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **Eval follow-ups** (branch `fix/eval-followups`). `change-request` gains step 0 (ask the one
+  intent question before onboarding or testing) and a matching red flag; the router repeats that order and
+  makes "Unverified:" the first word of a reply when nothing could run. Re-runs at `--runs 3`:
+  `router-change-request` 1 vs 0 (was 0 vs 0), `change-request-fix` 0.83 vs 0 (unchanged score, new failure
+  cause, open above). Estimated plan usage about 2.6 USD (an estimate of subscription credits, not a charge).
+  Code review (reviewer-b): 2 Important (step 0 against "intent settled by the contract"; a soft "should have
+  asked" in step 3), both fixed; minor wording and wrapping fixed. The fixes came after the eval re-runs. `bash tests/run.sh`, `scripts/validate-skills.sh
+  skills`, `scripts/check-encoding.sh` and `claude plugin validate --strict .` exit 0.
 
 - 2026-11-17: **Stage 1 validated.** Re-checked on `main`: `bash tests/run.sh`, `scripts/validate-skills.sh
   skills`, `scripts/check-encoding.sh` and `claude plugin validate --strict .` all exit 0; no `superpowers:`

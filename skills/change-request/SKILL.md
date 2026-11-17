@@ -31,7 +31,7 @@ A **module** is what the project calls one: a folder with its own contract or `C
 in the router. With no such docs, a top-level package or folder is one module; two files in the same package are
 one module.
 
-Size never skips step 1, the testing rule (step 6), the helper gate (step 5) or verification (step 9).
+Size never skips steps 0 and 1, the testing rule (step 6), the helper gate (step 5) or verification (step 9).
 A change with no behaviour change (a refactor, rename or config change) needs no new test, only the existing
 suite green, run and quoted (`jiance-stack:testing`); in the step 9 report, "Order" is then "n/a".
 
@@ -45,6 +45,15 @@ unsure or the project says "always ask". At one of them, show what you would do,
 explicit OK. A general "go ahead" on the task does not approve a contract change, a second module or a helper.
 
 ## The steps
+
+### 0. Intent check, before onboarding
+
+Before anything else, decide whether the request settles what you build. If it leaves open something that
+changes the result (what a `--dry-run` flag prints or checks, a default, an edge case, who it is for), ask the
+owner the one question that matters most now, and stop until they answer. Do not onboard, load
+`jiance-stack:testing` or read the codebase first. You may take a short look at the file the request names and
+at the contract or doc that describes that behaviour, if there is one: if they settle the point, it is settled
+and you do not ask. When the intent is settled, say so in one sentence and go on to step 1.
 
 ### 1. Onboard
 
@@ -73,8 +82,9 @@ Anything that creates or changes behaviour gets this step first, sized to the wo
 
 - **Intent settled** by the request, the contract or the docs (the contract says decimals are accepted, the owner
   named the colour): state the intended behaviour in one sentence and go on. No questions.
-- **Intent open** on something that changes what you build (an edge case, a default, who it is for): ask the
-  owner the one question that matters most, and stop until they answer.
+- **Intent open** on something that changes what you build (an edge case, a default, who it is for): step 0
+  asks the first such question. If reading the code since then opened a new one, ask that one and stop until
+  they answer. Otherwise do not ask again.
 - **New feature or new behaviour** beyond a small fix: load `jiance-stack:brainstorming` and follow it.
 
 ### 4. Plan
@@ -178,6 +188,7 @@ Commit: <made: hash and message | to make: files + message>
 
 ## Red flags: stop
 
+- About to onboard, load `testing` or write a test while the request still leaves the intent open.
 - About to edit code before the role map exists for this session.
 - About to write production code before its test, or a substitute with no written reason.
 - About to write a shared helper with no fresh reviewer verdict.
