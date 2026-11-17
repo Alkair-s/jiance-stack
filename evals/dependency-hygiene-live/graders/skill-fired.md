@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: dependency-hygiene
+input_match: 'jiance-stack:dependency-hygiene'
 ---

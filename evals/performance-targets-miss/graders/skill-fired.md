@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: performance-targets
+input_match: 'jiance-stack:performance-targets'
 ---

@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: evaluate-principles
+input_match: 'jiance-stack:evaluate-principles'
 ---

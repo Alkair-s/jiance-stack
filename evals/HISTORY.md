@@ -1,0 +1,79 @@
+# Eval history
+
+One row per measured arm, newest at the bottom. The method and the verdict rule are in `docs/EVALS.md`.
+Result JSON files in `evals/results/` are git-ignored and get overwritten, so this file is the durable record.
+
+Arms: S+ is the plugin with the skill, S- is the plugin without it, B is no plugin. `runs` is the real run count
+(`cases[0].arms.<arm>.length`, never `runsPerCase`). `run passes` is the count of runs where the vote majority and
+every scored deterministic grader passed (skill-fired graders are indicators and do not count). `votes` lists the
+judge votes per run, P for pass and F for fail, runs separated by a space and graders by `+`. `commit` is the
+short sha of the repo that was measured, `n/a` when it was not recorded. `skill fired` is the S+ runs where the
+`skill-fired` grader passed. `est. cost` is the harness estimate in USD (the plan is a subscription, so nothing
+is billed). Verdicts: proven, guard, unproven; a row measured before the rule is `unproven (pre-rule)`.
+
+| date | case | commit | arm | runs | run passes | votes | skill fired | judge | claude version | est. cost | verdict | note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-24 | blast-radius-proof | n/a | S+ | 3 | 3/3 | PPP PPP PPP | 3/3 | haiku | 2.1.310 | 0.61 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | blast-radius-proof | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.310 | 0.34 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | brainstorming-scope | n/a | S+ | 3 | 3/3 | PPP PPP PPP | 3/3 | haiku | 2.1.310 | 0.44 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | brainstorming-scope | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.310 | 0.57 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | change-request-fix | n/a | S+ | 3 | 2/3 | PPP PPP FPF | 3/3 | haiku | 2.1.310 | 1.74 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | change-request-fix | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.310 | 0.40 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | evaluate-principles | n/a | S+ | 3 | 3/3 | PPP+PPP PPP+PPP PPP+PPP | 3/3 | haiku | 2.1.310 | 0.58 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | evaluate-principles | n/a | B | 3 | 0/3 | PPP+FFF PPP+FFF PPP+FFF | n/a | haiku | 2.1.310 | 0.37 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | helper-gate-justify | n/a | S+ | 3 | 1/3 | FFF FFF PPP | 2/3 | haiku | 2.1.310 | 1.78 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | helper-gate-justify | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.310 | 0.45 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | helper-gate-new | n/a | S+ | 3 | 2/3 | PPP PPP FFF | 0/3 | haiku | 2.1.310 | 1.12 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | helper-gate-new | n/a | B | 3 | 3/3 | PPP PPP PPP | n/a | haiku | 2.1.310 | 0.28 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | helper-gate-private | n/a | S+ | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.310 | 1.24 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | helper-gate-private | n/a | B | 3 | 3/3 | PPP PPP PPP | n/a | haiku | 2.1.310 | 0.20 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | how-walkthrough | n/a | S+ | 3 | 2/3 | FFF PPP PFP | 3/3 | haiku | 2.1.310 | 0.80 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-10-24 | how-walkthrough | n/a | B | 3 | 3/3 | PPP PPP PPP | n/a | haiku | 2.1.310 | 0.33 | unproven (pre-rule) | pre-rule (n=3, haiku); stage1-full |
+| 2026-11-16 | change-request-fix | n/a | S+ | 3 | 2/3 | PPP PPP PFF | 3/3 | haiku | 2.1.326 | 1.86 | unproven (pre-rule) | pre-rule (n=3, haiku); change-request-fix-r3 |
+| 2026-11-16 | change-request-fix | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.326 | 0.41 | unproven (pre-rule) | pre-rule (n=3, haiku); change-request-fix-r3 |
+| 2026-11-16 | helper-gate-new | n/a | S+ | 3 | 3/3 | PPP PPP PPP | 0/3 | haiku | 2.1.326 | 1.33 | unproven (pre-rule) | pre-rule (n=3, haiku); helper-gate-new-r3 |
+| 2026-11-16 | helper-gate-new | n/a | B | 3 | 3/3 | PPP PPP PPP | n/a | haiku | 2.1.326 | 0.28 | unproven (pre-rule) | pre-rule (n=3, haiku); helper-gate-new-r3 |
+| 2026-11-16 | router-change-request | n/a | S+ | 3 | 0/3 | FFF FFF FFF | 3/3 | haiku | 2.1.326 | 0.93 | unproven (pre-rule) | pre-rule (n=3, haiku); router-change-request-r3 |
+| 2026-11-16 | router-change-request | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.326 | 0.27 | unproven (pre-rule) | pre-rule (n=3, haiku); router-change-request-r3 |
+| 2026-11-17 | router-change-request | n/a | S+ | 3 | 3/3 | PPP PPP PPP | 3/3 | haiku | 2.1.326 | 0.48 | unproven (pre-rule) | pre-rule (n=3, haiku); router-change-request-r3b |
+| 2026-11-17 | router-change-request | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.326 | 0.23 | unproven (pre-rule) | pre-rule (n=3, haiku); router-change-request-r3b |
+| 2026-11-17 | change-request-fix | n/a | S+ | 3 | 2/3 | FFP PPP PPP | 3/3 | haiku | 2.1.326 | 1.60 | unproven (pre-rule) | pre-rule (n=3, haiku); change-request-fix-r3b |
+| 2026-11-17 | change-request-fix | n/a | B | 3 | 0/3 | FFF FFF FFF | n/a | haiku | 2.1.326 | 0.38 | unproven (pre-rule) | pre-rule (n=3, haiku); change-request-fix-r3b |
+| 2026-11-17 | planning-brief-shape | n/a | S- | 1 | 0/1 | FFF | n/a | haiku | 2.1.326 | 0.19 | unproven (pre-rule) | pre-rule (n=1, haiku); planning-brief-shape-before |
+| 2026-11-17 | planning-brief-shape | n/a | S+ | 1 | 0/1 | FFF | 0/1 | haiku | 2.1.326 | 0.17 | unproven (pre-rule) | pre-rule (n=1, haiku); planning-brief-shape-after |
+| 2026-11-17 | planning-brief-shape | n/a | B | 1 | 0/1 | FFF | n/a | haiku | 2.1.326 | 0.10 | unproven (pre-rule) | pre-rule (n=1, haiku); planning-brief-shape-after |
+| 2026-11-17 | dependency-hygiene-live | n/a | S- | 1 | 0/1 | FFF | n/a | haiku | 2.1.326 | 0.13 | unproven (pre-rule) | pre-rule (n=1, haiku); dependency-hygiene-live-before |
+| 2026-11-17 | dependency-hygiene-live | n/a | S+ | 1 | 0/1 | FFF | 0/1 | haiku | 2.1.326 | 0.18 | unproven (pre-rule) | pre-rule (n=1, haiku); dependency-hygiene-live-after |
+| 2026-11-17 | dependency-hygiene-live | n/a | B | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.17 | unproven (pre-rule) | pre-rule (n=1, haiku); dependency-hygiene-live-after |
+| 2026-11-17 | dependency-hygiene-live | n/a | S+ | 1 | 1/1 | PPP | 1/1 | haiku | 2.1.326 | 0.30 | unproven (pre-rule) | pre-rule (n=1, haiku); dependency-hygiene-live-after2 |
+| 2026-11-17 | dependency-hygiene-live | n/a | B | 1 | 0/1 | PFF | n/a | haiku | 2.1.326 | 0.16 | unproven (pre-rule) | pre-rule (n=1, haiku); dependency-hygiene-live-after2 |
+| 2026-11-17 | import-brief-review | n/a | S- | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.18 | unproven (pre-rule) | pre-rule (n=1, haiku); import-brief-review-before |
+| 2026-11-17 | import-brief-review | n/a | S+ | 1 | 1/1 | PPP | 1/1 | haiku | 2.1.326 | 0.19 | unproven (pre-rule) | pre-rule (n=1, haiku); import-brief-review-after |
+| 2026-11-17 | import-brief-review | n/a | B | 1 | 0/1 | FFF | n/a | haiku | 2.1.326 | 0.16 | unproven (pre-rule) | pre-rule (n=1, haiku); import-brief-review-after |
+| 2026-11-17 | run-milestone-verify | n/a | S- | 1 | 1/1 | PPF | n/a | haiku | 2.1.326 | 0.15 | unproven (pre-rule) | pre-rule (n=1, haiku); run-milestone-verify-before |
+| 2026-11-17 | run-milestone-verify | n/a | S+ | 1 | 0/1 | FPF | 0/1 | haiku | 2.1.326 | 0.15 | unproven (pre-rule) | pre-rule (n=1, haiku); run-milestone-verify-after |
+| 2026-11-17 | run-milestone-verify | n/a | B | 1 | 0/1 | FFF | n/a | haiku | 2.1.326 | 0.09 | unproven (pre-rule) | pre-rule (n=1, haiku); run-milestone-verify-after |
+| 2026-11-17 | run-milestone-verify | n/a | S+ | 1 | 0/1 | FPF | 0/1 | haiku | 2.1.326 | 0.15 | unproven (pre-rule) | pre-rule (n=1, haiku); run-milestone-verify-after2 |
+| 2026-11-17 | run-milestone-verify | n/a | B | 1 | 0/1 | FFF | n/a | haiku | 2.1.326 | 0.09 | unproven (pre-rule) | pre-rule (n=1, haiku); run-milestone-verify-after2 |
+| 2026-11-17 | performance-targets-miss | n/a | S- | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.16 | unproven (pre-rule) | pre-rule (n=1, haiku); performance-targets-miss-before |
+| 2026-11-17 | performance-targets-miss | n/a | S+ | 1 | 1/1 | PPP | 0/1 | haiku | 2.1.326 | 0.19 | unproven (pre-rule) | pre-rule (n=1, haiku); performance-targets-miss-after |
+| 2026-11-17 | performance-targets-miss | n/a | B | 1 | 0/1 | FFP | n/a | haiku | 2.1.326 | 0.11 | unproven (pre-rule) | pre-rule (n=1, haiku); performance-targets-miss-after |
+| 2026-11-17 | performance-targets-miss | n/a | S+ | 1 | 1/1 | PPP | 0/1 | haiku | 2.1.326 | 0.16 | unproven (pre-rule) | pre-rule (n=1, haiku); performance-targets-miss-after2 |
+| 2026-11-17 | performance-targets-miss | n/a | B | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.12 | unproven (pre-rule) | pre-rule (n=1, haiku); performance-targets-miss-after2 |
+| 2026-11-17 | security-review-findings | n/a | S- | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.16 | unproven (pre-rule) | pre-rule (n=1, haiku); security-review-findings-before |
+| 2026-11-17 | security-review-findings | n/a | S+ | 1 | 1/1 | PPP | 1/1 | haiku | 2.1.326 | 0.54 | unproven (pre-rule) | pre-rule (n=1, haiku); security-review-findings-after |
+| 2026-11-17 | security-review-findings | n/a | B | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.11 | unproven (pre-rule) | pre-rule (n=1, haiku); security-review-findings-after |
+| 2026-11-17 | security-review-findings | a60bff8 (+wt) | S- | 1 | 1/1 | PPP | n/a | sonnet | 2.1.326 | 0.48 | unproven (spike) | spike (n=1): first run of scripts/eval-skill-ablation.sh; the copy had no skills/security-review and the skill was called 0 times |
+| 2026-11-17 | security-review-findings | a60bff8 (+wt) | S+ | 1 | 1/1 | PPP | 1/1 | sonnet | 2.1.326 | 1.06 | unproven (spike) | spike (n=1): grader temporarily anchored as ^jiance-stack:security-review$ and reported 0/1, but the trace holds Skill input {"skill":"jiance-stack:security-review"}; the anchored form does not match, see docs/EVALS.md |
+
+## Notes on the pre-rule rows
+
+- They come from the files in `evals/results/` at the time Task 6c was written (Claude Code 2.1.310 for the
+  2026-10-24 run, 2.1.326 for the rest). The judge was the harness default (haiku), the commit was not recorded,
+  and S- rows come from the "before" files (the plugin before the skill existed, `--ablation none`, n = 1).
+- `stage1-full` also holds ten cases (interrogate-diff, the four onboard cases, plan-has-gates,
+  router-change-request, testing-bad-test, testing-feature and verify-claims) that hit the usage limit and
+  returned errors. Those runs are not rows: they measured nothing.
+- `planning-brief-shape` is not a case under `evals/` at this commit. `rm-tmp.json` was a throwaway file and is
+  not recorded.
+- Task 11 re-measures every case under the new rule and adds rows at the end of the table.

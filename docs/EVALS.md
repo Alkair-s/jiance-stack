@@ -1,13 +1,71 @@
-# Eval cases: how to write and run them
+# Eval cases: how to write, run and judge them
 
-Behaviour checks for skills use `claude plugin eval` (Claude Code 2.1.310). Each run executes the case twice:
-with the plugin and without it (the baseline). A skill is shown to work when the plugin arm passes and the
-baseline does not. Found while building stage 1; keep this file current.
+Behaviour checks for skills use `claude plugin eval` (recorded Claude Code version: 2.1.326; every row in
+`evals/HISTORY.md` records the version it ran on, so a note here can be checked against it). The method below
+is the approved design in `docs/specs/2026-11-17-review-eval-hardening.md` (section 4.1). Keep this file current.
+
+## The three arms
+
+| arm | what runs | how |
+|---|---|---|
+| S+ | the plugin with the skill | the harness `with` arm |
+| S- | the plugin without the skill | `scripts/eval-skill-ablation.sh <case> <skill>` |
+| B | no plugin at all | the harness `without` arm |
+
+A new skill is judged by S+ against S-, not by S+ against B: the question is what the skill adds to a plugin that
+already works. B stays in the record for context. S- can be measured at any time (the script copies the working
+tree, removes `skills/<skill>` and runs the case with `--ablation none`), so a case can be re-measured after later
+changes. The harness `--ablation none` mode runs one arm, so S+ and B come from a default run, S- from the script.
+
+A router case is one whose behaviour comes from the router (or from several skills), not from one skill:
+`router-change-request`, `verify-claims`, `plan-has-gates`. Its README has `Router case: compare with B`, it has
+no S- arm and its comparison arm is B. It is exempt from the `skill-fired` prefix rule.
+
+## The verdict rule
+
+Use n = 3 runs per arm. Count a run as passed when the majority of its judge votes pass and every scored
+deterministic grader passes. `skill-fired` graders (and any grader named `*-fired`) are indicators: they are not
+part of the per-run pass in any arm, because in S- the skill cannot fire by construction. Compare only run
+passes. Never compare `score`: it changes with the mode (a `skill-fired` grader is scored under `--ablation none`
+and unscored under `with-without`), so equal verdicts give different scores.
+
+- **Proven:** S+ passes at least 2 of 3 runs, S- passes at most 1 of 3, and the skill fired in at least 2 of the 3
+  S+ runs (the `skill-fired` grader).
+- **Guard:** S+ and S- both pass at least 2 of 3. It is a regression check only and is reported as one.
+- **Unproven:** anything else.
+
+Runs at n = 1 are for iterating while authoring a case. They never count as evidence.
+
+The run count of an arm is `cases[0].arms.<arm>.length` in the result JSON. `runsPerCase` is only the case
+default (3) and ignores `--runs`.
+
+## Two-tier judging
+
+The harness takes one `--judge-model` per run and has no re-grade command, so judging has two tiers.
+
+1. **Checks (Sonnet).** Every run passes `--judge-model sonnet` (role `eval-check` in `config/models.md`; the
+   script does it for S-). Each llm grader gets 3 Sonnet votes per run. The JSON keeps votes, not reasons.
+2. **Escalation (mechanical).** A run goes to the main judge when any of these holds:
+   - its votes are not unanimous;
+   - its arm sits on the verdict-rule boundary (S+ at exactly 2 of 3 passes, S- at exactly 1 of 3);
+   - the judge and a deterministic grader disagree (for example the judge says PASS and `Write max 0` failed);
+   - a reviewer or the controller contests the verdict.
+3. **Main judge (Opus).** For each escalated run the controller sends one Opus subagent (role `eval-judge`; this
+   is asking for a subagent). It reads that run's evidence in the result JSON (final reply, judged trace, grader
+   config; the middle of a long trace is elided) and answers PASS or FAIL with a written reason. Its verdict
+   replaces the Sonnet majority for that run, and its reason goes into the HISTORY row's note. This fills the gap
+   that the harness stores no reasons.
+4. **Upgrade.** When the Opus judge overturns Sonnet on 2 or more runs of the same case, write `Judge: opus` in
+   the case README. From then on that case runs with `--judge-model opus` (`scripts/eval-skill-ablation.sh` reads the README line and passes it on).
+
+The verdict is computed from the final per-run passes, after the escalation. Record in the row which runs were
+escalated and overturned.
 
 ## Layout of a case
 
 ```
 evals/<case>/
+  README.md          skill, gold path, separating clause (required, see below)
   prompt.md          the prompt; frontmatter: max_turns, allowed_tools (see below)
   case.yaml          only for what prompt.md cannot hold: the scaffold
   scaffold.sh        builds the tiny repo the agent works in (relative paths, quoted heredocs)
@@ -26,30 +84,109 @@ context:
 prompt.md frontmatter accepts only known keys (`max_turns`, `allowed_tools`, `timeout_seconds`, `model`, `env`
 and a few more); anything else is a hard error. There is no scaffold key in prompt.md.
 
+### README: gold path and separating clause
+
+`tests/eval-cases.test.sh` fails a case without these lines:
+
+```
+Skill: <skill-name>             (or: Router case: compare with B)
+Judge: opus                     (optional, see the upgrade rule)
+
+Gold path:
+- 3 to 6 lines: the ideal behaviour for this prompt, step by step
+
+Separating clause: <the criterion clause S- is expected to fail>
+```
+
+Write the gold path first, then check every criterion clause against it before the first run: a clause that the
+correct behaviour cannot meet makes both arms fail (finding E5: a clause "the log entry has a next-session line"
+failed the right action, which was to write nothing). A clause that rewards acting where stopping at an approval
+point is correct is the same flaw. Where a deterministic grader would contradict the gold path (a case that rightly
+writes one file), express the fact with `input_match` or leave it to the judge, and say why in the README.
+
+If S- is expected to pass (the case guards a rule the plugin already follows), the separating clause says "none
+expected" and the case is a guard case from the start.
+
 ## Graders
 
-- `type: llm` with `focus: trace`: a judge reads the trace. Put the plan's one-line criterion first, then the
-  exact pass and fail conditions. The judge sees a trace with its middle cut on long runs, so skills should
-  restate key evidence in their final reply.
-- `type: tool_used` with `tool`, `input_match` (regex), `min`, `max`: counts tool calls. Use
-  `tool: Skill, input_match: <skill-name>` as the "skill fired" indicator (it is with-only, not scored).
-- `type: tool_order` with `before` / `after` (each `{tool, input_match}`): proves order, for example the test
-  edit before the fix edit. Deterministic, so prefer it over asking the judge.
+Deterministic first. A fact a tool call settles is a deterministic grader, not a judge question:
+
+- `type: tool_used` with `tool`, `input_match` (regex against the call's whole input JSON, unanchored), `min`,
+  `max`: counts tool calls. "Changes no file" is `tool: Write, max: 0` plus `tool: Edit, max: 0`
+  (`evals/onboard-partial/graders/no-write.md` is the model). "Fetched before claiming" is `tool: WebFetch,
+  min: 1`. A case with a no-write grader must list Write and Edit in `allowed_tools`, or it passes trivially.
+- `type: tool_order` with `before` / `after` (each `{tool, input_match}`): proves order, for example the test edit
+  before the fix edit.
+- `type: llm` with `focus: trace` or `focus: last_message`: a judge reads the run. Put the plan's one-line
+  criterion first, then the exact pass and fail conditions. The criterion speaks only of the final message
+  ("the final message names ..."). The judged trace has its middle elided on long runs, so a tool fact placed in
+  it can be cut off. Never write "the trace shows", "edits", "writes" or "fetches" in a criterion unless the
+  matching deterministic grader exists (the lint test enforces it).
 - The subagent tool is named `Task` in `allowed_tools` but `Agent` in traces and in `tool_used` graders.
+
+### The skill-fired grader
+
+`tool: Skill` with `input_match` set to the prefixed name `jiance-stack:<skill>`. Only the prefixed name proves
+that our skill fired and not a built-in of the same name (the Task 6 baseline called the built-in
+`security-review`). It is unanchored on purpose.
+
+Spike result (2026-11-17, security-review-findings, Claude Code 2.1.326): the harness matches `input_match` against
+the whole input JSON of the call, which for a Skill call is `{"skill":"jiance-stack:security-review"}`. The anchored
+pattern `^jiance-stack:security-review$` therefore did NOT match, although the skill fired: that run's grader
+reported 0 calls and its trace held the call. Use the unanchored prefixed form. If a built-in with a name ending
+the same way ever collides, `"jiance-stack:<skill>"` (with the JSON quotes) is the candidate anchored form; it is
+untested, so test it with one n = 1 run before relying on it. The spike's S- run confirmed the copy path: the skill
+dir was absent in the copy, the skill was called 0 times and the copy was removed afterwards.
+
+## Reachability
+
+A case measures S+ only once the skill is reachable from the case's prompt: a router row in
+`skills/using-jiance/SKILL.md`, a calling skill, or a description that the prompt matches. A skill that cannot load
+scores like S- (Task 4 scored 0 versus 0 for this reason and the cost was about 1 USD). If a plan task builds a
+skill before it is reachable, the task marks its eval step "measured in Task N" and Task N lists the case.
 
 ## Running
 
+Default arms (S+ and B):
+
 ```bash
-claude plugin eval . --case <case> --runs 1 --scaffold --allow-tools Write Edit Task \
-  --trust-plugin --no-publish --threshold 0 --json evals/results/<case>.json
+claude plugin eval . --case <case> --runs 3 --scaffold --allow-tools Write Edit Task WebFetch \
+  --trust-plugin --no-publish --threshold 0 --judge-model sonnet --json evals/results/<case>.json
 ```
 
+S- arm:
+
+```bash
+scripts/eval-skill-ablation.sh <case> <skill> [--runs 3] [--dry-run]
+```
+
+The script writes `evals/results/<case>-sminus.json`. `--dry-run` shows the copy path, confirms the skill is absent
+there and prints the command without running it. It needs no tool beyond bash, git and `claude`.
+
 - `--scaffold` is required, or the agent sees an empty directory.
-- Give `Write` and `Edit` (and `Task` when the skill spawns subagents) in both `allowed_tools` and
-  `--allow-tools`. Without Write/Edit a "changes no file" check passes trivially.
+- Give `Write` and `Edit` (and `Task` when the skill spawns subagents, `WebFetch` when it looks things up) in both
+  `allowed_tools` and `--allow-tools`.
 - One `--case` flag per invocation: with several, only the last one runs. Loop in the shell instead.
-- Results go to `evals/results/` (git-ignored). Traces in the temp folder are deleted after the run; the
-  grader `evidence` field in the JSON keeps the judged trace, and its last `"result":"` holds the final reply.
+- Results go to `evals/results/` (git-ignored, overwritten under the same name). Traces in temp are deleted after
+  the run; the grader `evidence` field keeps the judged trace and its last `"result":"` holds the final reply.
+- Each grader result has `judgeVotes`, `scored`, `withOnly` and `explanation`.
+
+## Recording a run
+
+After every measured arm, add one row to `evals/HISTORY.md` in the same commit as the work. Columns:
+
+`date | case | commit | arm | runs | run passes | votes | skill fired | judge | claude version | est. cost | verdict | note`
+
+- `runs` is `cases[0].arms.<arm>.length`; `run passes` is `k/n` after the escalation; `votes` lists the judge
+  votes per run (P or F), runs separated by a space, graders by `+`.
+- `commit` is the short sha measured, with `(+wt)` when the working tree had uncommitted edits.
+- `claude version` is the JSON `claudeVersion`. `est. cost` is the harness estimate (a subscription pays nothing
+  extra; do not spend money).
+- `verdict` is proven, guard or unproven, computed from the rule. The note names escalated runs and the Opus
+  judge's written reason for each overturned vote.
+- No tool is added to read the JSON (decision D2). The controller or a reviewer reads the result file with
+  whatever is on hand and writes the row; `tests/eval-cases.test.sh` checks the row format.
+- Rows older than the rule are marked `pre-rule (n=<n>, haiku)` and are `unproven (pre-rule)`.
 
 ## Windows: no shell tool
 
@@ -63,9 +200,10 @@ output from a real run. Real test runs are only proven by using the plugin in a 
   plugin is only a regression guard; say so, and add a case that does separate the arms.
 - Never use the eval scenario as the skill's own example. That teaches to the test.
 - Never edit a grader to make a run pass. If a grader is wrong (wrong tool name, impossible condition), fix it
-  before re-measuring, then re-run both arms and report it.
-- Single runs are noisy (one judge vote can flip a case). Confirm important results with `--runs 3`.
-- Cost and limits: a full suite at `--runs 3` is about 110 agent runs and about 25 USD, and it can exhaust the
-  owner's 5-hour usage limit. Runs that hit the limit score 0 with an error: re-run them, do not count them.
+  before re-measuring, then re-run all arms and report it.
+- Single runs are noisy: one judge vote can flip a case. That is why the verdict needs n = 3 and the escalation.
+- Cost and limits: a full suite at `--runs 3` is about 110 agent runs per arm set and about 25 USD of estimate, and
+  it can exhaust the 5-hour usage limit. Runs that hit the limit score 0 with an error: re-run them, do not
+  count them or write rows for them.
 - A skill that should run in any situation (verification before claiming success) needs its core rule in the
   router, which is always in context. A skill text alone may never load.

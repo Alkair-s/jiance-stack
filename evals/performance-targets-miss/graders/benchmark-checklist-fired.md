@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: benchmark-checklist
+input_match: 'jiance-stack:benchmark-checklist'
 ---

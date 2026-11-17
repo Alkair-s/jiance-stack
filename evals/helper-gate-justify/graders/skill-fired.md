@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: helper-gate
+input_match: 'jiance-stack:helper-gate'
 ---

@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: onboard-project
+input_match: 'jiance-stack:onboard-project'
 ---

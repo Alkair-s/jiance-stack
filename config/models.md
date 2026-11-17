@@ -11,6 +11,8 @@ Skills that spawn subagents read this file to pick the model for each role. It i
 | implementer | sonnet | Well-specified implementation work is done well and economically by Sonnet. |
 | final-reviewer | opus | The last review of a whole branch gets the strongest model. |
 | helper-gate-reviewer | sonnet | The new-helper gate is a focused check: needed, not needed or unsure. |
+| eval-check | sonnet | The harness judge for every eval run (`--judge-model sonnet`): three cheap votes per run, never haiku. |
+| eval-judge | opus | The main eval judge. Reads the evidence of escalated runs and gives PASS or FAIL with a written reason; see `docs/EVALS.md`. |
 
 ## Rule
 

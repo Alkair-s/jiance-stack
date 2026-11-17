@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6 and 6b of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6, 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. The owner limited the 2026-11-17 session to tasks
@@ -83,7 +83,7 @@ Next session must know:
 - [x] built, eval open (Task 11): `security-review`
 - [x] Task 6b: review system hardening (one gates file for reviewers, check output in review packages,
       evidence state on completion), spec `docs/specs/2026-11-17-review-eval-hardening.md`
-- [ ] Task 6c: eval method hardening (skill-level ablation, verdict rule, Sonnet checks with an Opus main judge,
+- [x] Task 6c: eval method hardening (skill-level ablation, verdict rule, Sonnet checks with an Opus main judge,
       deterministic graders, case READMEs, `evals/HISTORY.md`, lint test)
 - [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method, after telling the owner the
       run count and the estimated usage
@@ -152,6 +152,29 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-17: **Task 6c done: eval method hardening** (spec section 4.1, findings E1-E10). `docs/EVALS.md` is
+  rewritten around three arms (S+, S-, B), the computed verdict rule (proven, guard, unproven from per-run passes;
+  never `score`; skill-fired graders are indicators), two-tier judging (Sonnet checks, mechanical escalation, Opus
+  main judge with a written reason, the `Judge: opus` upgrade), deterministic-first graders, gold path and
+  separating clause, reachability, HISTORY rows and the Claude Code version per row. New:
+  `scripts/eval-skill-ablation.sh <case> <skill> [--runs N] [--dry-run]` (copies tracked files plus `evals/` to a
+  temp folder, removes the skill, `--ablation none --judge-model sonnet`, cleans up), `tests/eval-cases.test.sh`
+  (README, skill-fired prefix, tool facts need a deterministic grader, no-write needs Write and Edit allowed,
+  HISTORY format), `tests/eval-skill-ablation.test.sh`, `evals/HISTORY.md` (the Task 1-6 runs as pre-rule rows), a
+  README with gold path and separating clause in all 23 cases, roles `eval-check | sonnet` and `eval-judge | opus`.
+  Case changes: every skill-fired grader is prefixed `jiance-stack:` (router cases exempt); criteria reworded to
+  the final message and the tool facts moved to `tool_used` or `tool_order` graders (Write and Edit `max: 0` for
+  brainstorming-scope, evaluate-principles, how-walkthrough, interrogate-diff, router-change-request,
+  security-review-findings, performance-targets-miss under `app/`, testing-bad-test under `tests/`,
+  import-brief-review for `.py`, run-milestone-verify for `[x]`; WebFetch min 1 for dependency-hygiene-live; edit
+  or order graders for change-request-fix, helper-gate-new, helper-gate-justify, testing-feature, plan-has-gates);
+  how-walkthrough and router-change-request now allow Write and Edit so their no-write graders are real. Tests
+  were run failing first (both new tests FAIL, every case listed), then passing. Spike (one real run, n = 1):
+  the S- copy of `security-review-findings` had no `skills/security-review`, the skill was called 0 times and the
+  copy was removed; the one extra S+ run showed that `^jiance-stack:security-review$` does NOT match (the pattern
+  sees the whole input JSON), so the unanchored prefixed form stays. Estimated cost of the two spike runs: 1.54 USD
+  (0.48 and 1.06 with the judge; subscription credits, not a charge), above the 0.2 USD the plan guessed.
+  The eval results of tasks 1-6 remain iteration only; Task 11 re-measures every case under the new rule.
 - 2026-11-17: **Task 6b fix round 1** (review findings). Approval points are now the union of the router's list,
   the plan's section and the project's own list (`[PROJECT_APPROVAL_POINTS]` in the task-review and re-review
   templates); `review-package` reads `Checks:` from the plan as committed at BASE and runs each check with stdin

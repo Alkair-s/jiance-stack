@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: change-request
+input_match: 'jiance-stack:change-request'
 ---
