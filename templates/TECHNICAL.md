@@ -11,14 +11,15 @@ the source (see `jiance-stack:dependency-hygiene`). -->
 
 Purpose: tell a reader how much to read, what the normative words mean and what to do when documents disagree.
 
-- **Read only what the task needs.** Use the section index. For work inside one module, its contract in
-  `docs/contracts/` is usually enough, because this document is background.
-- **Normative words** MUST, MUST NOT, SHOULD and MAY follow RFC 2119. Anything not marked MUST is a
-  recommendation you may deviate from if you say why, because otherwise every sentence reads as a hard rule.
-- **Conflicts:** if this document, a contract and `DECISIONS.md` disagree, do not pick one. Report it to the
-  owner, because all three are meant to agree and a silent pick hides a real mistake.
-- **Reasons:** almost every rule states its reason. Use the reason for cases the rule does not cover. When a
-  reason no longer holds, raise it instead of ignoring the rule.
+- **Scope your reading.** Start from the section index and open only the parts your task touches. When you work
+  inside one module, its contract in `docs/contracts/` normally suffices, since this document is the wider
+  background.
+- **Strength of a statement.** MUST, MUST NOT, SHOULD and MAY carry their RFC 2119 meaning. A statement without
+  MUST is guidance: you may depart from it when you explain why, since otherwise every line would read as law.
+- **Disagreements.** When this document, a contract or `DECISIONS.md` say different things, stop and tell the
+  owner instead of choosing. The three are meant to match, and a quiet choice would bury a real error.
+- **Reasons.** Most rules explain themselves. Lean on the explanation when a case is not covered, and if the
+  explanation no longer applies, raise that with the owner rather than skipping the rule.
 
 **Section index:** 1 Product summary, 2 Global constraints, 3 Architecture, 4 Core flows, 5 Threading and
 concurrency, 6 Persistence schemas, 7 Error-handling matrix, 8 Security and privacy invariants, 9 Non-functional

@@ -41,7 +41,7 @@ See `references/review-checklist.md` for what to look for. Then:
    Start with contradictions and unworkable points, because their answers change the rest.
 3. Record every answer. It becomes a review decision in `DECISIONS.md` (Step 4), next to the brief's own
    decisions, marked as made in review.
-4. Do not start Step 2 for a section until the points that affect it are answered. A point the owner defers
+4. Do not start Step 3 for a section until the points that affect it are answered. A point the owner defers
    becomes an open item, written as such in the document.
 
 Reversed decisions the brief marks as not to be reopened stay closed. Mention one only if it contradicts a
@@ -87,7 +87,7 @@ From the technical document, write:
 6. **`TEST_CHECKLIST.md`** from `../../templates/TEST_CHECKLIST.md`, only when the project has a real target the
    unit tests cannot cover (a device, hardware, a deployment). Skip it and say so otherwise.
 7. **`BUILD_AND_RELEASE.md`**, only when the project is built and released as an artifact. No template ships
-   with this skill: write it from the technical document's toolchain section, and note that `manual-release`
+   with this skill: write it from the technical document's toolchain section, and note that `manual-release` (once it ships)
    covers the release steps. Skip it and say so otherwise.
 
 Personal data in the brief (the owner's name, device models, local paths, accounts, emails) stays out of every
