@@ -53,7 +53,10 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (not started)
+### Stage 2: new projects (plan written, awaiting the owner's review)
+
+Plan: `docs/plans/2026-11-17-stage-2.md`. Scope follows design §7.5 (owner, 2026-11-17): area 1 plus the
+remaining area-3 skills.
 
 - [ ] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code)
 - [ ] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
@@ -64,6 +67,9 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [ ] `security-review`
 - [ ] `manual-release`
 - [ ] `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
+- [ ] `dependency-hygiene` (new, from the Wall Rose D29 rule)
+- [ ] `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
+- [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
 - [ ] Templates not needed by stage 1: planning brief, technical document, TEST_CHECKLIST, BUILD_AND_RELEASE,
       CHANGELOG
 - [ ] Router: remove the "not shipped yet" note for these skills
@@ -71,7 +77,8 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 ### Later
 
 - [ ] O1: reviewers from other vendors in `interrogate` (only `config/models.md` changes)
-- [ ] Candidates left out of v1: pstack `architect`, `arena`, `swarm`, formal-verification skills, `statechart`
+- [ ] Candidates left out of v1: pstack `architect`, `arena`, `swarm`, formal-verification skills, `statechart`,
+      `maintain-verification-skill`
 
 ## Parked items (decided, revisit when convenient)
 
@@ -122,6 +129,13 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **Stage-2 plan written** (`docs/plans/2026-11-17-stage-2.md`, 12 tasks), awaiting the owner's
+  review. Owner decisions today: scope follows design §7.5 (the stage-2 list above was missing six area-3
+  skills); the planning-brief template is generalized from a real brief the owner keeps outside the repo
+  (read-only, no personal details copied). The plan lists four design deviations for approval (brief template
+  inside the skill folder, writing-skills' 1150-line reference dropped, 24 principles not 23,
+  `maintain-verification-skill` moved to Later). `fix/eval-followups` merged into `main` locally (not pushed).
 
 - 2026-11-17: **Eval follow-ups** (branch `fix/eval-followups`). `change-request` gains step 0 (ask the one
   intent question before onboarding or testing) and a matching red flag; the router repeats that order and
