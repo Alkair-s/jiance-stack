@@ -95,17 +95,10 @@ Agent tool, subagent_type general-purpose:
     - Documentation complete?
     - No obvious bugs?
 
-    **Gates (jiance-stack):**
-    - Does the diff add a helper (utility function, extension, wrapper, small
-      class) that the plan's "New helpers" list does not name? If it is not on
-      the list and nothing shows it passed the helper gate, report it as Important.
-      Private one-off code inside a single function is not a helper.
-    - Did the work pass an approval point (new dependency, public contract
-      change, a change touching two or more modules) that the plan marks and
-      no owner answer is recorded? Report it as Critical. Do not fix it: the
-      owner decides.
-    - Is there evidence for the tests (a failing run before, a passing run after),
-      not just a claim? Missing evidence is Important.
+    **Gates (jiance-stack):** read `references/gates.md` (relative to this
+    template's skill directory) before you grade. It holds the approval points to
+    check (the dispatch's list plus the project's own), the severity floors, the
+    computed verdict and the eval-evidence checklist.
 
     ## Calibration
 
@@ -147,7 +140,7 @@ Agent tool, subagent_type general-purpose:
 
     ### Assessment
 
-    **Ready to merge?** [Yes | No | With fixes]
+    **Ready to merge?** [No if any Critical; With fixes if any Important; else Yes. Computed from the findings (gates.md section 3), never by judgement]
 
     **Reasoning:** [1-2 sentence technical assessment]
 

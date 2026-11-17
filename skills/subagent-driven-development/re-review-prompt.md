@@ -63,6 +63,13 @@ Agent tool, subagent_type general-purpose:
     does not block this task and does not extend the loop. A broad
     whole-branch review happens after all tasks are complete.
 
+    ## Gates
+
+    Read `../requesting-code-review/references/gates.md` (relative to this
+    template) and apply its approval points, severity floors and verdict rule
+    to the fix diff. A finding that is a controller ruling (a changed
+    criterion, grader or skill rule) is judged like any other change.
+
     ## Tests
 
     The implementer re-ran the tests covering the amended code and appended
@@ -107,7 +114,8 @@ Agent tool, subagent_type general-purpose:
   re-reviews of small fix diffs use it too (never haiku)
 - `[BRIEF_FILE]` - the task brief file (same file the implementer worked from)
 - `[FINDINGS]` - the Critical/Important findings and spec gaps from the
-  previous review, copied verbatim, one per bullet
+  previous review, copied verbatim, one per bullet; add any controller ruling that changed a criterion, a
+  grader or a skill rule as one more finding
 - `[REPORT_FILE]` - the implementer's report file (fix reports appended)
 - `[FIX_BASE_SHA]` - the head the previous review saw
 - `[HEAD_SHA]` - current commit

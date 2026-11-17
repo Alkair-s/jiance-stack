@@ -18,7 +18,7 @@ jiance-stack:requesting-code-review's
 [code-reviewer.md](../../requesting-code-review/code-reviewer.md) (if that skill is not available, use
 [task-reviewer-prompt.md](../task-reviewer-prompt.md) aimed at the whole branch). Ask it to flag any new helper
 that is neither in the plan's "New helpers" lists nor ledgered with a helper-gate verdict (Important), and any
-planned approval point with no `Approval:` ledger line (Critical). Point it at
+planned approval point with no `Approval:` ledger line (Critical); it applies gates.md. Point it at
 the ledger's deferred-minor, parked, `Helper-gate:` and `Approval:` lines so it can triage which must be
 fixed before merge.
 
@@ -37,11 +37,16 @@ worktree, a plan so broken every path is a guess, and the owner's approval point
 residual load-bearing findings surface to your human partner when
 finishing-a-development-branch presents the options.
 
-**Approval points stay out of the fix wave.** A finding that a task passed an approval point (new dependency,
-public contract change, two or more modules, edit to the project's own docs) without the owner's OK, and every
-security finding, goes to the owner before any fix. The fix subagent does not fix it and you do not rule
-on it; ledger `Approval: <point> - asked` and wait for the answer (see "Not for the breaker" in fix-loop.md).
-An unlisted, ungated helper goes back through `jiance-stack:helper-gate` first.
+**Approval points stay out of the fix wave.** The approval points are the ones in
+[gates.md](../../requesting-code-review/references/gates.md) (the plan's list plus the project's own). A finding
+that a task passed one without the owner's OK, and every security finding, goes to the owner before any fix. The
+fix subagent does not fix it and you do not rule on it; ledger `Approval: <point> - asked` and wait for the answer
+(see "Not for the breaker" in fix-loop.md). An unlisted, ungated helper goes back through
+`jiance-stack:helper-gate` first.
+
+**Open evidence fails the review.** Ask the final reviewer to list every ledger line ending `evidence: open -
+closes in Task <M>`. An item with no closing task, or whose closing task is complete but not `proven` or
+`guard`, is a failed item (Important at least); it goes to the owner, not into the fix wave.
 
 ### Finish
 

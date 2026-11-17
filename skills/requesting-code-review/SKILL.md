@@ -54,11 +54,11 @@ Use the Agent tool with `subagent_type: general-purpose` and fill the template a
 - `[BASE_SHA]` - Starting commit
 - `[HEAD_SHA]` - Ending commit
 
-The reviewer also checks the two jiance-stack gates, so give it what it needs: the plan's list of approved new
-helpers, and which steps the plan marked as approval points (a new dependency, a public contract change, a
-change touching two or more modules). A new helper that is not on the list and did not pass
-`jiance-stack:helper-gate` is an Important finding. An approval point that was passed without the owner's OK is
-Critical.
+The reviewer applies [references/gates.md](references/gates.md): approval points, severity floors, the computed
+verdict and the eval-evidence checklist. Give it what it needs: the plan's list of approved new helpers, the plan's
+Approval Points section, the project's own approval-point list from its CLAUDE.md, and the project's check
+commands (`scripts/review-package` runs them when the plan has a `Checks:` line). A passed approval point is
+Critical; a broken Global Constraint or project hard rule is at least Important.
 
 **3. Act on feedback** (with `jiance-stack:receiving-code-review`):
 - Fix Critical issues immediately, except security findings: those go to the owner before any fix

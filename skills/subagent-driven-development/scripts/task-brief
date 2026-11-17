@@ -36,6 +36,24 @@ awk -v n="$n" '
   intask { print }
 ' "$plan" > "$out"
 
+# Append the plan-wide parts the implementer and reviewer need: the plan's
+# Approval Points section and the Checks line from its Global Constraints.
+if [ -s "$out" ]; then
+  awk '
+    /^```/ { infence = !infence }
+    !infence && /^##[ \t]+Approval Points[ \t]*$/ { on = 1; print; next }
+    !infence && on && /^#+[ \t]/ { on = 0 }
+    on { print }
+  ' "$plan" | sed '1s/.*/\n## Approval Points (from the plan, binding this task)/' >> "$out"
+  awk '
+    /^```/ { infence = !infence }
+    infence { next }
+    /^-[ \t]+Checks:/ { if (!seen) print "\n## Checks (from the plan)\n"; seen = 1; on = 1; print; next }
+    on && /^[ \t]+[^ \t]/ { print; next }
+    { on = 0 }
+  ' "$plan" >> "$out"
+fi
+
 if [ ! -s "$out" ]; then
   echo "task ${n} not found in ${plan} (no heading matching 'Task ${n}')" >&2
   exit 3

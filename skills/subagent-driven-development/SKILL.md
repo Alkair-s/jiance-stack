@@ -194,7 +194,8 @@ and fix-round diffs need it.
   a pointer to that ledger entry in the dispatch.
 - Record the implementer's agent identity from the dispatch result -
   fix-loop rounds 1-3 resume this agent.
-- Never dispatch multiple implementation subagents in parallel (conflicts).
+- Never dispatch multiple implementation subagents in parallel (conflicts). A read-only reviewer may run beside
+  the next implementer; a fix round for it then waits until that implementer has finished.
 
 Template: [implementer-prompt.md](implementer-prompt.md)
 
@@ -275,13 +276,12 @@ When the review comes back clean - or every open finding is parked with a
 ruling at the cap - append the completion line to the ledger in the same
 message as your other bookkeeping:
 
-- `Task <N>: complete (commits <base7>..<head7>, review clean)`
-- `Task <N>: complete (commits <base7>..<head7>, <K> parked)` after a
-  tripped breaker
+- `Task <N>: complete (commits <base7>..<head7>, review clean, evidence: proven | guard | open - closes in Task <M>)`
+- `Task <N>: complete (commits <base7>..<head7>, <K> parked, evidence: ...)` after a tripped breaker
 
 Then mark the todo complete and move on. Never move to the next task while
 the review has open Critical/Important issues that are neither fixed nor
-parked-with-ruling at the cap.
+parked-with-ruling at the cap. `open` evidence needs a closing task; final-review.md fails one without.
 
 ## Final Review
 

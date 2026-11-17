@@ -114,18 +114,17 @@ Agent tool, subagent_type general-purpose:
     unchanged code or spans tasks), report it as a WARN item instead of
     broadening your search.
 
-    ## Gates: Helpers, Approval Points, Testing Evidence
+    ## Gates: Approval Points, Severity Floors, Verdict, Eval Evidence
 
-    Check these against the brief and the report, whatever the rest of the review finds:
-
-    - **New helpers.** The brief's "New helpers" line lists the approved set. Any new helper in the diff (a utility
-      function, extension, wrapper or small class; not private one-off code inside one function) that is neither
-      in that list nor backed by a `jiance-stack:helper-gate` verdict in the report is **Important**, labeled
-      unlisted-ungated-helper. Name the helper with file:line.
-    - **Approval points.** If the diff adds a dependency, changes a public contract, touches two or more modules
-      or edits the project's own docs, and the report shows no owner OK for it, that is **Critical**.
-    - **Testing evidence.** Each new behaviour has a failing-before and a passing-after run in the report, or a
-      substitute with a written reason recorded in the project's docs. Missing evidence is **Important**.
+    Read `../requesting-code-review/references/gates.md` (relative to this
+    template; the full path is in the controller's dispatch if it is not
+    found) before you grade anything, and apply it whatever the rest of
+    the review finds. It holds the approval points to check (the brief's
+    "Approval points binding this task" plus the project's own list), the
+    severity floors, the computed verdict, and the eval-evidence checklist
+    for a task with eval steps. If the dispatch adds a "Checks at HEAD"
+    section to the diff file, those exit codes are your evidence for the
+    repo's checks.
 
     ## Part 2: Code Quality
 
@@ -197,7 +196,7 @@ Agent tool, subagent_type general-purpose:
 
     ### Assessment
 
-    **Task quality:** [Approved | Needs fixes]
+    **Task quality:** [Needs fixes if spec FAIL or any Critical or Important finding, else Approved (gates.md section 3)]
 
     **Reasoning:** [1-2 sentence technical assessment]
 ```

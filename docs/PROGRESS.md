@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6 of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6 and 6b of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. The owner limited the 2026-11-17 session to tasks
@@ -81,7 +81,7 @@ Next session must know:
 - [x] `performance-targets` (uses `benchmark-checklist`)
 - [x] `benchmark-checklist` (from pstack)
 - [x] `security-review`
-- [ ] Task 6b: review system hardening (one gates file for reviewers, check output in review packages,
+- [x] Task 6b: review system hardening (one gates file for reviewers, check output in review packages,
       evidence state on completion), spec `docs/specs/2026-11-17-review-eval-hardening.md`
 - [ ] Task 6c: eval method hardening (skill-level ablation, verdict rule, Sonnet checks with an Opus main judge,
       deterministic graders, case READMEs, `evals/HISTORY.md`, lint test)
@@ -151,6 +151,20 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **Task 6b done: review system hardening** (spec section 4.2, findings R1-R8).
+  `skills/requesting-code-review/references/gates.md` is now the one source for approval points (the dispatch's
+  list plus the project's own, the router's list only as a fallback), severity floors, the computed verdict and the
+  eval-evidence checklist; the four reviewer templates keep one sentence and a pointer. `scripts/task-brief`
+  appends the plan's Approval Points and Checks line; `scripts/review-package` runs the plan's `Checks:` commands
+  at HEAD and appends `## Checks at HEAD` (or `Checks skipped: <reason>`). The completion line carries
+  `evidence: proven | guard | open - closes in Task <M>`; the final review fails an open item with no closing
+  task; Minor findings may join an already triggered round; a read-only reviewer may run beside the next
+  implementer; a controller ruling that changes a criterion, grader or rule joins the scoped re-review.
+  `writing-plans` asks for a `Checks:` line and an eval-step reachability line. Tests:
+  `tests/review-package.test.sh` and `tests/task-brief.test.sh`, run failing first. Test substitute (brief Step 4):
+  the template and gates.md wording has no automated test, because a test would only repeat the wording; the task
+  review reads each template against `gates.md` instead.
 
 - 2026-11-17: **Review and eval system review** (owner's request). Spec
   `docs/specs/2026-11-17-review-eval-hardening.md` lists 10 eval flaws (E1-E10) and 8 review flaws (R1-R8) found

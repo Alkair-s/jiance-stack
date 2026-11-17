@@ -13,7 +13,8 @@ Before the loop starts, three routes leave it immediately:
   (`Task <N>: minor (deferred): <one-liner>`), and point the final
   whole-branch review at that list so it can triage which must be fixed
   before merge. A roll-up nobody reads is a silent discard. Minor findings
-  never enter the loop.
+  never enter the loop alone: they may join a round that a Critical or Important finding already triggered, when
+  they touch the same files.
 - A finding labeled plan-mandated - or any finding that conflicts with
   what the plan's text requires - is yours to rule on: weigh the finding
   against the plan text, decide with the spec as the binding authority, and
@@ -46,6 +47,11 @@ output; dispatch the re-review once all three are present. Name the
 covering test files in the fix message - a one-line fix does not need the
 whole suite.
 
+**A ruling is a change.** A controller ruling that changes a criterion, a grader or a skill rule (your own fix
+wording included) is added to the scoped re-review's findings list, so the re-reviewer judges it too.
+A read-only reviewer that ran beside the next implementer does not start its fix round until that implementer
+has finished.
+
 **The re-review is scoped.** Run `bash scripts/review-package PLAN_FILE FIX_BASE HEAD`
 where FIX_BASE is the head the previous review saw, and dispatch
 [re-review-prompt.md](../re-review-prompt.md) with the findings list, the
@@ -58,6 +64,7 @@ minors - they never extend the loop.
 **After each round,** append to the ledger:
 `Task <N>: fix round <R>/5 (<X> addressed, <Y> open - <finding one-liners>; commits <a7>..<b7>)`
 
+When the loop ends, close the task with SKILL.md step 5's completion line, including its `evidence:` field.
 Never fix findings yourself in the controller session - your context stays
 clean for coordination, and controller fixes skip review.
 

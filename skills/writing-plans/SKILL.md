@@ -83,7 +83,9 @@ argues from the spec, so the spec travels with it; executors read both]
 [The spec's project-wide requirements - version floors, dependency limits,
 naming and copy rules, platform requirements - one line each, with exact
 values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
+include this section. End it with one line starting `- Checks:` that holds the project's check commands (tests,
+lint, validation), each in backticks and separated by `;`. `scripts/review-package` runs them at HEAD for every
+review.]
 
 ## Approval Points
 
@@ -134,6 +136,10 @@ Any helper not listed goes through the gate when it is first needed.]
 **Approval point:** [`none`, or which point this task hits and the exact
 step to stop at: "Step 3 adds dependency X: stop and wait for the owner's
 OK before it". Executors stop at it even when told to keep going.]
+
+**Eval step reachability:** [only for a task with an eval step. If the skill under test cannot yet fire from the
+eval prompt (no router row, no calling skill, no description match), write the step as "measured in Task <M>"
+and list the case in Task <M>. Otherwise omit this line.]
 
 - [ ] **Step 1: Write the failing test**
 

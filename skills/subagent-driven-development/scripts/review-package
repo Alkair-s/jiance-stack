@@ -37,6 +37,58 @@ else
   out="$dir/review-$(git rev-parse --short "$base")..$(git rev-parse --short "$head").diff"
 fi
 
+# Checks at HEAD: the plan's `Checks:` line (backticked commands) run in the
+# repo root. Written only when the plan has such a line. Skipped, with the
+# reason, when the tree is dirty or HEAD is not the checked-out commit.
+checks_section() {
+  local cmds root dirty cmd code outtxt
+  # Join the Checks line and its indented continuation lines, then take the
+  # leading run of `command` items separated by ";". Text after that run (a
+  # parenthetical note, say) is not a command.
+  cmds=$(awk '
+    /^```/ { infence = !infence }
+    infence { next }
+    /^-[ \t]+Checks:/ { on = 1; sub(/^-[ \t]+Checks:/, ""); txt = $0; next }
+    on && /^[ \t]+[^ \t]/ { txt = txt " " $0; next }
+    { on = 0 }
+    END {
+      while (match(txt, /^[ \t]*`[^`]*`/)) {
+        item = substr(txt, 1, RLENGTH)
+        txt = substr(txt, RLENGTH + 1)
+        sub(/^[ \t]*`/, "", item); sub(/`$/, "", item)
+        print item
+        if (!match(txt, /^[ \t]*;/)) break
+        txt = substr(txt, RLENGTH + 1)
+      }
+    }
+  ' "$plan") || true
+  [ -n "$cmds" ] || return 0
+  echo
+  echo "## Checks at HEAD"
+  echo
+  root=$(git rev-parse --show-toplevel)
+  dirty=$(git -C "$root" status --porcelain | grep -v '^?? \.jiance-stack/' || true)
+  if [ -n "$dirty" ]; then
+    echo "Checks skipped: the working tree has uncommitted changes, so results would not describe ${head}."
+    return 0
+  fi
+  if [ "$(git rev-parse "$head")" != "$(git rev-parse HEAD)" ]; then
+    echo "Checks skipped: ${head} is not the checked-out commit ($(git rev-parse --short HEAD))."
+    return 0
+  fi
+  while IFS= read -r cmd; do
+    [ -n "$cmd" ] || continue
+    code=0
+    outtxt=$(cd "$root" && bash -c "$cmd" 2>&1) || code=$?
+    echo "### ${cmd} - exit ${code}"
+    echo
+    echo '```'
+    printf '%s\n' "$outtxt" | tail -n 20
+    echo '```'
+    echo
+  done <<< "$cmds"
+}
+
 {
   echo "# Review package: ${base}..${head}"
   echo
@@ -48,6 +100,7 @@ fi
   echo
   echo "## Diff"
   git diff -U10 "${base}..${head}"
+  checks_section
 } > "$out"
 
 commits=$(git rev-list --count "${base}..${head}")
