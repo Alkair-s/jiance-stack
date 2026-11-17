@@ -75,12 +75,12 @@ Next session must know:
 
 - [x] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code;
       behaviour checked by a pressure test, see the log)
-- [x] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
+- [x] built, eval open (Task 11): `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
       PROGRESS, TEST_CHECKLIST, BUILD_AND_RELEASE; stop for approval before code)
-- [x] `run-milestone`
-- [x] `performance-targets` (uses `benchmark-checklist`)
-- [x] `benchmark-checklist` (from pstack)
-- [x] `security-review`
+- [x] built, eval open (Task 11): `run-milestone`
+- [x] built, eval open (Task 11): `performance-targets` (uses `benchmark-checklist`)
+- [x] built, eval open (Task 11): `benchmark-checklist` (from pstack)
+- [x] built, eval open (Task 11): `security-review`
 - [x] Task 6b: review system hardening (one gates file for reviewers, check output in review packages,
       evidence state on completion), spec `docs/specs/2026-11-17-review-eval-hardening.md`
 - [ ] Task 6c: eval method hardening (skill-level ablation, verdict rule, Sonnet checks with an Opus main judge,
@@ -89,7 +89,7 @@ Next session must know:
       run count and the estimated usage
 - [ ] `manual-release`
 - [ ] `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
-- [x] `dependency-hygiene` (new, from the Wall Rose D29 rule)
+- [x] built, eval open (Task 11): `dependency-hygiene` (new, from the Wall Rose D29 rule)
 - [ ] `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
 - [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
 - [ ] Templates not needed by stage 1: planning brief, technical document, TEST_CHECKLIST, BUILD_AND_RELEASE,
@@ -151,6 +151,12 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **Task 6b fix round 1** (review findings). Approval points are now the union of the router's list,
+  the plan's section and the project's own list (`[PROJECT_APPROVAL_POINTS]` in the task-review and re-review
+  templates); `review-package` reads `Checks:` from the plan as committed at BASE and runs each check with stdin
+  from `/dev/null`; the "built, eval open (Task M)" marker is now in the SDD completion step and applied to the
+  stage-2 skills whose evals wait for Task 11; leftover inline approval lists point to `gates.md` section 1.
 
 - 2026-11-17: **Task 6b done: review system hardening** (spec section 4.2, findings R1-R8).
   `skills/requesting-code-review/references/gates.md` is now the one source for approval points (the dispatch's

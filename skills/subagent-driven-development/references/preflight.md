@@ -31,7 +31,7 @@ implementation.
 Two more things the scan covers:
 
 - **Approval points.** Every task that adds a dependency, changes a public contract, touches two or more modules or
-  edits the project's own docs must be marked "Approval point" in the plan. A task that hits one and is not marked
+  edits the project's own docs (full union: ../../requesting-code-review/references/gates.md section 1) must be marked "Approval point" in the plan. A task that hits one and is not marked
   is a plan defect: ledger it as a row, mark it in your dispatch, and stop at it for the owner. This is never a
   ruling you make for the owner.
 - **New helpers.** One row per task: its "New helpers" list. A task whose steps create a helper that no list

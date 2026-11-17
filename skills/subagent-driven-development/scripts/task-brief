@@ -41,10 +41,10 @@ awk -v n="$n" '
 if [ -s "$out" ]; then
   awk '
     /^```/ { infence = !infence }
-    !infence && /^##[ \t]+Approval Points[ \t]*$/ { on = 1; print; next }
+    !infence && /^##[ \t]+Approval Points[ \t]*$/ { on = 1; print "\n## Approval Points (from the plan, binding this task)"; next }
     !infence && on && /^#+[ \t]/ { on = 0 }
     on { print }
-  ' "$plan" | sed '1s/.*/\n## Approval Points (from the plan, binding this task)/' >> "$out"
+  ' "$plan" >> "$out"
   awk '
     /^```/ { infence = !infence }
     infence { next }

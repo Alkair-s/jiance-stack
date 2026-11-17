@@ -35,10 +35,8 @@ that norms say you ask about first (a merge, a push to a shared branch, a
 publish); a plan so broken that every path forward is a guess; and one of
 the owner's approval points. For those, stop and ask.
 
-**Approval points are not rulings.** "Rulings, not stalls" never overrides the owner's approval points (list in
-`jiance-stack:using-jiance`: public contract or invariant changes, two or more modules, new dependencies,
-security findings from any review, missed performance targets, structure setup, edits to the project's own docs,
-helpers the reviewer is unsure about). A task the plan marks "Approval point", or that turns out to hit one,
+**Approval points are not rulings.** "Rulings, not stalls" never overrides the owner's approval points (the union
+in `../requesting-code-review/references/gates.md` section 1). A task the plan marks "Approval point", or that turns out to hit one,
 stops at the marked step: do not dispatch past it, ask the owner, wait, and ledger the answer as
 `Approval: <point> - <owner's answer>`. The implementer prompt tells the implementer to stop and report
 NEEDS_CONTEXT at that step. Tasks that do not depend on it may go on while you wait.
@@ -236,7 +234,8 @@ needed.
   dispatch a task reviewer without a diff file.
 - **Reviewer inputs:** the task reviewer gets three paths - the same brief
   file, the report file, and the review package - plus the global
-  constraints that bind the task.
+  constraints that bind the task and `[PROJECT_APPROVAL_POINTS]`, copied verbatim from the project's CLAUDE.md
+  or role map (the template says what to do when the project has none).
 - The global-constraints block you hand the reviewer is its attention
   lens. Copy the binding requirements verbatim from the plan's Global
   Constraints section or the spec: exact values, exact formats, and the
@@ -281,7 +280,8 @@ message as your other bookkeeping:
 
 Then mark the todo complete and move on. Never move to the next task while
 the review has open Critical/Important issues that are neither fixed nor
-parked-with-ruling at the cap. `open` evidence needs a closing task; final-review.md fails one without.
+parked-with-ruling at the cap. `open` evidence needs a closing task and is marked `[x] built, eval open (Task <M>)`
+in the project's progress file; final-review.md fails one without a closing task.
 
 ## Final Review
 

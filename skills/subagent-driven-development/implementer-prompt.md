@@ -71,7 +71,8 @@ Agent tool, subagent_type general-purpose:
     inside one function is not gated). Reuse what exists first. Put each verdict in your report.
 
     If the brief has an "Approval point" line, or you find the task would add a dependency, change a public
-    contract, touch two or more modules or edit the project's own docs, STOP at that step before doing it and
+    contract, touch two or more modules or edit the project's own docs (all points: ../requesting-code-review/references/gates.md
+    section 1), STOP at that step before doing it and
     report NEEDS_CONTEXT naming the point. The owner decides, not you and not the controller. Do the work that
     does not depend on it first.
 

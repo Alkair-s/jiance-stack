@@ -27,6 +27,9 @@ Agent tool, subagent_type general-purpose:
     Global constraints from the spec/design that bind this task:
     [GLOBAL_CONSTRAINTS]
 
+    Project approval points (add to the plan's list in the brief; see gates.md section 1):
+    [PROJECT_APPROVAL_POINTS]
+
     ## What the Implementer Claims They Built
 
     Read the implementer's report: [REPORT_FILE]
@@ -209,6 +212,8 @@ Agent tool, subagent_type general-purpose:
   the plan's Global Constraints section or the spec: exact values, formats,
   and stated relationships between components (not process rules - those
   are already in this template)
+- `[PROJECT_APPROVAL_POINTS]` - the approval-point list from the project's CLAUDE.md or role map, copied
+  verbatim; if the project has none, write "none given: read the project's CLAUDE.md"
 - `[REPORT_FILE]` - REQUIRED: the file the implementer wrote its detailed
   report to
 - `[BASE_SHA]` - commit before this task

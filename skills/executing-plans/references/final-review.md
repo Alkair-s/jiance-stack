@@ -67,7 +67,7 @@ A finding you decide not to fix is a ruling - `Final: Ruling: <finding> -
 <why the code stands> - <cost if wrong>` - and reaches your human partner
 in the rulings list. There is no second fix pass.
 
-**Approval points stay out of the fix pass.** A finding that a task passed an approval point without the owner's
+**Approval points stay out of the fix pass.** A finding that a task passed an approval point (the union in ../../requesting-code-review/references/gates.md, section 1) without the owner's
 OK, and every security finding, is never fixed or ruled by you: it goes to the owner before any fix. Ledger
 `Approval: <point> - asked`, put it first in your final message and wait for the owner (see "Not for the breaker"
 in ../../subagent-driven-development/references/fix-loop.md). An unlisted, ungated helper goes back through

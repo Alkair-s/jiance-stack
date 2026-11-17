@@ -140,7 +140,7 @@ Agent tool, subagent_type general-purpose:
 
     ### Assessment
 
-    **Ready to merge?** [No if any Critical; With fixes if any Important; else Yes. Computed from the findings (gates.md section 3), never by judgement]
+    **Ready to merge?** [No if spec FAIL or any Critical; With fixes if any Important (together these are "Needs fixes" in gates.md section 3); else Yes. Computed from the findings, never by judgement]
 
     **Reasoning:** [1-2 sentence technical assessment]
 

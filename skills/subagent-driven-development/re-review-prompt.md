@@ -27,6 +27,8 @@ Agent tool, subagent_type general-purpose:
 
     [FINDINGS]
 
+    Project approval points: [PROJECT_APPROVAL_POINTS]
+
     ## The Fix
 
     Read the implementer's report (fix reports are appended at the end):
@@ -67,7 +69,8 @@ Agent tool, subagent_type general-purpose:
 
     Read `../requesting-code-review/references/gates.md` (relative to this
     template) and apply its approval points, severity floors and verdict rule
-    to the fix diff. A finding that is a controller ruling (a changed
+    to the fix diff. The project's own approval points are in
+    [PROJECT_APPROVAL_POINTS]. A finding that is a controller ruling (a changed
     criterion, grader or skill rule) is judged like any other change.
 
     ## Tests
@@ -116,6 +119,7 @@ Agent tool, subagent_type general-purpose:
 - `[FINDINGS]` - the Critical/Important findings and spec gaps from the
   previous review, copied verbatim, one per bullet; add any controller ruling that changed a criterion, a
   grader or a skill rule as one more finding
+- `[PROJECT_APPROVAL_POINTS]` - as in task-reviewer-prompt.md
 - `[REPORT_FILE]` - the implementer's report file (fix reports appended)
 - `[FIX_BASE_SHA]` - the head the previous review saw
 - `[HEAD_SHA]` - current commit

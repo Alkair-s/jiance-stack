@@ -6,23 +6,26 @@ this file in full before it grades anything; it needs nothing else to apply thes
 
 ## 1. Approval points
 
-An approval point is a step the owner must approve before it happens. Use the list the dispatch gives you: the
-brief's "Approval points binding this task" (the plan's Approval Points section) plus the project's own list from
-its CLAUDE.md or rules, when the dispatch names one. Both apply.
+An approval point is a step the owner must approve before it happens. The binding list is the union of three
+sources, and none of them replaces another:
 
-Only when the dispatch and the project give none, fall back to the router's list (`jiance-stack:using-jiance`,
-"Approval points"):
+1. **The router's list**, always (`jiance-stack:using-jiance`, "Approval points"):
+   - public contract or invariant changes;
+   - changes touching two or more modules;
+   - new dependencies;
+   - security findings from any review, before any fix;
+   - missed performance targets, before any optimizing;
+   - setting up structure on an unstructured project;
+   - an edit to an existing project's own docs or principles that its rules do not already ask for (an append
+     that a rule the owner approved requires, such as a test substitute's reason or a progress entry the
+     project mandates, is not an approval point);
+   - a new helper when the reviewer is unsure, or always when the project sets "always ask".
+2. **The plan's Approval Points section** (the brief's "Approval points binding this task"), added to the list.
+3. **The project's own list** (the dispatch's `[PROJECT_APPROVAL_POINTS]`, copied from its CLAUDE.md or role map),
+   added to the list. When the dispatch gives none, read the project's CLAUDE.md yourself and take its list.
 
-- public contract or invariant changes;
-- changes touching two or more modules;
-- new dependencies;
-- security findings from any review, before any fix;
-- missed performance targets, before any optimizing;
-- setting up structure on an unstructured project;
-- an edit to an existing project's own docs or principles that its rules do not already ask for (an append that
-  a rule the owner approved requires, such as a test substitute's reason or a progress entry the project
-  mandates, is not an approval point);
-- a new helper when the reviewer is unsure, or always when the project sets "always ask".
+A project removes a router point only with an explicit written override in its own rules. A dispatch that is
+silent about a router point does not remove it.
 
 If the diff passes an approval point and the report shows no owner OK for it, that is Critical. Do not fix it and
 do not rule on it: the owner decides.
@@ -34,7 +37,8 @@ do not rule on it: the owner decides.
   CLAUDE.md, rules or principles) is at least **Important**, labeled `constraint-violation`. A reviewer may grade it
   higher, never lower. "The plan chose it" and "it is only wording" do not lower it.
 - A new helper that is neither in the brief's "New helpers" list nor backed by a `jiance-stack:helper-gate`
-  verdict in the report is **Important**, labeled `unlisted-ungated-helper`.
+  verdict in the report is **Important**, labeled `unlisted-ungated-helper`. Private one-off code inside a single
+  function is not a helper.
 - A new behaviour with no failing-before and passing-after evidence, and no substitute with a written reason
   recorded in the project's docs, is **Important**.
 - Evidence you cannot see or verify (an eval result file you cannot open, a check output missing from the

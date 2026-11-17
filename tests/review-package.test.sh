@@ -63,4 +63,32 @@ out="$tmp/o4.diff"
 "$S" plan.md "$base" HEAD~1 "$out" >/dev/null 2>&1
 run_case "HEAD differs skipped" has 'Checks skipped:'
 
+
+# Case 5: a check that reads stdin does not swallow the next check
+mkrepo
+printf '# Plan\n\n- Checks: `cat >/dev/null`; `echo second`\n' > plan.md; git add plan.md; git commit -qm plan
+out="$tmp/o5.diff"
+"$S" plan.md "$base" HEAD "$out" >/dev/null 2>&1
+run_case "stdin-reading check keeps the next check" has '### echo second - exit 0'
+
+# Case 6: checks come from the plan as committed at BASE, not the working tree
+rm -rf "$tmp/r"; mkdir -p "$tmp/r"; cd "$tmp/r" || exit 1
+git init -q . && git config user.email t@example.com && git config user.name t
+git config commit.gpgsign false; git config core.autocrlf false
+printf '# Plan\n\n- Checks: `true`\n' > plan.md; git add plan.md; git commit -qm plan
+base=$(git rev-parse HEAD)
+printf '# Plan\n\n- Checks: `echo sneaky`\n' > plan.md; echo x > x.txt; git add -A; git commit -qm change
+out="$tmp/o6.diff"
+"$S" plan.md "$base" HEAD "$out" >/dev/null 2>&1
+run_case "base plan check runs" has '### true - exit 0'
+run_case "changed plan check does not run" lacks '### echo sneaky'
+run_case "source named" has 'Checks read from the plan as committed at'
+
+# Case 7: plan absent at BASE falls back to the working tree and says so
+mkrepo
+printf '# Plan\n\n- Checks: `true`\n' > plan.md; git add plan.md; git commit -qm plan
+out="$tmp/o7.diff"
+"$S" plan.md "$base" HEAD "$out" >/dev/null 2>&1
+run_case "fallback named" has 'Checks read from the working-tree plan'
+
 exit "$rc"
