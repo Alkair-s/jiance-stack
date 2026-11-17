@@ -34,6 +34,11 @@ Execute the plan with `jiance-stack:subagent-driven-development` when subagents 
 `jiance-stack:testing`: a test that fails first, the smallest change, the test passing. A bad test is replaced
 by a recorded substitute with its reason, in the test checklist or the log.
 
+**Invoking this skill is asking for subagents.** When the owner asks to run a milestone, they are asking for
+the implementer and reviewer subagents that `jiance-stack:subagent-driven-development` uses. Spawn them with the
+Agent tool; do not do their job inline and do not ask first. If the Agent tool is not available, use
+`jiance-stack:executing-plans` and say so.
+
 If the code for the milestone already exists (written earlier or by someone else), do not skip to ticking:
 go straight to Step 3, and write tests first for any behaviour that has none.
 

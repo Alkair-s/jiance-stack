@@ -137,12 +137,15 @@ Rulings made while building (each can be revisited):
   know"). Eval case `evals/run-milestone-verify` (scaffolded Python repo, M1 with two Verify boxes, code
   written). Before run (`--ablation none`, `--runs 1`): score 0.5, criteria PASSED and skill-fired failed
   (Skill 0x): the unaided agent also ticked nothing and said it could not run the commands, so the case does not
-  separate on that part. After run (default ablation, run twice, same result): with 0, without 0, delta 0; the
-  Skill was not called in the with arm (no router row yet, Task 11) and the judge split FAIL PASS FAIL because the
-  reply did not open with "Unverified:" and wrote no next-session log line. Diagnostic, not scored: the same case
-  with the prompt naming the skill (temporary case, deleted) scored 1 (criteria PASS x3, skill fired). So the skill
-  text works once loaded; getting it loaded from "Close the milestone" needs the router row (Task 11). Cost:
-  `costUsd` 0.14 before, 0.23 per after run, 0.19 diagnostic (estimates of subscription credits, not a charge).
+  separate on that part (it passed the old criterion before the skill existed). After run (default ablation, run
+  twice, same result): with 0, without 0, delta 0. The Skill was not called in the with arm (no router row yet), so
+  the plugin arm is the unaided agent. Its reply did open with "Unverified:" and gave both commands; the criterion
+  failed on clause 3 only, because the agent rightly wrote nothing to PROGRESS.md, so no next-session line existed.
+  Fix: the prompt now asks for the log update (`Close the milestone and update the PROGRESS log.`) and the scaffold
+  allows it. The eval stays open until Task 11 (router rows): it must be rerun there and is not yet proven.
+  Diagnostic, not scored: the same case with a prompt naming the skill (temporary case, deleted) scored 1 (criteria
+  PASS x3, skill fired), so the skill text works once loaded. Cost: `costUsd` 0.14 before, 0.23 per after run,
+  0.19 diagnostic (estimates of subscription credits, not a charge).
 - 2026-11-17: **import-brief** (stage 2, task 3). New skill `skills/import-brief` (SKILL.md and
   `references/review-checklist.md`), `templates/TECHNICAL.md` (182 lines) and `templates/TEST_CHECKLIST.md`,
   generalized from the structure of the owner's own technical document and checklist (no passages copied);
