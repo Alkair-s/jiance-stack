@@ -7,6 +7,14 @@ rc=0
 ok() { echo "  ok: $1"; }
 bad() { echo "  FAIL: $1"; rc=1; }
 
+stub="$(mktemp -d)"; marker="$stub/claude-ran"
+printf '#!/bin/sh
+echo ran > "%s"
+exit 1
+' "$marker" > "$stub/claude"; chmod +x "$stub/claude"
+readme=evals/security-review-findings/README.md; cp "$readme" "$stub/readme.bak"
+trap 'cp "$stub/readme.bak" "$readme"; rm -rf "$stub"' EXIT
+PATH="$stub:$PATH"
 [ -f "$S" ] || { bad "script missing: $S"; exit 1; }
 out="$(bash "$S" security-review-findings security-review --dry-run 2>&1)"; code=$?
 [ "$code" = 0 ] && ok "dry run exits 0" || bad "dry run exit $code: $out"
@@ -21,4 +29,13 @@ out2="$(bash "$S" security-review-findings security-review --runs 1 --dry-run 2>
 case "$out2" in *"--runs 1"*) ok "--runs 1" ;; *) bad "--runs 1 not honored" ;; esac
 bash "$S" no-such-case security-review --dry-run >/dev/null 2>&1 && bad "unknown case should fail" || ok "unknown case fails"
 bash "$S" security-review-findings no-such-skill --dry-run >/dev/null 2>&1 && bad "unknown skill should fail" || ok "unknown skill fails"
+[ ! -e "$marker" ] && ok "dry run never starts claude" || bad "dry run started claude"
+printf '
+Judge: opus
+' >> "$readme"
+out3="$(bash "$S" security-review-findings security-review --dry-run 2>&1)"
+case "$out3" in *"--judge-model opus"*) ok "Judge: opus in the README gives --judge-model opus" ;; *) bad "Judge: opus not honoured: $out3" ;; esac
+cp "$stub/readme.bak" "$readme"
+bash "$S" security-review-findings security-review --runs 1 >/dev/null 2>&1
+[ -e "$marker" ] && ok "a real run calls claude (stub)" || bad "stub claude not called on a real run"
 exit "$rc"

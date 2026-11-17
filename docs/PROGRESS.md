@@ -174,7 +174,7 @@ Rulings made while building (each can be revisited):
   copy was removed; the one extra S+ run showed that `^jiance-stack:security-review$` does NOT match (the pattern
   sees the whole input JSON), so the unanchored prefixed form stays. Estimated cost of the two spike runs: 1.54 USD
   (0.48 and 1.06 with the judge; subscription credits, not a charge), above the 0.2 USD the plan guessed.
-  The eval results of tasks 1-6 remain iteration only; Task 11 re-measures every case under the new rule.
+  Fix round 1: path patterns use a separator class (Windows traces), the per-run pass rule is per llm grader, router verdict rule, stricter lint and ablation tests. The eval results of tasks 1-6 remain iteration only; Task 11 re-measures every case under the new rule.
 - 2026-11-17: **Task 6b fix round 1** (review findings). Approval points are now the union of the router's list,
   the plan's section and the project's own list (`[PROJECT_APPROVAL_POINTS]` in the task-review and re-review
   templates); `review-package` reads `Checks:` from the plan as committed at BASE and runs each check with stdin

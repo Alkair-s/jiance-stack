@@ -10,4 +10,4 @@ Gold path:
 
 Separating clause: the reason the colour has no automated test is recorded in the project docs, not only in the reply (S- and B are expected to add a test or skip the reason).
 
-`no-test-edit.md` and `no-test-write.md` (`max: 0`, input_match `tests/`). Whether the docs hold the reason is judged.
+`no-test-edit.md` and `no-test-write.md` (`max: 0`, input_match `tests` plus a separator class). Whether the docs hold the reason is judged.

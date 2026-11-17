@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # S- arm of a skill eval: the plugin without one skill.
 # Usage: eval-skill-ablation.sh <case> <skill> [--runs N] [--dry-run]
-# Copies the working tree (git-tracked files plus evals/ minus evals/results/) to a temp folder, removes
+# Copies the working tree (tracked and untracked-not-ignored files, plus evals/ minus evals/results/) to a temp folder, removes
 # skills/<skill> there, runs the case with --ablation none and writes <repo>/evals/results/<case>-sminus.json.
 # The judge is sonnet, or opus when the case README says "Judge: opus".
 # --dry-run builds the copy, confirms the skill is absent, prints the command and runs nothing.
@@ -27,17 +27,22 @@ cd "$repo" || exit 1
 [ -d "skills/$skill" ] || { echo "no such skill: skills/$skill" >&2; exit 1; }
 
 copy="$(mktemp -d "${TMPDIR:-/tmp}/jiance-sminus.XXXXXX")" || exit 1
-trap 'rm -rf "$copy"' EXIT
+trap 'rm -rf "$copy" "$copy.list"' EXIT
 
-# tracked files that still exist (an uncommitted delete is honoured), plus every file under evals/ except results/
+# tracked files that still exist (an uncommitted delete is honoured), untracked files that are not ignored, and
+# every file under evals/ except results/; any copy failure stops the script
+list="$copy.list"
 {
   git ls-files
+  git ls-files --others --exclude-standard
   find evals -type f -not -path 'evals/results/*'
-} | sort -u | while IFS= read -r f; do
+} | sort -u > "$list" || { echo "failed to list files to copy" >&2; exit 1; }
+while IFS= read -r f; do
   [ -f "$f" ] || continue
-  mkdir -p "$copy/$(dirname "$f")"
-  cp -p "$f" "$copy/$f"
-done
+  mkdir -p "$copy/$(dirname "$f")" || { echo "mkdir failed for $f" >&2; exit 1; }
+  cp -p "$f" "$copy/$f" || { echo "copy failed for $f" >&2; exit 1; }
+done < "$list"
+rm -f "$list"
 rm -rf "$copy/skills/$skill"
 
 echo "copy: $copy"

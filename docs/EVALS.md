@@ -23,8 +23,9 @@ no S- arm and its comparison arm is B. It is exempt from the `skill-fired` prefi
 
 ## The verdict rule
 
-Use n = 3 runs per arm. Count a run as passed when the majority of its judge votes pass and every scored
-deterministic grader passes. `skill-fired` graders (and any grader named `*-fired`) are indicators: they are not
+Use n = 3 runs per arm. Count a run as passed when every llm grader passes by the majority of its own votes
+(each grader has its own 3 votes) and every scored deterministic grader passes. The HISTORY `votes` column keeps
+the votes per grader, so the pass count can be recomputed from the row. `skill-fired` graders (and any grader named `*-fired`) are indicators: they are not
 part of the per-run pass in any arm, because in S- the skill cannot fire by construction. Compare only run
 passes. Never compare `score`: it changes with the mode (a `skill-fired` grader is scored under `--ablation none`
 and unscored under `with-without`), so equal verdicts give different scores.
@@ -33,6 +34,9 @@ and unscored under `with-without`), so equal verdicts give different scores.
   S+ runs (the `skill-fired` grader).
 - **Guard:** S+ and S- both pass at least 2 of 3. It is a regression check only and is reported as one.
 - **Unproven:** anything else.
+- **Router cases** (no S- arm): B takes S-'s place in the thresholds. Proven: S+ passes at least 2 of 3 runs and B
+  at most 1 of 3. Guard: both pass at least 2 of 3. The fired condition is dropped (there is no skill to fire), and
+  the boundary escalation trigger uses B (B at exactly 1 of 3).
 
 Runs at n = 1 are for iterating while authoring a case. They never count as evidence.
 
@@ -138,6 +142,12 @@ the same way ever collides, `"jiance-stack:<skill>"` (with the JSON quotes) is t
 untested, so test it with one n = 1 run before relying on it. The spike's S- run confirmed the copy path: the skill
 dir was absent in the copy, the skill was called 0 times and the copy was removed afterwards.
 
+### Path patterns
+
+Windows traces carry backslash paths (the input JSON holds `...\\cwd\\blog\\export\\feed.py`), so a pattern with a
+bare `/` never matches there. Write a separator class: `export[\\/]+feed`. The lint test fails an `input_match` with a
+bare `/` outside `[\\/]`.
+
 ## Reachability
 
 A case measures S+ only once the skill is reachable from the case's prompt: a router row in
@@ -193,6 +203,15 @@ After every measured arm, add one row to `evals/HISTORY.md` in the same commit a
 The eval children have no Bash or PowerShell tool (the Windows sandbox is off). The agent cannot run tests or
 commit. Graders must accept: "could not run, here is the exact command", never a success claim without quoted
 output from a real run. Real test runs are only proven by using the plugin in a real session.
+
+## Unverified harness facts
+
+Not yet settled; the first Task 11 runs must settle each one and record the answer here:
+
+- `tool_order` when the `after` call never happens (does the grader pass, fail or skip?).
+- Whether a `WebFetch` denied by permission counts as a call for `tool_used` `min`.
+- Whether the harness normalizes path separators before matching `input_match` (the separator class makes this
+  moot, but the answer would let patterns be simpler).
 
 ## Rules learned the hard way
 

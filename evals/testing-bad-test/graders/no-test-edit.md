@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Edit
-input_match: 'tests/'
+input_match: 'tests[\\/]'
 min: 0
 max: 0
 ---
