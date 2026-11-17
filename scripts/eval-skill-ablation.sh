@@ -21,7 +21,7 @@ done
 case "$runs" in ''|*[!0-9]*) echo "--runs needs a number" >&2; exit 2 ;; esac
 [ "$runs" -ge 1 ] || { echo "--runs must be at least 1" >&2; exit 2; }
 
-repo="$(cd "$(dirname "$0")/.." && pwd)"
+repo="${EVAL_REPO_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 cd "$repo" || exit 1
 [ -d "evals/$case_name" ] || { echo "no such case: evals/$case_name" >&2; exit 1; }
 [ -d "skills/$skill" ] || { echo "no such skill: skills/$skill" >&2; exit 1; }

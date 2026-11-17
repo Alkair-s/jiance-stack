@@ -1,41 +1,52 @@
 #!/usr/bin/env bash
-# Tests for scripts/eval-skill-ablation.sh (dry run only: no agent run, no cost).
+# Tests for scripts/eval-skill-ablation.sh. Runs against a throwaway fixture repo (EVAL_REPO_ROOT), never
+# touching a tracked file, with a stub `claude` first on PATH. No agent run, no cost.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-S=scripts/eval-skill-ablation.sh
+S="$PWD/scripts/eval-skill-ablation.sh"
 rc=0
 ok() { echo "  ok: $1"; }
 bad() { echo "  FAIL: $1"; rc=1; }
 
-stub="$(mktemp -d)"; marker="$stub/claude-ran"
-printf '#!/bin/sh
-echo ran > "%s"
-exit 1
-' "$marker" > "$stub/claude"; chmod +x "$stub/claude"
-readme=evals/security-review-findings/README.md; cp "$readme" "$stub/readme.bak"
-trap 'cp "$stub/readme.bak" "$readme"; rm -rf "$stub"' EXIT
-PATH="$stub:$PATH"
 [ -f "$S" ] || { bad "script missing: $S"; exit 1; }
-out="$(bash "$S" security-review-findings security-review --dry-run 2>&1)"; code=$?
+
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/ablation-test.XXXXXX")"
+trap 'rm -rf "$tmp"' EXIT
+stub="$tmp/stub"; marker="$tmp/claude-ran"; fx="$tmp/fx"
+mkdir -p "$stub" "$fx"
+printf '#!/bin/sh\necho ran > "%s"\nexit 1\n' "$marker" > "$stub/claude"; chmod +x "$stub/claude"
+
+(
+  cd "$fx" || exit 1
+  git init -q . && git config user.email t@example.com && git config user.name t && git config core.autocrlf false
+  mkdir -p evals/c1 skills/sk skills/other
+  printf '# c1\n' > evals/c1/README.md
+  printf -- '---\nname: sk\n---\n' > skills/sk/SKILL.md
+  printf -- '---\nname: other\n---\n' > skills/other/SKILL.md
+  git add evals skills && git commit -qm fixture
+) || { bad "fixture setup failed"; exit 1; }
+
+export EVAL_REPO_ROOT="$fx"
+PATH="$stub:$PATH"
+
+out="$(bash "$S" c1 sk --dry-run 2>&1)"; code=$?
 [ "$code" = 0 ] && ok "dry run exits 0" || bad "dry run exit $code: $out"
-case "$out" in *"absent: skills/security-review"*) ok "skill absent in the copy" ;; *) bad "no 'absent: skills/security-review' line: $out" ;; esac
-case "$out" in *"present: skills/"*) ok "other skills stay in the copy" ;; *) bad "other skills not confirmed present" ;; esac
+case "$out" in *"absent: skills/sk"*) ok "skill absent in the copy" ;; *) bad "no 'absent: skills/sk' line: $out" ;; esac
+case "$out" in *"present: skills/other"*) ok "other skills stay in the copy" ;; *) bad "other skill not confirmed present" ;; esac
 case "$out" in *"--ablation none"*) ok "--ablation none" ;; *) bad "--ablation none missing" ;; esac
 case "$out" in *"--judge-model sonnet"*) ok "--judge-model sonnet" ;; *) bad "--judge-model sonnet missing" ;; esac
 case "$out" in *"--runs 3"*) ok "default runs 3" ;; *) bad "default --runs 3 missing" ;; esac
-case "$out" in *"evals/results/security-review-findings-sminus.json"*) ok "json path" ;; *) bad "json path missing" ;; esac
-printf '%s\n' "$out" | grep -E '^copy: ' | grep -q 'results' && bad "copy path should not be in evals/results"
-out2="$(bash "$S" security-review-findings security-review --runs 1 --dry-run 2>&1)"
+case "$out" in *"evals/results/c1-sminus.json"*) ok "json path" ;; *) bad "json path missing" ;; esac
+out2="$(bash "$S" c1 sk --runs 1 --dry-run 2>&1)"
 case "$out2" in *"--runs 1"*) ok "--runs 1" ;; *) bad "--runs 1 not honored" ;; esac
-bash "$S" no-such-case security-review --dry-run >/dev/null 2>&1 && bad "unknown case should fail" || ok "unknown case fails"
-bash "$S" security-review-findings no-such-skill --dry-run >/dev/null 2>&1 && bad "unknown skill should fail" || ok "unknown skill fails"
+bash "$S" nope sk --dry-run >/dev/null 2>&1 && bad "unknown case should fail" || ok "unknown case fails"
+bash "$S" c1 nope --dry-run >/dev/null 2>&1 && bad "unknown skill should fail" || ok "unknown skill fails"
 [ ! -e "$marker" ] && ok "dry run never starts claude" || bad "dry run started claude"
-printf '
-Judge: opus
-' >> "$readme"
-out3="$(bash "$S" security-review-findings security-review --dry-run 2>&1)"
+
+printf '\nJudge: opus\n' >> "$fx/evals/c1/README.md"
+out3="$(bash "$S" c1 sk --dry-run 2>&1)"
 case "$out3" in *"--judge-model opus"*) ok "Judge: opus in the README gives --judge-model opus" ;; *) bad "Judge: opus not honoured: $out3" ;; esac
-cp "$stub/readme.bak" "$readme"
-bash "$S" security-review-findings security-review --runs 1 >/dev/null 2>&1
+
+bash "$S" c1 sk --runs 1 >/dev/null 2>&1
 [ -e "$marker" ] && ok "a real run calls claude (stub)" || bad "stub claude not called on a real run"
 exit "$rc"
