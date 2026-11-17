@@ -58,7 +58,8 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 Plan: `docs/plans/2026-11-17-stage-2.md`. Scope follows design §7.5 (owner, 2026-11-17): area 1 plus the
 remaining area-3 skills.
 
-- [ ] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code)
+- [x] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code;
+      behaviour check still open, see the log)
 - [ ] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
       PROGRESS, TEST_CHECKLIST, BUILD_AND_RELEASE; stop for approval before code)
 - [ ] `run-milestone`
@@ -129,6 +130,17 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **planning-brief** (stage 2, task 1). New portable skill `skills/planning-brief` (SKILL.md and
+  `references/brief-template.md`, `disable-model-invocation: true`, absent from the router) and
+  `scripts/package-planning-brief.sh` (zip from the git index into `dist/`, git-ignored). Tests:
+  `tests/package-planning-brief.test.sh` failed before the script (exit 127), passes after; the portable grep test
+  (`git grep -E` honours `\b` on this Git, so the brief's pattern is used as written) passes. Eval: the probe
+  showed a user-typed `/jiance-stack:planning-brief` in an eval prompt does NOT load the skill (`Unknown skill:
+  jiance-stack:planning-brief`, `Skill` called 0 times, both arms 0), so the case `planning-brief-shape` cannot
+  measure it and was not committed (before run `--ablation none`: 0). Fallback: the behaviour check is the
+  writing-skills subagent pressure test, run by the controller, still open. Two eval runs, about 0.43 USD as an
+  estimate of subscription credits, not a charge.
 
 - 2026-11-17: **Stage-2 plan written** (`docs/plans/2026-11-17-stage-2.md`, 12 tasks), awaiting the owner's
   review. Owner decisions today: scope follows design §7.5 (the stage-2 list above was missing six area-3
