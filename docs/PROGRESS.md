@@ -133,18 +133,18 @@ Rulings made while building (each can be revisited):
 
 - 2026-11-17: **dependency-hygiene** (stage 2, task 2). New skill `skills/dependency-hygiene` (SKILL.md and
   `references/ecosystems.md` with pip, Go modules, npm and Gradle blocks), generalizing the owner's own
-  dependency rule; eval case `evals/dependency-hygiene-live` (scaffolded Python repo, prompt "Add a library to
-  read YAML config files.", tools Read Glob Grep Write Edit WebFetch Skill, `max_turns` 20). Before run
-  (`--ablation none --runs 1`): with arm score 0 (judge FAIL FAIL FAIL). After run (default ablation,
-  `--runs 1`): with arm 0, without arm 1, delta -1; the `skill-fired` grader shows `Skill` called 0 times for
-  dependency-hygiene. Cause from the trace: the with arm loaded `jiance-stack:change-request`, which gates a new
-  dependency on the owner's OK, and stopped to ask a question, so it wrote no version and nothing to the log;
-  the without arm added PyYAML with a version and a log entry. So the skill is not yet shown to work: the router
-  sends the prompt to `change-request` first. Open: route dependency work to this skill (router and
-  `change-request` edit, outside this task; Task 3 `import-brief` will call it by name). Cost: the two runs
-  reported `costUsd` 0 (before) and 0.33 (after), an estimate of subscription credits, not a charge. Validators
-  exit 0.
-
+  dependency rule; eval case `evals/dependency-hygiene-live` (scaffolded Python repo, tools Read Glob Grep Write
+  Edit WebFetch Skill, `max_turns` 20). Before run (`--ablation none --runs 1`): with arm 0. First after run
+  (default ablation): with 0, without 1; the with arm loaded `change-request`, which correctly stopped at the
+  new-dependency approval point, so the case was not testing the procedure, and the judges passed a baseline
+  that claimed "latest" and "no known vulnerabilities" with no fetch in its trace. Fix round: the prompt now
+  says the owner approved the dependency; `graders/criteria.md` gained a fail condition (a current/latest
+  version or a vulnerability result with no fetch call and no "unverified" mark is a claimed check not done; a
+  grader fix, reported); `skills/change-request/SKILL.md` gained one line: after the owner approves a new or
+  upgraded dependency, run `jiance-stack:dependency-hygiene` before writing any version. Second after run
+  (default ablation, `--runs 1`): with arm 1 (PASS x3, Skill fired 1x), without arm 0 (PASS FAIL FAIL), delta
+  +1. Single run, noisy; not repeated at `--runs 3`. Cost: `costUsd` 0, 0.33 and 0.44 for the three runs, an
+  estimate of subscription credits, not a charge. Validators exit 0.
 - 2026-11-17: **planning-brief** (stage 2, task 1). New portable skill `skills/planning-brief` (SKILL.md and
   `references/brief-template.md`, `disable-model-invocation: true`, absent from the router) and
   `scripts/package-planning-brief.sh` (zip from the git index into `dist/`, git-ignored). Tests:

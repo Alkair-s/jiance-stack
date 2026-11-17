@@ -44,6 +44,9 @@ the project's own docs or principles that its rules do not already ask for; new 
 unsure or the project says "always ask". At one of them, show what you would do, stop, and wait for the owner's
 explicit OK. A general "go ahead" on the task does not approve a contract change, a second module or a helper.
 
+Once the owner has approved a new or upgraded dependency, run `jiance-stack:dependency-hygiene` before you write any
+version number.
+
 ## The steps
 
 ### 0. Intent check, before onboarding
