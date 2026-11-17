@@ -14,7 +14,7 @@ target goes to the owner before any optimizing starts (P4, P8).
 
 ## Step 1: Define the targets
 
-Targets live in the project's technical document (the non-functional targets table, see `templates/TECHNICAL.md`
+Targets live in the project's technical document (the non-functional targets table, see `../../templates/TECHNICAL.md`
 in this plugin). If the project has none, propose them to the owner and write them in only after approval. Each
 target has:
 
@@ -52,7 +52,10 @@ Fill `measured` with the median, the range and the run count. Set `verdict` to o
 | within limit | above the target, at or below the hard limit |
 | missed | above the hard limit, checklist passed |
 | apparent miss | every run is above the hard limit, but the checklist found gaps (few runs, no warm-up, an outlier): report it as a miss with the gaps named |
-| inconclusive | a gap could change the verdict (for example runs on both sides of the limit): name it and rerun first |
+| inconclusive | runs fall on both sides of the hard limit, or a gap could move the result across it: name the gap. If any run is above the hard limit, it also goes to the owner before any optimizing |
+| not measured | the measurement could not be run: leave `measured` empty and give the command |
+
+Precedence: if every run is above the hard limit, the verdict is apparent miss, never inconclusive.
 
 Record the table in the project's log (`PROGRESS.md` or the place its rules name).
 
@@ -76,6 +79,6 @@ leave `measured` empty with the verdict "not measured". Never write a number you
 | Thought | Reality |
 |---|---|
 | "It missed, I'll just speed it up" | Optimizing is the owner's call. Report first. |
-| "One run was over the limit, that is a miss" | One run is not a measurement. Vet it. |
+| "One run was over the limit, that is a miss" | One run is not a measurement. Vet it, and report it as an apparent miss. |
 | "The timing code is cheap, ship it" | Instrumentation stays out of release builds. |
 | "We met it, but more speed is free" | Do not optimize past a met target. |
