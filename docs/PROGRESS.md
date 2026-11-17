@@ -60,7 +60,7 @@ remaining area-3 skills.
 
 - [x] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code;
       behaviour checked by a pressure test, see the log)
-- [ ] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
+- [x] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
       PROGRESS, TEST_CHECKLIST, BUILD_AND_RELEASE; stop for approval before code)
 - [ ] `run-milestone`
 - [ ] `performance-targets` (uses `benchmark-checklist`)
@@ -131,6 +131,17 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-17: **import-brief** (stage 2, task 3). New skill `skills/import-brief` (SKILL.md and
+  `references/review-checklist.md`), `templates/TECHNICAL.md` (182 lines) and `templates/TEST_CHECKLIST.md`,
+  generalized from the structure of the owner's own technical document and checklist (no passages copied);
+  `BUILD_AND_RELEASE.md` is mentioned only where it applies and has no template (task 7 owns release docs). Eval
+  case `evals/import-brief-review` (empty repo with a `docs/brief.md` holding the offline against cloud-sync
+  contradiction and an owner name). Before run (`--ablation none --runs 1`): score 0.5, the criteria grader PASSED
+  (PASS x3) and only `skill-fired` failed (Skill called 0x), because the unaided agent also flagged the
+  contradiction and stopped to ask; so before the skill the case does not separate on the criterion, only on the
+  skill firing. After run (default ablation, `--runs 1`): with arm 1 (PASS x3, Skill fired 1x), without arm 0
+  (FAIL x3), delta +1. Single run, noisy; not repeated. Cost: `costUsd` 0.17 before, 0.34 after (estimates of
+  subscription credits, not a charge). Gates exit 0; `git grep 'superpowers:' -- skills` prints nothing.
 - 2026-11-17: **dependency-hygiene** (stage 2, task 2). New skill `skills/dependency-hygiene` (SKILL.md and
   `references/ecosystems.md` with pip, Go modules, npm and Gradle blocks), generalizing the owner's own
   dependency rule; eval case `evals/dependency-hygiene-live` (scaffolded Python repo, tools Read Glob Grep Write
