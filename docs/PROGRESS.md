@@ -68,7 +68,7 @@ remaining area-3 skills.
 - [ ] `security-review`
 - [ ] `manual-release`
 - [ ] `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
-- [ ] `dependency-hygiene` (new, from the Wall Rose D29 rule)
+- [x] `dependency-hygiene` (new, from the Wall Rose D29 rule)
 - [ ] `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
 - [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
 - [ ] Templates not needed by stage 1: planning brief, technical document, TEST_CHECKLIST, BUILD_AND_RELEASE,
@@ -130,6 +130,20 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-17: **dependency-hygiene** (stage 2, task 2). New skill `skills/dependency-hygiene` (SKILL.md and
+  `references/ecosystems.md` with pip, Go modules, npm and Gradle blocks), generalizing the owner's own
+  dependency rule; eval case `evals/dependency-hygiene-live` (scaffolded Python repo, prompt "Add a library to
+  read YAML config files.", tools Read Glob Grep Write Edit WebFetch Skill, `max_turns` 20). Before run
+  (`--ablation none --runs 1`): with arm score 0 (judge FAIL FAIL FAIL). After run (default ablation,
+  `--runs 1`): with arm 0, without arm 1, delta -1; the `skill-fired` grader shows `Skill` called 0 times for
+  dependency-hygiene. Cause from the trace: the with arm loaded `jiance-stack:change-request`, which gates a new
+  dependency on the owner's OK, and stopped to ask a question, so it wrote no version and nothing to the log;
+  the without arm added PyYAML with a version and a log entry. So the skill is not yet shown to work: the router
+  sends the prompt to `change-request` first. Open: route dependency work to this skill (router and
+  `change-request` edit, outside this task; Task 3 `import-brief` will call it by name). Cost: the two runs
+  reported `costUsd` 0 (before) and 0.33 (after), an estimate of subscription credits, not a charge. Validators
+  exit 0.
 
 - 2026-11-17: **planning-brief** (stage 2, task 1). New portable skill `skills/planning-brief` (SKILL.md and
   `references/brief-template.md`, `disable-model-invocation: true`, absent from the router) and
