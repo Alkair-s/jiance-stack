@@ -56,18 +56,20 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 ### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6, 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
-(owner, 2026-11-17): area 1 plus the remaining area-3 skills. The owner limited the 2026-11-17 session to tasks
-1-6; tasks 7-12 and the final whole-branch review wait for the owner's go.
+(owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
+tasks 1-6, then added 6b and 6c (spec `docs/specs/2026-11-17-review-eval-hardening.md`). Tasks 7-12 and the
+final whole-branch review wait for the owner's go.
 
 Next session must know:
-- The evals `run-milestone-verify`, `performance-targets-miss` and `security-review-findings` are not proven yet.
-  The router's "not shipped yet" note keeps stage-2 skills from loading, so rerun those three cases with
-  `--runs 3` in Task 11, after the router rows land. `import-brief-review` and `dependency-hygiene-live` passed
-  only one run each, so rerun them there too.
-- `--ablation none` still loads the rest of the plugin, so a "before" run for a new skill proves only that the
-  new skill did not fire. Three cases (import-brief, performance-targets, security-review) pass the criterion
-  without the skill. They guard against regressions but do not show that the skill adds anything.
-- Deferred minors for the final review: performance-targets red flag 2 calls a single over-limit run an
+- From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md`. Build review packages and
+  briefs with the repo's own `skills/subagent-driven-development/scripts/` (the installed plugin copy predates
+  6b). Evals follow the rewritten `docs/EVALS.md`: n = 1 runs while authoring are iteration only.
+- No eval result counts as evidence yet. Task 11, step 6 stops for the owner with the run count and the
+  estimated usage, then re-measures every case (stage 1 and 2) with S+, S- and B. The first runs settle the
+  "Unverified harness facts" in `docs/EVALS.md`. Use `evals/HISTORY.md` costs for the estimate (the 6c spike cost
+  about 1.54 USD for one case at n = 1, well above the 0.2 USD guess).
+- Deferred minors for the final review: the ablation script's header does not document `EVAL_REPO_ROOT`; some
+  new lines in `gates.md` and the SDD files run past the 120-column wrap; performance-targets red flag 2 calls a single over-limit run an
   "apparent miss" (the definition needs every run over the limit; say "report it to the owner"), and its
   step 4 should point to the inconclusive-with-a-run-over-limit rule; security-review step 3 does not name its
   severity levels; dependency-hygiene should say an OSV answer with no `vulns` key also means no known
