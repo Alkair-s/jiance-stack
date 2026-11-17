@@ -53,10 +53,25 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (plan written, awaiting the owner's review)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6 of 12 done, not merged or pushed)
 
-Plan: `docs/plans/2026-11-17-stage-2.md`. Scope follows design §7.5 (owner, 2026-11-17): area 1 plus the
-remaining area-3 skills.
+Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
+(owner, 2026-11-17): area 1 plus the remaining area-3 skills. The owner limited the 2026-11-17 session to tasks
+1-6; tasks 7-12 and the final whole-branch review wait for the owner's go.
+
+Next session must know:
+- The evals `run-milestone-verify`, `performance-targets-miss` and `security-review-findings` are not proven yet.
+  The router's "not shipped yet" note keeps stage-2 skills from loading, so rerun those three cases with
+  `--runs 3` in Task 11, after the router rows land. `import-brief-review` and `dependency-hygiene-live` passed
+  only one run each, so rerun them there too.
+- `--ablation none` still loads the rest of the plugin, so a "before" run for a new skill proves only that the
+  new skill did not fire. Three cases (import-brief, performance-targets, security-review) pass the criterion
+  without the skill. They guard against regressions but do not show that the skill adds anything.
+- Deferred minors for the final review: performance-targets red flag 2 calls a single over-limit run an
+  "apparent miss" (the definition needs every run over the limit; say "report it to the owner"), and its
+  step 4 should point to the inconclusive-with-a-run-over-limit rule; security-review step 3 does not name its
+  severity levels; dependency-hygiene should say an OSV answer with no `vulns` key also means no known
+  vulnerability; one long line in import-brief step 4.
 
 - [x] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code;
       behaviour checked by a pressure test, see the log)
