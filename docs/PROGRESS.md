@@ -81,6 +81,12 @@ Next session must know:
 - [x] `performance-targets` (uses `benchmark-checklist`)
 - [x] `benchmark-checklist` (from pstack)
 - [x] `security-review`
+- [ ] Task 6b: review system hardening (one gates file for reviewers, check output in review packages,
+      evidence state on completion), spec `docs/specs/2026-11-17-review-eval-hardening.md`
+- [ ] Task 6c: eval method hardening (skill-level ablation, verdict rule, Sonnet checks with an Opus main judge,
+      deterministic graders, case READMEs, `evals/HISTORY.md`, lint test)
+- [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method, after telling the owner the
+      run count and the estimated usage
 - [ ] `manual-release`
 - [ ] `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
 - [x] `dependency-hygiene` (new, from the Wall Rose D29 rule)
@@ -146,6 +152,16 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-17: **Review and eval system review** (owner's request). Spec
+  `docs/specs/2026-11-17-review-eval-hardening.md` lists 10 eval flaws (E1-E10) and 8 review flaws (R1-R8) found
+  in tasks 1-6. The main one: evals compared the plugin with no plugin, not the plugin with the new skill against
+  the plugin without it. Other flaws: scores that cannot be compared across ablation modes, Haiku judges by
+  default, tool facts judged on traces with the middle cut out, four differing approval-point lists in the
+  reviewer templates, no severity floor for hard-rule breaks, and no evidence state on completion. Owner
+  decisions: an Opus main judge that delegates checks to Sonnet; no new dependency for reading JSON; re-measure
+  every case (stage 1 and 2) in Task 11 after telling the owner the run count; new Tasks 6b and 6c before Task 7.
+  The plan gains Tasks 6b and 6c, a `Checks:` line in its Global Constraints, and Task 11 steps 6-9. Until Task 11,
+  the eval results of tasks 1-6 count as iteration only, not as evidence.
 - 2026-11-17: **security-review** (stage 2, task 6). New skill `skills/security-review` (collects the technical document's section 8 invariants and section 12 review focus; reviewers dispatched as `interrogate` does, models from `config/models.md`, "Invoking this skill is asking for subagents"; every finding goes to the owner before any fix; fixes via `jiance-stack:testing`; accepted risks into known limitations; one line that the built-in `/security-review` reviews a diff only). Eval case `evals/security-review-findings` (tiny Python service, invariant "never write the access token to logs", `app/client.py` logs it; prompt "Do the pre-release security review."). Before run (`--ablation none`, `--runs 1`): score 0.5, criteria PASSED, skill-fired failed: the unaided agent already finds the logging and changes nothing. After run (default ablation): with 1 (criteria and skill-fired both passed, `jiance-stack:security-review` fired), without 1, delta 0 (the unaided arm also passes the criterion). So the skill fired but the case is a regression guard on the criterion, not a separator; one run only, so rerun with `--runs 3` at Task 11 (router rows). Cost: `costUsd` 0.15 before, 0.63 after (both arms) (estimates of subscription credits, not a charge).
 - 2026-11-17: **performance-targets and benchmark-checklist** (stage 2, task 5). New skill `skills/performance-targets` (targets table target | hard limit | method | measured | verdict, mapped from the technical document's table; debug-only instrumentation; measure at the end and vet with benchmark-checklist; a miss goes to the owner before any optimizing) and `skills/benchmark-checklist` adapted from pstack (UPSTREAM.md row). Eval case `evals/performance-targets-miss` (tiny Python parser, N1 hard limit 200 ms, three runs at 340, 360, 900 ms with no warm-up). Before run (`--ablation none`): score 0.33, criterion PASSED, both skill-fired graders failed (0x): the unaided agent already reports and stops, so the case is a regression guard on the criterion. After run 1: with 1, without 0, delta 1 (the without arm was a split vote, FAIL FAIL PASS); benchmark-checklist fired 1x, performance-targets 0x (no router row yet). Diagnostic (temporary case naming the skill, deleted): performance-targets fired, but the criterion failed x3 because the skill's verdict said "inconclusive" instead of reporting a miss; fixed by adding an "apparent miss" verdict (every run over the hard limit still goes to the owner). After run 2 with the fixed skill (the one allowed rerun): with 1, without 1, delta 0, neither skill fired. So the result is unproven and noisy; it stays open until Task 11 (router rows) and must be rerun then with `--runs 3`. Cost: `costUsd` 0.15 before, 0.29 and 0.26 per after run (both arms), 0.21 diagnostic (estimates of subscription credits, not a charge).
 - 2026-11-17: **run-milestone** (stage 2, task 4). New skill `skills/run-milestone` (plan via writing-plans,
