@@ -68,10 +68,11 @@ Example:
 copying a folder.
 **Rule:** do not bring the archive format back as the default.
 
-## 6. State model (or core concept table)
+## 6. State model or core concept table
 
 Purpose: the one authoritative description of the main entity and its states or the main concepts, where the
-project has one. If the project has none, write "Not applicable" and one line why.
+project has one. Where the owner already decided them, add the modules that own them and the rule for how modules
+talk to each other. If the project has none of this, write "Not applicable" and one line why.
 
 Example:
 
@@ -81,20 +82,10 @@ Example:
 | complete | every file verified | pruned by the retention rule |
 | failed | run stopped early | removed by the next run |
 
-## 7. Modules and boundary rule
+Optional modules and their rule: `scan` lists files, `store` writes snapshots, `prune` removes old ones. A module
+calls another only through its documented public interface, never its internals.
 
-Purpose: the pieces of the system and how they may talk to each other, when the owner has a structure in mind.
-Say what each piece is for, not how it works inside.
-
-Example:
-
-- `scan`: lists the files to copy.
-- `store`: writes and reads snapshots.
-- `prune`: decides which snapshots to remove.
-
-Boundary rule: a module calls another only through its documented public interface, never its internals.
-
-## 8. Error-handling requirements
+## 7. Error-handling requirements
 
 Purpose: what the system must do when something goes wrong, so failures are designed and not discovered.
 
@@ -104,7 +95,7 @@ Example:
 - Out of disk space stops the run and marks the snapshot failed.
 - Interruption leaves the snapshot pending; the next run cleans it up.
 
-## 9. Testing strategy
+## 8. Testing strategy
 
 Purpose: how each part will be verified, and what honestly cannot be automated.
 
@@ -114,7 +105,7 @@ Example:
 - End to end: back up a small tree, change one file, back up again, check the unchanged files are shared.
 - Remote storage: not tested, because it needs accounts. Covered by a manual checklist if it is ever added.
 
-## 10. Explicitly rejected
+## 9. Explicitly rejected
 
 Purpose: ideas that were considered and refused, so they are not added back "for completeness". One line of
 reason each.
@@ -124,7 +115,7 @@ Example:
 - Remote storage backends: too much scope for a single-user tool.
 - A background process that watches the folder: not needed for on-demand backups.
 
-## 11. Open items for the technical document
+## 10. Open items for the technical document
 
 Purpose: things left open on purpose. The next phase decides them and justifies the choice.
 

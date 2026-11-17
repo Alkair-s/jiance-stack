@@ -29,8 +29,9 @@ Find out what the owner actually wants and why before you write anything.
 - Start with the objective: who uses this, what they can do when it works, what is out of the picture.
 - Then, in this order of need: hard constraints, the big technical choices, the main entities and their states,
   what can go wrong, how it will be tested, what the owner does not want.
-- For every decision ask for the reason, and for the known limit of the choice. A decision without a reason
-  does not go in the brief.
+- For every decision ask for the reason, and for the known limit of the choice. When the reason cannot be asked
+  (the owner has gone, or the input is pasted notes), keep the decision, write "Reasoning: not given, ask before
+  the technical document" and list it under the open items.
 - When the owner changes their mind, ask what changed it and write both positions down. Do not smooth it over.
 - When a point is genuinely undecided, do not push for an answer: it becomes an open item for the technical
   document.
@@ -51,13 +52,13 @@ Use `references/brief-template.md` for the exact sections and a neutral example 
 4. **Decisions.** Each one as Decision, Reasoning, Known limitation.
 5. **Reversed decisions.** Each marked "reversed, do not reopen", with the first position, the final position
    and the reason for the change, so the next phase does not argue it again.
-6. **State model or core concept table**, where the project has one. The authoritative version. Keep the
-   section and write "Not applicable" with one line why when there is nothing like it.
-7. **Modules**, with the rule for how modules may call each other, when the owner has a structure in mind.
-8. **Error-handling requirements.**
-9. **Testing strategy.** Say what cannot be automated and what replaces it.
-10. **Explicitly rejected items**, so they are not added back "for completeness".
-11. **Open items for the technical document.** Things left on purpose to the next phase.
+6. **State model or core concept table**, where the project has one. The authoritative version: the entities, their
+   states, and, where the owner already decided them, the modules that own them and the rule for how modules
+   talk to each other. Keep the section and write "Not applicable" with one line why when there is nothing like it.
+7. **Error-handling requirements.**
+8. **Testing strategy.** Say what cannot be automated and what replaces it.
+9. **Explicitly rejected items**, so they are not added back "for completeness".
+10. **Open items for the technical document.** Things left on purpose to the next phase.
 
 Write in plain words. One idea per sentence. Do not invent decisions: everything in the brief comes from the
 owner. If you propose something, label it "Proposal, not yet agreed" and put it under the open items.
@@ -67,7 +68,7 @@ owner. If you propose something, label it "Proposal, not yet agreed" and put it 
 Before handing over, check the brief against this list and fix what fails:
 
 - It opens with the instructions for the next phase.
-- Every decision has a reason; every reversed decision has both positions and the words "do not reopen".
+- Every decision has a reason (or the "not given" line plus an open item); every reversed decision has both positions and the words "do not reopen".
 - Every rejected idea from the conversation is under the rejected items.
 - Every unsettled point is under the open items, not decided by you.
 - It contains no source code and no personal details.

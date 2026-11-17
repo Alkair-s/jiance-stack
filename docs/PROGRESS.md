@@ -59,7 +59,7 @@ Plan: `docs/plans/2026-11-17-stage-2.md`. Scope follows design §7.5 (owner, 202
 remaining area-3 skills.
 
 - [x] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code;
-      behaviour check still open, see the log)
+      behaviour checked by a pressure test, see the log)
 - [ ] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
       PROGRESS, TEST_CHECKLIST, BUILD_AND_RELEASE; stop for approval before code)
 - [ ] `run-milestone`
@@ -138,9 +138,14 @@ Rulings made while building (each can be revisited):
   (`git grep -E` honours `\b` on this Git, so the brief's pattern is used as written) passes. Eval: the probe
   showed a user-typed `/jiance-stack:planning-brief` in an eval prompt does NOT load the skill (`Unknown skill:
   jiance-stack:planning-brief`, `Skill` called 0 times, both arms 0), so the case `planning-brief-shape` cannot
-  measure it and was not committed (before run `--ablation none`: 0). Fallback: the behaviour check is the
-  writing-skills subagent pressure test, run by the controller, still open. Two eval runs, about 0.43 USD as an
-  estimate of subscription credits, not a charge.
+  measure it and was not committed (before run `--ablation none`: 0). The eval harness cannot load a user-only
+  skill, so the recorded behaviour check is the pressure test (design section 12 allows it): two fresh Sonnet
+  agents got the same neutral notes (a Go CLI backing up a notes folder to a USB drive, one decision reversed
+  mid-notes, one rejected idea). With the skill: PASS, the brief opens with instructions for the next phase,
+  sections in the 7.1 order, the reversed copy strategy has both positions and "do not reopen", the rejected
+  zip-per-run idea is under rejected items, no code (90 lines). Without the skill: FAIL, no next-phase
+  instructions and the reversed decision not flagged (27 lines). Two eval runs, about 0.43 USD as an estimate of
+  subscription credits, not a charge.
 
 - 2026-11-17: **Stage-2 plan written** (`docs/plans/2026-11-17-stage-2.md`, 12 tasks), awaiting the owner's
   review. Owner decisions today: scope follows design §7.5 (the stage-2 list above was missing six area-3
