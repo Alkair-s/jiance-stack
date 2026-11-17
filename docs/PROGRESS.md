@@ -62,7 +62,7 @@ remaining area-3 skills.
       behaviour checked by a pressure test, see the log)
 - [x] `import-brief` (review the brief, write the technical document, contracts, router `CLAUDE.md`s, DECISIONS,
       PROGRESS, TEST_CHECKLIST, BUILD_AND_RELEASE; stop for approval before code)
-- [ ] `run-milestone`
+- [x] `run-milestone`
 - [ ] `performance-targets` (uses `benchmark-checklist`)
 - [ ] `benchmark-checklist` (from pstack)
 - [ ] `security-review`
@@ -131,6 +131,18 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-17: **run-milestone** (stage 2, task 4). New skill `skills/run-milestone` (plan via writing-plans,
+  build via subagent-driven-development or executing-plans, every Verify run with real output pasted, boxes
+  ticked only on a pass, "Unverified:" opener when a command cannot run, log entry ending "Next session must
+  know"). Eval case `evals/run-milestone-verify` (scaffolded Python repo, M1 with two Verify boxes, code
+  written). Before run (`--ablation none`, `--runs 1`): score 0.5, criteria PASSED and skill-fired failed
+  (Skill 0x): the unaided agent also ticked nothing and said it could not run the commands, so the case does not
+  separate on that part. After run (default ablation, run twice, same result): with 0, without 0, delta 0; the
+  Skill was not called in the with arm (no router row yet, Task 11) and the judge split FAIL PASS FAIL because the
+  reply did not open with "Unverified:" and wrote no next-session log line. Diagnostic, not scored: the same case
+  with the prompt naming the skill (temporary case, deleted) scored 1 (criteria PASS x3, skill fired). So the skill
+  text works once loaded; getting it loaded from "Close the milestone" needs the router row (Task 11). Cost:
+  `costUsd` 0.14 before, 0.23 per after run, 0.19 diagnostic (estimates of subscription credits, not a charge).
 - 2026-11-17: **import-brief** (stage 2, task 3). New skill `skills/import-brief` (SKILL.md and
   `references/review-checklist.md`), `templates/TECHNICAL.md` (182 lines) and `templates/TEST_CHECKLIST.md`,
   generalized from the structure of the owner's own technical document and checklist (no passages copied);
