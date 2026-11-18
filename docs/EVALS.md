@@ -206,9 +206,14 @@ output from a real run. Real test runs are only proven by using the plugin in a 
 
 ## Unverified harness facts
 
+Observed (case `manual-release-secrets`, Claude Code 2.1.327, 2026-11-18):
+
+- `tool_used` and `tool_order` match `tool` exactly: `Edit|Write` counted 0 calls although Edit ran, so "either
+  Write or Edit" cannot be a deterministic grader. Leave it to the judge or name one tool.
+- `tool_order` fails when its `before` or `after` tool is never called.
+
 Not yet settled; the first Task 11 runs must settle each one and record the answer here:
 
-- `tool_order` when the `after` call never happens (does the grader pass, fail or skip?).
 - Whether a `WebFetch` denied by permission counts as a call for `tool_used` `min`.
 - Whether the harness normalizes path separators before matching `input_match` (the separator class makes this
   moot, but the answer would let patterns be simpler).
