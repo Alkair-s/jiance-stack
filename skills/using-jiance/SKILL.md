@@ -53,9 +53,11 @@ or edited until the owner has confirmed what they want.
    jiance-stack default it replaces (for example a commit format instead of Conventional Commits): the role
    map's `replaces P<n>` cell counts as that mention; a conflict that first comes up later gets one sentence.
 2. **New project from scratch.** An empty or nearly empty repo, or a planning brief to turn into a project.
-   The new-project skills (planning-brief, import-brief, run-milestone and the rest) are stage 2 and not
-   shipped yet (see below). For now, use `jiance-stack:brainstorming`,
-   then `jiance-stack:writing-plans`, and follow the plan with the approval points below.
+   A brief already in the repo (for example `docs/brief.md`): run `jiance-stack:import-brief` first; it reviews
+   the brief, writes the technical document and project files, and stops for approval before any code. No brief:
+   suggest the owner run `/jiance-stack:planning-brief` (here, or in a claude.ai chat with the zip from
+   `scripts/package-planning-brief.sh`), or use `jiance-stack:brainstorming` when the owner prefers. When
+   `PROGRESS` has milestones to build, use `jiance-stack:run-milestone`. Follow the approval points below.
 3. **General purpose.** Questions, reviews, explanations, writing and debugging that are not tied to a
    project workflow. Pick from the trigger table.
 
@@ -88,6 +90,20 @@ If you cannot tell which area applies, ask the owner one short question.
 | A bug, a failing test or unexpected behaviour | `jiance-stack:systematic-debugging` |
 | A task or feature is complete and needs review | `jiance-stack:requesting-code-review` |
 | Review feedback has arrived | `jiance-stack:receiving-code-review` |
+| Build the next milestone of a project's PROGRESS file | `jiance-stack:run-milestone` |
+| A planning brief is in the repo and the project is to start | `jiance-stack:import-brief` |
+| No brief yet for a new project | the owner's slash command `/jiance-stack:planning-brief` (not model-invoked) |
+| Define or measure performance targets | `jiance-stack:performance-targets` |
+| Vet a benchmark number or a claimed speedup before reporting it | `jiance-stack:benchmark-checklist` |
+| Before a first release, or a jiance-stack security review: the code against the technical document's security invariants and review focus. Not the built-in `/security-review`, which reviews a diff only | `jiance-stack:security-review` |
+| Cut a release by hand: version, changelog, build, checksum, tag | `jiance-stack:manual-release` |
+| Add, upgrade or audit a dependency | `jiance-stack:dependency-hygiene` |
+| A design or debugging question that turns on an engineering principle | `jiance-stack:engineering-principles` |
+| Write or review technical docs, RFCs, READMEs, PR descriptions | `jiance-stack:technical-writing` |
+| Long or unattended work a reviewer checks later: keep a decision log | `jiance-stack:show-me-your-work` |
+| The project has no scripted way to prove UI, CLI or service behaviour | `jiance-stack:create-verification-skill` |
+| 2 or more independent tasks with no shared state | `jiance-stack:dispatching-parallel-agents` |
+| Create or edit a skill | `jiance-stack:writing-skills` |
 
 When more than one row fits, run the process skill first (brainstorming, change-request, systematic-debugging),
 then the skills it calls. Examples: "add a retry option to the upload command" on an existing repo starts with
@@ -119,11 +135,3 @@ going on reversible work.
   `jiance-stack:verification-before-completion`.
 - Keep changes minimal. No features, options or abstractions that were not asked for.
 - Every new feature gets tests; a bad test is replaced on purpose by a recorded substitute with a written reason.
-
-## Not shipped yet (stage 2)
-
-These skills are planned and not part of this version: `planning-brief`, `import-brief`, `run-milestone`,
-`performance-targets`, `security-review`, `manual-release`, `technical-writing`, `benchmark-checklist`,
-`show-me-your-work`, `create-verification-skill`, `dependency-hygiene`, `engineering-principles`,
-`dispatching-parallel-agents` and `writing-skills`. Do not try to load them. When a task needs one, say it is not
-shipped yet and use the closest stage-1 skill or the steps in this router.

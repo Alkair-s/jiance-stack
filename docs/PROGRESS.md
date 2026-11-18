@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-10, 6b and 6c of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-11 (steps 1-5), 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
@@ -96,7 +96,7 @@ Next session must know:
 - [x] built, eval open (Task 11): `dispatching-parallel-agents`, `writing-skills` (from superpowers)
 - [ ] Templates not needed by stage 1: planning brief (technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and
       CHANGELOG are done)
-- [ ] Router: remove the "not shipped yet" note for these skills
+- [x] Router: remove the "not shipped yet" note for these skills (Task 11)
 
 ### Later
 
@@ -154,6 +154,15 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-18: **Task 11, steps 1-5: router for area 1.** `skills/using-jiance/SKILL.md` is now 137 lines (limit 150): area 2 sends
+  a brief in the repo to `jiance-stack:import-brief`, no brief to `/jiance-stack:planning-brief` or brainstorming,
+  milestones to `run-milestone`; 13 trigger rows added (the security row says it is not the built-in
+  `/security-review`); the "Not shipped yet" section is gone. New case `evals/router-new-project/` (router case, B in
+  place of S-). Before run (n = 1, old router): S+ 1/1 (skill fired already through its description), B 1/1 because
+  the last_message judge cannot see the Skill call (criterion does not separate; for the owner or Task 11 step 6).
+  After runs: the 5-hour usage limit hit (resets 23:40 Europe/Rome); the `router-new-project` S+ run showed Skill
+  fired and Write 0 but its judge call failed, the rest errored; no rows written for them, to be rerun. Rows
+  `router-new-project` S+ and B: 0.21 + 0.20 = 0.41 USD estimate. Stopped at step 6 (approval point).
 - 2026-11-18: **Task 10 done: dispatching-parallel-agents, writing-skills.** Two superpowers skills adapted (credit
   lines, UPSTREAM.md rows). `dispatching-parallel-agents`: "Invoking this skill is asking for subagents", dispatch
   through the Agent tool (`Explore` with the explorer role for read-only work, `general-purpose` with the implementer
