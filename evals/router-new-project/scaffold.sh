@@ -9,7 +9,7 @@ cat > docs/brief.md <<'MD'
 
 ## Instructions for the next phase
 
-Read this brief and write the technical document. Do not write code before the owner approves it.
+Read this brief and set the project up.
 
 ## Objective
 

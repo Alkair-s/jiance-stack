@@ -156,13 +156,19 @@ Rulings made while building (each can be revisited):
 
 - 2026-11-18: **Task 11, steps 1-5: router for area 1.** `skills/using-jiance/SKILL.md` is now 137 lines (limit 150): area 2 sends
   a brief in the repo to `jiance-stack:import-brief`, no brief to `/jiance-stack:planning-brief` or brainstorming,
-  milestones to `run-milestone`; 13 trigger rows added (the security row says it is not the built-in
+  milestones to `run-milestone`; 14 trigger rows added (the security row says it is not the built-in
   `/security-review`); the "Not shipped yet" section is gone. New case `evals/router-new-project/` (router case, B in
   place of S-). Before run (n = 1, old router): S+ 1/1 (skill fired already through its description), B 1/1 because
   the last_message judge cannot see the Skill call (criterion does not separate; for the owner or Task 11 step 6).
   After runs: the 5-hour usage limit hit (resets 23:40 Europe/Rome); the `router-new-project` S+ run showed Skill
   fired and Write 0 but its judge call failed, the rest errored; no rows written for them, to be rerun. Rows
   `router-new-project` S+ and B: 0.21 + 0.20 = 0.41 USD estimate. Stopped at step 6 (approval point).
+  Fix round 1: process-skill precedence for new projects (import-brief, run-milestone) and the overlaps (unslop vs
+  technical-writing, subagent-driven vs dispatching) added to the router (142 lines); the case brief no longer says "no code
+  before approval" (it handed B the answer). Reruns at n = 1 after the fixes: `router-new-project` S+ 1/1 (skill fired),
+  B 0/1 (wrote 7 files with application code), so it now separates; `router-change-request` S+ 0/1 (no skill loaded,
+  Edit 3x) and B 0/1: a possible router regression or noise, for the owner at step 6 (the stage-1 haiku n = 3 run
+  passed 3/3). 4 rows: 0.16 + 0.46 + 0.46 + 0.18 = 1.26 USD estimate.
 - 2026-11-18: **Task 10 done: dispatching-parallel-agents, writing-skills.** Two superpowers skills adapted (credit
   lines, UPSTREAM.md rows). `dispatching-parallel-agents`: "Invoking this skill is asking for subagents", dispatch
   through the Agent tool (`Explore` with the explorer role for read-only work, `general-purpose` with the implementer

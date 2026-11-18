@@ -56,7 +56,7 @@ or edited until the owner has confirmed what they want.
    A brief already in the repo (for example `docs/brief.md`): run `jiance-stack:import-brief` first; it reviews
    the brief, writes the technical document and project files, and stops for approval before any code. No brief:
    suggest the owner run `/jiance-stack:planning-brief` (here, or in a claude.ai chat with the zip from
-   `scripts/package-planning-brief.sh`), or use `jiance-stack:brainstorming` when the owner prefers. When
+   `../../scripts/package-planning-brief.sh`), or use `jiance-stack:brainstorming` when the owner prefers. When
    `PROGRESS` has milestones to build, use `jiance-stack:run-milestone`. Follow the approval points below.
 3. **General purpose.** Questions, reviews, explanations, writing and debugging that are not tied to a
    project workflow. Pick from the trigger table.
@@ -84,7 +84,7 @@ If you cannot tell which area applies, ask the owner one short question.
 | "How does X work?", explain a system or a non-trivial change | `jiance-stack:how` |
 | "Why was X built this way?", history and reasons | `jiance-stack:why` |
 | Teach a concept or a codebase to the owner | `jiance-stack:teach` |
-| Prose for people: docs, READMEs, commit messages, replies | `jiance-stack:unslop` |
+| Cut AI tells from replies, commit and PR text, or any prose | `jiance-stack:unslop` |
 | Judge a project's own principles against its code | `jiance-stack:evaluate-principles` |
 | About to say work is done, fixed or passing | `jiance-stack:verification-before-completion` |
 | A bug, a failing test or unexpected behaviour | `jiance-stack:systematic-debugging` |
@@ -95,18 +95,23 @@ If you cannot tell which area applies, ask the owner one short question.
 | No brief yet for a new project | the owner's slash command `/jiance-stack:planning-brief` (not model-invoked) |
 | Define or measure performance targets | `jiance-stack:performance-targets` |
 | Vet a benchmark number or a claimed speedup before reporting it | `jiance-stack:benchmark-checklist` |
-| Before a first release, or a jiance-stack security review: the code against the technical document's security invariants and review focus. Not the built-in `/security-review`, which reviews a diff only | `jiance-stack:security-review` |
+| Pre-release review against the technical document's security invariants (the built-in `/security-review` checks only a diff) | `jiance-stack:security-review` |
 | Cut a release by hand: version, changelog, build, checksum, tag | `jiance-stack:manual-release` |
 | Add, upgrade or audit a dependency | `jiance-stack:dependency-hygiene` |
 | A design or debugging question that turns on an engineering principle | `jiance-stack:engineering-principles` |
-| Write or review technical docs, RFCs, READMEs, PR descriptions | `jiance-stack:technical-writing` |
+| Write or review docs, RFCs, READMEs, PR descriptions (it ends with an unslop pass) | `jiance-stack:technical-writing` |
 | Long or unattended work a reviewer checks later: keep a decision log | `jiance-stack:show-me-your-work` |
 | The project has no scripted way to prove UI, CLI or service behaviour | `jiance-stack:create-verification-skill` |
 | 2 or more independent tasks with no shared state | `jiance-stack:dispatching-parallel-agents` |
 | Create or edit a skill | `jiance-stack:writing-skills` |
 
-When more than one row fits, run the process skill first (brainstorming, change-request, systematic-debugging),
-then the skills it calls. Examples: "add a retry option to the upload command" on an existing repo starts with
+When more than one row fits, run the process skill first (brainstorming, change-request, systematic-debugging,
+and for new projects import-brief and run-milestone), then the skills it calls. A brief in the repo goes to
+`jiance-stack:import-brief`, not brainstorming; a repo whose progress file has milestones builds the next one with
+`jiance-stack:run-milestone`, not change-request. An approved plan goes to `jiance-stack:subagent-driven-development`;
+ad hoc independent problems go to `jiance-stack:dispatching-parallel-agents`. Examples: "here's my planning brief,
+let's get the project going" starts with `jiance-stack:import-brief`; "build the next milestone" starts with
+`jiance-stack:run-milestone`; "add a retry option to the upload command" on an existing repo starts with
 `jiance-stack:change-request`; "the nightly job fails since Monday" starts with
 `jiance-stack:systematic-debugging`; "how does the cache get invalidated?" starts with `jiance-stack:how`.
 
