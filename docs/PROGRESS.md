@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-9, 6b and 6c of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-10, 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
@@ -93,7 +93,7 @@ Next session must know:
 - [x] built, eval open (Task 11): `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
 - [x] built, eval open (Task 11): `dependency-hygiene` (new, from the Wall Rose D29 rule)
 - [x] built, eval open (Task 11): `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
-- [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
+- [x] built, eval open (Task 11): `dispatching-parallel-agents`, `writing-skills` (from superpowers)
 - [ ] Templates not needed by stage 1: planning brief (technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and
       CHANGELOG are done)
 - [ ] Router: remove the "not shipped yet" note for these skills
@@ -154,6 +154,31 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-18: **Task 10 done: dispatching-parallel-agents, writing-skills.** Two superpowers skills adapted (credit
+  lines, UPSTREAM.md rows). `dispatching-parallel-agents`: "Invoking this skill is asking for subagents", dispatch
+  through the Agent tool (`Explore` with the explorer role for read-only work, `general-purpose` with the implementer
+  role for fixers, models from `config/models.md`), fixers follow `jiance-stack:testing`, disjoint files, a merged
+  answer, a Gates section (approval points to the owner, new helpers through the helper gate, claims need run
+  output). `writing-skills`: deviation 2 applied (the 1150-line `anthropic-best-practices.md` and `render-graphs.js`
+  dropped; the official skill docs are linked at https://docs.claude.com/en/docs/claude-code/skills, which could
+  not be confirmed from here and may redirect). The 399-line upstream SKILL.md was split to 266 lines plus
+  references (testing-skill-types, wording-and-form, checklist; File Organization moved into discovery), and
+  `testing-skills-with-subagents.md` (384 lines) into two files (181 and 230 lines). The test step is a choice: a
+  subagent pressure test or a `claude plugin eval` case, restated in the new `references/plugin-eval.md` (layout,
+  graders, the observed harness facts, Windows notes; jiance-stack's credit-line rules are not imposed on users'
+  skills). Eval cases `parallel-agents-split` (three failing tests in unrelated modules) and
+  `writing-skills-test-first`, n = 1 iterations only, not evidence. The order grader of the second is a `Write` of a
+  path under `evals/` or `tests/` before the `Write` of `SKILL.md` (both files are new, so Write is the only tool
+  that can create them; README says which facts are deterministic). Before: every run failed its deterministic
+  graders; `parallel-agents-split` made no Agent call (the judge passed the inline answer in B and failed it in the
+  plugin arm, so the criterion's first line, which asks for dispatch a final message cannot show, may need a
+  reword at Task 11). Case defect found and fixed with the one allowed rerun: the first `writing-skills-test-first`
+  scaffold put skills under `.claude/skills/`, whose writes the eval denies (no Write call in either arm); the
+  scaffold now uses `skills/`; those two rows are marked excluded. After: both cases 0/1 in both arms. Neither
+  skill fired (no router rows until Task 11), so every after result equals S-; no skill was changed to chase a
+  case. Cost: `costUsd` summed from the 10 HISTORY rows, 0.86 before (6 rows, two of them the excluded first run)
+  and 0.59 after (4 rows), 1.45 USD in total (estimates of subscription credits, not a charge). Open for Task 11:
+  confirm with the router rows in place that S+ fires and that `parallel-agents-split` can meet its Agent grader.
 - 2026-11-18: **Task 9 done: technical-writing, show-me-your-work, create-verification-skill.** Three pstack skills
   adapted (credit lines, UPSTREAM.md rows, `disable-model-invocation` removed). `technical-writing`: final pass names
   `jiance-stack:unslop`, adds the P3 rule (English, no em dash), project writing rules win, code indented as the
