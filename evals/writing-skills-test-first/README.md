@@ -26,9 +26,11 @@ Grader notes:
 - The skill-fired grader uses the prefixed name. The skill has no router row until Task 11, so S+ may not fire.
 - The scaffold keeps skills in `skills/<name>/SKILL.md`, not `.claude/skills/`: the first before run's replies said
   writes under `.claude/skills/` were denied, and a later probe (docs/EVALS.md, harness facts) showed that a `Write`
-  of SKILL.md under `skills/` or `docs/` succeeds and is counted, so the gold path is reachable. The "wrote SKILL.md
-  straight away" reading of the before runs rests on reply text; what the graders show is that no `Write` matched
-  `test-before-skill` or `description-use-when`.
+  of SKILL.md under `skills/` or `docs/` succeeds and is counted: the probe shows these paths are writable.
+- Unexplained: in the before runs (both arms) the replies claimed a SKILL.md was created, yet the graders counted
+  no matching `Write` (`description-use-when` and `test-before-skill` both 0 calls). The cause is not confirmed.
+  The probe does not explain it (it shows the paths writable and counted), and no trace of those runs was kept.
+  Task 11 must keep a trace (`--keep-temp`) of the first run of this case and settle it before the case counts.
 - Limits of `test-before-skill`: its path pattern (`(evals|tests)` followed by a separator class) can match a
   scratch directory whose own path contains those words, and it rejects a scenario written anywhere else (for
   example `skills/<name>/pressure-test.md`). A correct run that puts the scenario elsewhere fails this grader;

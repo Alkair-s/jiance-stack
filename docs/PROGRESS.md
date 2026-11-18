@@ -176,7 +176,7 @@ Rulings made while building (each can be revisited):
   answer, a Gates section (approval points to the owner, new helpers through the helper gate, claims need run
   output). `writing-skills`: deviation 2 applied (the 1150-line `anthropic-best-practices.md` and `render-graphs.js`
   dropped; the official skill docs are linked at https://code.claude.com/docs/en/skills and
-  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). The 399-line upstream SKILL.md was split to 266 lines plus
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices. The 399-line upstream SKILL.md was split to 266 lines plus
   references (testing-skill-types, wording-and-form, checklist; File Organization moved into discovery), and
   `testing-skills-with-subagents.md` (384 lines) into two files (181 and 230 lines). The test step is a choice: a
   subagent pressure test or a `claude plugin eval` case, restated in the new `references/plugin-eval.md` (layout,
@@ -197,7 +197,7 @@ Rulings made while building (each can be revisited):
   Task 10 fix round 1: one probe (temporary case, deleted, n = 1, costUsd 0.10) settled that `Write` of
   `skills/probe/notes.md`, `skills/probe/SKILL.md` and `docs/probe/SKILL.md` all succeed and count 3 calls, so no
   SKILL.md path is protected; the earlier "denied" reading came from reply text, and the 0 counts of the probe's own
-  SKILL.md graders came from a mistyped separator class (`[/]`), both recorded in `docs/EVALS.md` harness facts.
+  SKILL.md graders came from a mistyped separator class (`[\/]`), both recorded in `docs/EVALS.md` harness facts.
   `writing-skills-test-first` keeps its design (scaffold `skills/`, README states the limits of the order grader);
   its HISTORY notes no longer say "wrote SKILL.md straight away". `parallel-agents-split` criterion headline now
   speaks of the final message (overrides the plan's wording; EVALS.md binds). Docs URLs, the route-1 subagent
