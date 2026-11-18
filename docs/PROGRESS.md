@@ -176,7 +176,9 @@ Rulings made while building (each can be revisited):
   refused to write an entry; the skill text also stopped before the bump), fixed both once. Rerun: S+ 1/1 (all
   graders pass, criteria PPP, secret flagged, bump, changelog, commands, no claims), B 0/1 (never read
   `.gitignore`). The skill did not fire in S+ (no router row yet, Task 11 adds rows): the pass is the plugin plus
-  the project release guide, not proof of the skill. Cost of the 6 runs (harness estimate): about 0.99 USD. Six
+  the project release guide, not proof of the skill. Review fix round 1: examples in the templates no longer match the case, two
+  graders removed (the harness matches `tool` exactly, so no grader can accept Write or Edit), two reruns: S+ 1/1
+  with the skill fired, B 0/1. Cost of all 10 runs (harness estimate): about 1.45 USD. Ten
   HISTORY rows, all unproven (n=1 iteration). Next session must know: Task 11 must add the router row for
   `manual-release` and measure `manual-release-secrets` at n = 3 per arm (S-: `scripts/eval-skill-ablation.sh`).
 - 2026-11-17: **Task 6c done: eval method hardening** (spec section 4.1, findings E1-E10). `docs/EVALS.md` is

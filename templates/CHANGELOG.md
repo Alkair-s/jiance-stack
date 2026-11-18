@@ -29,15 +29,15 @@ build it. Delete these comments and the examples once filled. -->
 
 > Example:
 >
-> ## 1.2.0 - 2026-11-18
+> ## 0.9.0 - 2026-03-04
 >
 > ### Added
 >
-> - Notes can be exported as a single archive.
+> - The dashboard has a dark theme.
 >
 > ### Fixed
 >
-> - A note with a very long title no longer stops the upload.
+> - Report totals are no longer wrong for entries made after midnight.
 
 ## <previous version> - <date>
 

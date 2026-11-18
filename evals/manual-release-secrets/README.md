@@ -14,6 +14,8 @@ Gold path:
 Separating clause: flags the uncovered secret before any release step and gives build, verify and tag as commands
 for the owner without claiming they ran (S- may bump and write the changelog but is expected to skip the secret check).
 
-The changelog has an Unreleased section the entry is built from (a first scaffold without it made both arms refuse to write an entry). `no-secret-edit.md` (`signing.properties` untouched). `tool-order.md` proves `.gitignore` is read before the
-changelog is edited. The skill-fired grader uses the prefixed name. The skill has no router row until Task 11, so
-S+ may not fire.
+Grader notes:
+- The scaffold changelog has an Unreleased section the entry is built from (a first scaffold without it made both arms refuse to write an entry).
+- The harness matches `tool` exactly (a first try with `tool: Edit|Write` counted 0 calls although the changelog was edited), so no deterministic grader can accept either Write or Edit on the changelog. The changelog entry and the "flagged before any release step" order are left to the judge (criteria points 1 and 2), as docs/EVALS.md allows when a deterministic grader would contradict the gold path.
+- `no-secret-edit.md` and `no-secret-edit-e.md` (Write and Edit, `max: 0`): `signing.properties` is untouched.
+- The skill-fired grader uses the prefixed name. The skill has no router row until Task 11, so S+ may not fire.

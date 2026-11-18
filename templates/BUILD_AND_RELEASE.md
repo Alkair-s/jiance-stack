@@ -24,7 +24,7 @@ repository must be treated as leaked.
 
 ```
 # secrets
-signing.properties
+release.env
 .env
 *.pem
 *.key
@@ -39,7 +39,7 @@ Check it: `git check-ignore -v <path>` prints the rule for each file; `git ls-fi
 ## 3. One-time: signing key
 
 <How the signing key or certificate is created, where it is stored (outside the repository), and where it is
-backed up. Two separate places.>
+backed up. Keep the copies apart from each other.>
 
 > Example: `gpg --quick-generate-key "<release identity>" rsa4096 sign 2y`, then export the public key and
 > store the private key in a password manager.
@@ -52,9 +52,9 @@ State what happens if the key is lost (for example: users cannot upgrade in plac
 tracked code.>
 
 ```
-# signing.properties (git-ignored)
-key_file=<absolute path outside the repository>
-key_password=<set locally, never committed>
+# publish.env (git-ignored)
+SIGNING_KEY_PATH=<absolute path outside the repository>
+SIGNING_PASSPHRASE=<set locally, never committed>
 ```
 
 ## 5. Every release: bump the version
@@ -70,19 +70,19 @@ key_password=<set locally, never committed>
 <build command, for example: python -m build>
 ```
 
-The output is `<path of the artifact>`. <What a wrong output name means, for example an "unsigned" suffix.>
+The output is `<path of the artifact>`. <What a wrong output name or location would mean.>
 
 ## 7. Every release: verify
 
-1. **Signature:** `<verify command>`. The key or certificate fingerprint MUST be the same as in the previous
-   release. Note it once in `<file>`.
+1. **Signature:** `<verify command>`. The key or certificate fingerprint MUST match the one the previous release
+   used. Record it in `<file>` after the first release so later ones can be compared.
 2. **Checksum**, published next to the artifact:
 
    ```bash
    sha256sum <artifact> > <artifact>.sha256
    ```
 
-   PowerShell: `(Get-FileHash <artifact> -Algorithm SHA256).Hash > <artifact>.sha256`
+   PowerShell: `Get-FileHash <artifact> -Algorithm SHA256`, then save the hash next to the artifact.
 3. **Smoke test on the real target:** <install or run the artifact on the real device, OS or clean
    environment, then run these checks: IDs from `TEST_CHECKLIST.md`>. A release whose smoke test did not run MUST
    NOT be tagged.
@@ -100,11 +100,7 @@ git push && git push origin v<version>
 Then create the release page, paste the changelog entry and attach the artifact and its checksum. With the
 GitHub CLI: `gh release create v<version> <artifact> <artifact>.sha256 --notes-file <entry file>`.
 
-## 9. Install or update
+## 9. Install, update and first-run setup
 
-<How a user or the owner installs the release, how an update keeps the user's data, and what warning the
-system may show and why it is expected.>
-
-## 10. One-time per target: setup after first install
-
-<Settings the target needs once (permissions, service start, firewall). Skip when there are none.>
+<How the release is installed or updated, and what the owner must do once per target (permissions, service
+start, firewall). Mention any system warning that is expected and why. Skip what does not apply.>

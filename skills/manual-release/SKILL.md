@@ -24,7 +24,7 @@ command for the owner.
 
 Check before any bump or build:
 
-- List the files that hold secrets: signing keys, keystores, `*.properties` or `.env` files with passwords or
+- List the files that hold secrets: signing keys, keystores, configuration or `.env` files with passwords or
   tokens, certificates, credentials. The release document usually names them; also search the tree.
 - Read `.gitignore` and confirm each one, each build output folder and each package file is covered. Use
   `git check-ignore -v <path>` when a shell exists.
@@ -84,7 +84,7 @@ were not run.
 ## Red flags: stop
 
 - You started the bump or the build before checking `.gitignore` for secrets and build output.
-- A secret or an artifact is tracked or not ignored, and you went on.
+- A secret or an artifact is tracked or not ignored, and you went on past Step 3.
 - You say "built", "verified", "tagged" or "published" with no command output in this session.
 - The smoke test did not run and you moved on to the tag.
 - You tagged, pushed or uploaded without the owner's OK.
