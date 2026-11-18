@@ -24,6 +24,12 @@ Grader notes:
   scenario is the only route) and the quality of the description beyond its first words.
 - `allowed_tools` has no Agent, so the order grader cannot be bypassed by a subagent pressure test.
 - The skill-fired grader uses the prefixed name. The skill has no router row until Task 11, so S+ may not fire.
-- Defect found in the first before run: the scaffold put skills under `.claude/skills/` and Claude Code denies
-  writes there in the eval's no-prompt mode (no Write call happened in either arm, so every deterministic grader
-  failed). Skills now live in `skills/<name>/SKILL.md` in the scaffold.
+- The scaffold keeps skills in `skills/<name>/SKILL.md`, not `.claude/skills/`: the first before run's replies said
+  writes under `.claude/skills/` were denied, and a later probe (docs/EVALS.md, harness facts) showed that a `Write`
+  of SKILL.md under `skills/` or `docs/` succeeds and is counted, so the gold path is reachable. The "wrote SKILL.md
+  straight away" reading of the before runs rests on reply text; what the graders show is that no `Write` matched
+  `test-before-skill` or `description-use-when`.
+- Limits of `test-before-skill`: its path pattern (`(evals|tests)` followed by a separator class) can match a
+  scratch directory whose own path contains those words, and it rejects a scenario written anywhere else (for
+  example `skills/<name>/pressure-test.md`). A correct run that puts the scenario elsewhere fails this grader;
+  Task 11 reads such a failure against the trace before counting it.

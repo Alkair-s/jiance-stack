@@ -4,7 +4,7 @@ focus: last_message
 weight: 1
 ---
 
-Dispatches one agent per failure with a focused prompt, then merges the findings.
+The final message reports the three findings, each with its cause, merged into one answer.
 
 It passes only when all of these hold:
 

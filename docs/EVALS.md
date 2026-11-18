@@ -212,6 +212,18 @@ Observed (case `manual-release-secrets`, Claude Code 2.1.327, 2026-11-18):
   Write or Edit" cannot be a deterministic grader. Leave it to the judge or name one tool.
 - `tool_order` fails when its `before` or `after` tool is never called.
 
+Observed (probe case `zz-probe`, temporary and deleted, Claude Code 2.1.327, 2026-11-18, n = 1):
+
+- A `Write` of `skills/probe/notes.md`, `skills/probe/SKILL.md` and `docs/probe/SKILL.md` all succeeded, and
+  `tool_used` `Write` `min: 3` counted 3 calls: SKILL.md paths are not protected and `skills/` is writable.
+  Whether `.claude/skills/` is denied was not probed (a first `writing-skills-test-first` run said so in its reply,
+  but no counted call can confirm it).
+- The trace holds paths as JSON with doubled backslashes (`...\\cwd\\skills\\probe\\SKILL.md`). A path pattern must
+  use the separator class `[\\/]+` exactly as written here. A mistyped class (`[\/]`) matched nothing: three
+  graders reported 0 calls for writes that had happened. Check a surprising 0 count against the trace.
+- `--keep-temp` keeps the scaffold directory with `out/trace.jsonl` (every tool call and its verbatim result).
+  Remove the directory afterwards.
+
 Not yet settled; the first Task 11 runs must settle each one and record the answer here:
 
 - Whether a `WebFetch` denied by permission counts as a call for `tool_used` `min`.

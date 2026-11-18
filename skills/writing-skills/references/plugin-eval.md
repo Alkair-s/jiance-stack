@@ -64,8 +64,11 @@ message can settle.
   class, `app[\\/]+main`, never a bare `/`.
 - Windows eval runs may have no shell tool: the agent cannot run tests or commit. Let the judge accept "could not
   run, here is the exact command", and never a success claim without quoted output.
-- Writes under `.claude/` can be denied in the eval's no-prompt mode, so a case whose skill file would live there
-  fails for a reason that has nothing to do with the skill. Scaffold the project with the skill folder elsewhere.
+- A probe showed that a `Write` of `SKILL.md` under `skills/<name>/` or `docs/<name>/` succeeds and is counted, so a
+  case about creating a skill can scaffold the skill folder there. Writes under `.claude/` were reported denied by
+  one agent's reply and not probed: keep the skill folder out of `.claude/` in a case.
+- A surprising count of 0 may be a pattern that matches nothing (a mistyped separator class), not a missing call.
+  Keep the scratch directory with `--keep-temp` and read `out/trace.jsonl`, then delete it.
 
 ## Run it
 
@@ -81,6 +84,15 @@ claude plugin eval . --case <case> --runs 1 --scaffold --allow-tools Write Edit 
 - Read the result file: each run has `graders[]` with `passed`, `judgeVotes` and `explanation`, and `costUsd`.
 - A single run is noisy and is for iterating only. To claim a skill works, run each arm at least 3 times and
   compare the share of passing runs.
+
+## Judging a skill from the runs
+
+Compare the arm with the skill against the arm without it, never the skill's pass rate alone, with n = 3 runs per
+arm. A run passes when every judge grader passes by the majority of its own votes and every deterministic grader
+passes; skill-fired graders are indicators, not part of the pass. The skill is proven when the arm with it passes
+at least 2 of 3 runs, the arm without it passes at most 1 of 3, and the skill fired in at least 2 of the 3 runs. If
+both arms pass at least 2 of 3 it is only a guard against regressions. Anything else is unproven. Runs at n = 1
+are for iterating and never count as evidence.
 
 ## Rules learned the hard way
 

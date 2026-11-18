@@ -20,15 +20,16 @@ behavior), write the skill (documentation), watch the test pass (the agent compl
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill teaches the right thing.
 
 **Invoking this skill is asking for subagents.** Claude Code's own prompt discourages spawning subagents unless the
-user asks. Writing or editing a skill with this skill is that request: the pressure tests run as Agent subagents
-(see the test step below). Do not run them inline and do not ask first.
+user asks. Writing or editing a skill with this skill is that request: when you test by pressure scenario, the runs are Agent subagents
+(route 1 of the test step below). Do not run them inline and do not ask first.
 
 **REQUIRED BACKGROUND:** You MUST understand `jiance-stack:testing` before using this skill. It defines the
 fundamental cycle (the test fails first for the right reason, then the smallest change makes it pass). This skill
 adapts it to documentation.
 
-**Official guidance:** For Anthropic's skill authoring documentation, see the official Claude Code docs on skills,
-https://docs.claude.com/en/docs/claude-code/skills (or the current official page it redirects to). This skill adds
+**Official guidance:** For Anthropic's skill authoring documentation, see the Claude Code skills docs
+https://code.claude.com/docs/en/skills, and the skill authoring best practices at
+https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices. This skill adds
 patterns that complement the test-first approach.
 
 Paths in this skill (`references/`) are relative to its base directory. The plugin's `config/models.md` is at

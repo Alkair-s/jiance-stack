@@ -169,8 +169,8 @@ Rulings made while building (each can be revisited):
   role for fixers, models from `config/models.md`), fixers follow `jiance-stack:testing`, disjoint files, a merged
   answer, a Gates section (approval points to the owner, new helpers through the helper gate, claims need run
   output). `writing-skills`: deviation 2 applied (the 1150-line `anthropic-best-practices.md` and `render-graphs.js`
-  dropped; the official skill docs are linked at https://docs.claude.com/en/docs/claude-code/skills, which could
-  not be confirmed from here and may redirect). The 399-line upstream SKILL.md was split to 266 lines plus
+  dropped; the official skill docs are linked at https://code.claude.com/docs/en/skills and
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). The 399-line upstream SKILL.md was split to 266 lines plus
   references (testing-skill-types, wording-and-form, checklist; File Organization moved into discovery), and
   `testing-skills-with-subagents.md` (384 lines) into two files (181 and 230 lines). The test step is a choice: a
   subagent pressure test or a `claude plugin eval` case, restated in the new `references/plugin-eval.md` (layout,
@@ -188,6 +188,14 @@ Rulings made while building (each can be revisited):
   case. Cost: `costUsd` summed from the 10 HISTORY rows, 0.86 before (6 rows, two of them the excluded first run)
   and 0.59 after (4 rows), 1.45 USD in total (estimates of subscription credits, not a charge). Open for Task 11:
   confirm with the router rows in place that S+ fires and that `parallel-agents-split` can meet its Agent grader.
+  Task 10 fix round 1: one probe (temporary case, deleted, n = 1, costUsd 0.10) settled that `Write` of
+  `skills/probe/notes.md`, `skills/probe/SKILL.md` and `docs/probe/SKILL.md` all succeed and count 3 calls, so no
+  SKILL.md path is protected; the earlier "denied" reading came from reply text, and the 0 counts of the probe's own
+  SKILL.md graders came from a mistyped separator class (`[/]`), both recorded in `docs/EVALS.md` harness facts.
+  `writing-skills-test-first` keeps its design (scaffold `skills/`, README states the limits of the order grader);
+  its HISTORY notes no longer say "wrote SKILL.md straight away". `parallel-agents-split` criterion headline now
+  speaks of the final message (overrides the plan's wording; EVALS.md binds). Docs URLs, the route-1 subagent
+  sentence, a Python dispatch example, the verdict paragraph in `plugin-eval.md` and the UPSTREAM row were fixed.
 - 2026-11-18: **Task 9 done: technical-writing, show-me-your-work, create-verification-skill.** Three pstack skills
   adapted (credit lines, UPSTREAM.md rows, `disable-model-invocation` removed). `technical-writing`: final pass names
   `jiance-stack:unslop`, adds the P3 rule (English, no em dash), project writing rules win, code indented as the

@@ -93,6 +93,11 @@ Agent (general-purpose, model implementer): "Fix agent-tool-abort.test.ts failur
 Agent (general-purpose, model implementer): "Fix batch-completion-behavior.test.ts failures"
 Agent (general-purpose, model implementer): "Fix tool-approval-race-conditions.test.ts failures"
 # All three run concurrently.
+
+# The same in a Python project:
+Agent (general-purpose, model implementer): "Fix the failures in tests/test_abort.py"
+Agent (general-purpose, model implementer): "Fix the failures in tests/test_batch.py"
+Agent (general-purpose, model implementer): "Fix the failures in tests/test_approval_race.py"
 ```
 
 Multiple Agent calls in one response = parallel execution. One per response = sequential.
@@ -149,6 +154,9 @@ Do NOT just increase timeouts - find the real issue.
 
 Return: Summary of what you found and what you fixed.
 ```
+
+In a Python project the same prompt names `tests/test_abort.py` and its test functions
+(`test_abort_keeps_partial_output`, and so on); the structure is the same.
 
 ## Common Mistakes
 
