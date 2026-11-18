@@ -10,6 +10,11 @@ skill to run first. It is light on purpose: check for a skill before non-trivial
 
 If you were dispatched as a subagent for one specific task, skip this router and do that task.
 
+**First rule.** In a repo that already has code, any fix, feature or behaviour change starts with
+`jiance-stack:change-request`: load it with the Skill tool before the first edit; its step 0 asks the one intent
+question before you read code or edit. The one exception: building the next milestone of a progress file uses
+`jiance-stack:run-milestone`.
+
 ## Rule precedence
 
 When rules conflict, the higher one wins:
@@ -44,8 +49,8 @@ or edited until the owner has confirmed what they want.
 ## Pick the area
 
 1. **Existing project.** The repo already has code. Every fix, feature, behaviour tweak or new test, however
-   small (a one-line bug fix, a colour), starts with `jiance-stack:change-request`: load it before the first
-   edit. It runs `jiance-stack:onboard-project` first when this session has no role map yet. If the request
+   small (a one-line bug fix, a colour), starts with `jiance-stack:change-request` (see the first rule; the
+   exception is the next milestone, `jiance-stack:run-milestone`). It runs `jiance-stack:onboard-project` first when this session has no role map yet. If the request
    leaves the intent open (what a `--dry-run` flag prints or checks), its one question comes before
    onboarding and before `jiance-stack:testing`. For other project tasks (a review, a commit message), run
    `jiance-stack:onboard-project` at the first one of a session. Where the project's rules and a default

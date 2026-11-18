@@ -157,6 +157,11 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-19: **Task 11 fix round 2: existing-project rule first.** The A/B showed the longer router diluted the rule
+  (new router 0/3, old 1/3). `skills/using-jiance/SKILL.md` now opens with a "First rule" (any change in a repo with
+  code starts with `change-request`, loaded before the first edit; exception: the next milestone, `run-milestone`);
+  area 1 points to it. Router 147 lines. Diagnostic rerun `router-change-request` S+ n = 3: 3/3 passes, Skill
+  fired 3/3, Edit 0x in all three (1.37 USD estimate from the row). Not evidence under the verdict rule; step 6 stays open.
 - 2026-11-19: **Task 12, steps 1-2: README, changelog, version, verification.** README: stage 2 wording removed,
   new-project area and the new general skills listed (every skill under `skills/` appears in the lists), a section
   on building `dist/planning-brief.zip` with `scripts/package-planning-brief.sh` and uploading it in claude.ai.
