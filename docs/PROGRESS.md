@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-7, 6b and 6c of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-8, 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
@@ -90,7 +90,7 @@ Next session must know:
 - [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method, after telling the owner the
       run count and the estimated usage
 - [x] built, eval open (Task 11): `manual-release` (with the `BUILD_AND_RELEASE.md` and `CHANGELOG.md` templates)
-- [ ] `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
+- [x] built, eval open (Task 11): `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
 - [x] built, eval open (Task 11): `dependency-hygiene` (new, from the Wall Rose D29 rule)
 - [ ] `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
 - [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
@@ -154,6 +154,17 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-18: **Task 8 done: engineering-principles.** New `skills/engineering-principles/SKILL.md` (index: one
+  line per principle with its trigger and file, the precedence line, load only the matching reference) and 24
+  `references/*.md` from pstack `principle-*` (frontmatter dropped, no `principle-` prefix, sibling links point at
+  sibling files, credit line on each, one UPSTREAM.md row per file). Behaviour changes: one added line in
+  `never-block-on-the-human` and in `outcome-oriented-execution` (the approval points in `using-jiance` still stop
+  work), the same in the index; dropped pointers to `show-me-your-work` and `typescript-best-practices` (not in
+  jiance-stack). Eval case `engineering-principles-pick`, n = 1 iteration only, not evidence. Failing before: the
+  first scaffold commented that `None` was deliberate, so both arms rightly fixed `report.py` (case defect, fixed by
+  making `parse_amount` fall through to `None` against a docstring promise; the skill was not changed). After:
+  S+ 1/1 and B 1/1, so likely a guard case; the skill did not fire (no router row yet, Task 11) and no reference
+  was read. Cost about 0.64 USD over three invocations. Task 11 measures the verdict at n = 3.
 - 2026-11-18: **Task 7 done: manual-release, build and release and changelog templates.** New
   `skills/manual-release/SKILL.md` (design 7.1 item 6: secrets and build output git-ignored first, bump, changelog,
   test and build, verify signature and checksum, smoke test on the real target, then tag, push and upload as owner
