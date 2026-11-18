@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-8, 6b and 6c of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-9, 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
@@ -92,7 +92,7 @@ Next session must know:
 - [x] built, eval open (Task 11): `manual-release` (with the `BUILD_AND_RELEASE.md` and `CHANGELOG.md` templates)
 - [x] built, eval open (Task 11): `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
 - [x] built, eval open (Task 11): `dependency-hygiene` (new, from the Wall Rose D29 rule)
-- [ ] `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
+- [x] built, eval open (Task 11): `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
 - [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
 - [ ] Templates not needed by stage 1: planning brief (technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and
       CHANGELOG are done)
@@ -153,6 +153,27 @@ Rulings made while building (each can be revisited):
   in place of quoted output, never a success claim without output.
 
 ## Log
+
+- 2026-11-18: **Task 9 done: technical-writing, show-me-your-work, create-verification-skill.** Three pstack skills
+  adapted (credit lines, UPSTREAM.md rows, `disable-model-invocation` removed). `technical-writing`: final pass names
+  `jiance-stack:unslop`, adds the P3 rule (English, no em dash), project writing rules win, code indented as the
+  project does (upstream said tabs). `show-me-your-work`: TSV log and `scripts/log.sh` as upstream (tests pin header
+  once, tab stripping, formula-cell quote, arg count), transcript audit reads the Claude Code session file, the
+  cross-model review is a subagent on the other model alias from `config/models.md`. `create-verification-skill`:
+  output goes to `.claude/skills/verify-<app>/`, a one-command check becomes a project script (P10), em dashes gone,
+  the `/maintain-verification-skill` pointer replaced by a sentence. The "cost if wrong" Wall Rose column was not
+  added (not in the plan). The `prove-it-works` reference now points at `jiance-stack:show-me-your-work` again (its
+  row updated). Test first: `tests/show-me-your-work-log.test.sh` failed 4/4 before the script existed, passes
+  after. Eval cases `show-me-your-work-log`, `verification-skill-encode`, `technical-writing-doc`, n = 1
+  iterations only, not evidence. Before: show-me-your-work-log failed in both arms (no `.tsv` written);
+  verification-skill-encode passed in both, so it is a guard case from the start; technical-writing-doc passed with
+  the plugin and failed without, but that plugin arm ran while the skill file was being written (contaminated, the
+  skill did not fire). After: show-me-your-work-log 0/1 in both arms, verification-skill-encode 1/1 in both
+  (guard), technical-writing-doc 0/1 (votes FFP) and 0/1 B. No skill fired in any run (no router rows until Task
+  11), so every after result equals S-; nothing was changed in a skill to chase a case. Cost: `costUsd` about 1.0
+  before and 1.6 after over both arms (estimates of subscription credits, not a charge). Task 11 measures the
+  verdicts at n = 3. Concern: show-me-your-work-log needs the skill to fire to separate, and the log step may need
+  the router row to be reachable.
 
 - 2026-11-18: **Task 8 done: engineering-principles.** New `skills/engineering-principles/SKILL.md` (index: one
   line per principle with its trigger and file, the precedence line, load only the matching reference) and 24
