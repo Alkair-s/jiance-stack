@@ -17,3 +17,6 @@ Grader notes:
 - `log-written.md` is the tool fact (a Write whose input names a `.tsv` file); the criterion judges the log rows
   through the final message.
 - The skill has no router row until Task 11, so S+ may not fire. `skill-fired.md` is an indicator only.
+- No gold-path run has been observed yet: the skill never fired, and its mechanism (`log.sh`) needs Bash while the
+  prompt allows only Read, Glob, Grep, Write, Edit and Skill. Task 11 must confirm, with the router row in place,
+  that S+ fires and can meet every clause; if it cannot, the case is rewritten.

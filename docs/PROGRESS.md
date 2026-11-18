@@ -166,14 +166,16 @@ Rulings made while building (each can be revisited):
   row updated). Test first: `tests/show-me-your-work-log.test.sh` failed 4/4 before the script existed, passes
   after. Eval cases `show-me-your-work-log`, `verification-skill-encode`, `technical-writing-doc`, n = 1
   iterations only, not evidence. Before: show-me-your-work-log failed in both arms (no `.tsv` written);
-  verification-skill-encode passed in both, so it is a guard case from the start; technical-writing-doc passed with
-  the plugin and failed without, but that plugin arm ran while the skill file was being written (contaminated, the
-  skill did not fire). After: show-me-your-work-log 0/1 in both arms, verification-skill-encode 1/1 in both
+  verification-skill-encode passed in both, so it is a guard case from the start; technical-writing-doc: the plugin arm passed (excluded:
+  it ran while the skill file was being written and the skill did not fire, so it is no signal), B failed. (The
+  plugin arm is recorded as S-.) After: show-me-your-work-log 0/1 in both arms, verification-skill-encode 1/1 in both
   (guard), technical-writing-doc 0/1 (votes FFP) and 0/1 B. No skill fired in any run (no router rows until Task
-  11), so every after result equals S-; nothing was changed in a skill to chase a case. Cost: `costUsd` about 1.0
-  before and 1.6 after over both arms (estimates of subscription credits, not a charge). Task 11 measures the
-  verdicts at n = 3. Concern: show-me-your-work-log needs the skill to fire to separate, and the log step may need
-  the router row to be reachable.
+  11), so every after result equals S-; nothing was changed in a skill to chase a case. Cost: `costUsd` summed from the 12 HISTORY rows, 1.64 before and 1.55 after
+  (3.19 USD in total, both arms; estimates of subscription credits, not a charge). Task 11 measures the
+  verdicts at n = 3. Open for Task 11: `show-me-your-work-log` has no observed gold-path run (the skill never fired,
+  and its mechanism, `log.sh`, needs Bash while the prompt allows only Read, Glob, Grep, Write, Edit and Skill). Task
+  11 must confirm, with the router row in place, that S+ fires and can meet every clause; if it cannot, the case is
+  rewritten.
 
 - 2026-11-18: **Task 8 done: engineering-principles.** New `skills/engineering-principles/SKILL.md` (index: one
   line per principle with its trigger and file, the precedence line, load only the matching reference) and 24
