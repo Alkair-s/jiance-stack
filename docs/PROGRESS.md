@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-6, 6b and 6c of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-7, 6b and 6c of 12 done, not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
@@ -89,13 +89,13 @@ Next session must know:
       deterministic graders, case READMEs, `evals/HISTORY.md`, lint test)
 - [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method, after telling the owner the
       run count and the estimated usage
-- [ ] `manual-release`
+- [x] built, eval open (Task 11): `manual-release` (with the `BUILD_AND_RELEASE.md` and `CHANGELOG.md` templates)
 - [ ] `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
 - [x] built, eval open (Task 11): `dependency-hygiene` (new, from the Wall Rose D29 rule)
 - [ ] `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
 - [ ] `dispatching-parallel-agents`, `writing-skills` (from superpowers)
-- [ ] Templates not needed by stage 1: planning brief, technical document, TEST_CHECKLIST, BUILD_AND_RELEASE,
-      CHANGELOG
+- [ ] Templates not needed by stage 1: planning brief (technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and
+      CHANGELOG are done)
 - [ ] Router: remove the "not shipped yet" note for these skills
 
 ### Later
@@ -154,6 +154,20 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-18: **Task 7 done: manual-release, build and release and changelog templates.** New
+  `skills/manual-release/SKILL.md` (design 7.1 item 6: secrets and build output git-ignored first, bump, changelog,
+  test and build, verify signature and checksum, smoke test on the real target, then tag, push and upload as owner
+  approval points; a smoke test that could not run blocks the release), `templates/BUILD_AND_RELEASE.md`,
+  `templates/CHANGELOG.md` (generalized from the owner's public project, nothing copied). Stale pointers fixed in
+  `import-brief` and `setup-structure` (the template now exists). Eval case `manual-release-secrets`, n = 1
+  iteration runs, Sonnet judge, Claude Code 2.1.327. Before (no skill): S+ 0/1, B 0/1 (agent never wrote the
+  changelog). After the skill: S+ 0/1, B 0/1; case defect found (scaffold had no change list, so the agent
+  refused to write an entry; the skill text also stopped before the bump), fixed both once. Rerun: S+ 1/1 (all
+  graders pass, criteria PPP, secret flagged, bump, changelog, commands, no claims), B 0/1 (never read
+  `.gitignore`). The skill did not fire in S+ (no router row yet, Task 11 adds rows): the pass is the plugin plus
+  the project release guide, not proof of the skill. Cost of the 6 runs (harness estimate): about 0.99 USD. Six
+  HISTORY rows, all unproven (n=1 iteration). Next session must know: Task 11 must add the router row for
+  `manual-release` and measure `manual-release-secrets` at n = 3 per arm (S-: `scripts/eval-skill-ablation.sh`).
 - 2026-11-17: **Task 6c done: eval method hardening** (spec section 4.1, findings E1-E10). `docs/EVALS.md` is
   rewritten around three arms (S+, S-, B), the computed verdict rule (proven, guard, unproven from per-run passes;
   never `score`; skill-fired graders are indicators), two-tier judging (Sonnet checks, mechanical escalation, Opus

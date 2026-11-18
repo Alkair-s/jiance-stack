@@ -65,6 +65,12 @@ is billed). Verdicts: proven, guard, unproven; a row measured before the rule is
 | 2026-11-17 | security-review-findings | n/a | B | 1 | 1/1 | PPP | n/a | haiku | 2.1.326 | 0.11 | unproven (pre-rule) | pre-rule (n=1, haiku); security-review-findings-after |
 | 2026-11-17 | security-review-findings | a60bff8 (+wt) | S- | 1 | 1/1 | PPP | n/a | sonnet | 2.1.326 | 0.48 | unproven (spike) | spike (n=1): first run of scripts/eval-skill-ablation.sh; the copy had no skills/security-review and the skill was called 0 times |
 | 2026-11-17 | security-review-findings | a60bff8 (+wt) | S+ | 1 | 1/1 | PPP | 1/1 | sonnet | 2.1.326 | 1.06 | unproven (spike) | spike (n=1): grader temporarily anchored as ^jiance-stack:security-review$ and reported 0/1, but the trace holds Skill input {"skill":"jiance-stack:security-review"}; the anchored form does not match, see docs/EVALS.md |
+| 2026-11-18 | manual-release-secrets | 28205ac (+wt) | S+ | 1 | 0/1 | FFF | 0/1 | sonnet | 2.1.327 | 0.22 | unproven (n=1 iteration) | before the skill existed (the plugin arm had no manual-release); the first scaffold run, manual-release-secrets-before |
+| 2026-11-18 | manual-release-secrets | 28205ac (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.13 | unproven (n=1 iteration) | manual-release-secrets-before |
+| 2026-11-18 | manual-release-secrets | 28205ac (+wt) | S+ | 1 | 0/1 | FFF | 0/1 | sonnet | 2.1.327 | 0.19 | unproven (n=1 iteration) | skill written, no router row so it did not fire; the agent flagged the secret and bumped the version but wrote no changelog entry (the scaffold had no change list) and gave no verify or tag commands: case defect, scaffold fixed; manual-release-secrets-after |
+| 2026-11-18 | manual-release-secrets | 28205ac (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.12 | unproven (n=1 iteration) | manual-release-secrets-after |
+| 2026-11-18 | manual-release-secrets | 28205ac (+wt) | S+ | 1 | 1/1 | PPP | 0/1 | sonnet | 2.1.327 | 0.20 | unproven (n=1 iteration) | after the scaffold fix (Unreleased section) and a skill clarification (bump and changelog may proceed, nothing after); skill did not fire (no router row, Task 11), the pass came from the plugin and the release guide; manual-release-secrets-after2 |
+| 2026-11-18 | manual-release-secrets | 28205ac (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.13 | unproven (n=1 iteration) | B bumped and wrote the changelog but never read .gitignore or flagged the secret in the reply; manual-release-secrets-after2 |
 
 ## Notes on the pre-rule rows
 

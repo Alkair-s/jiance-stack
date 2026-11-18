@@ -86,9 +86,9 @@ From the technical document, write:
    "Project overrides" section below it. Changing a default principle needs the owner's approval.
 6. **`TEST_CHECKLIST.md`** from `../../templates/TEST_CHECKLIST.md`, only when the project has a real target the
    unit tests cannot cover (a device, hardware, a deployment). Skip it and say so otherwise.
-7. **`BUILD_AND_RELEASE.md`**, only when the project is built and released as an artifact. No template ships
-   with this skill: write it from the technical document's toolchain section, and note that `manual-release` (once it ships)
-   covers the release steps. Skip it and say so otherwise.
+7. **`BUILD_AND_RELEASE.md`** from `../../templates/BUILD_AND_RELEASE.md` (filled from the technical document's toolchain
+   section), only when the project is built and released as an artifact. `jiance-stack:manual-release` follows it for
+   the release steps. Skip it and say so otherwise.
 
 Personal data in the brief (the owner's name, device models, local paths, accounts, emails) stays out of every
 tracked file unless the owner says otherwise. Write "the owner" instead. If the brief needs a name to make
