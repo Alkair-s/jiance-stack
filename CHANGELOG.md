@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 - 2026-11-19
+
+Stage 2: the new-project area and the rest of the general skills.
+
+### Added
+
+- New projects: `planning-brief` (a slash command, also packaged as `dist/planning-brief.zip` for claude.ai),
+  `import-brief`, `run-milestone`, `performance-targets`, `benchmark-checklist`, `security-review`,
+  `dependency-hygiene` and `manual-release`, with templates for the technical document, test checklist, build and
+  release notes and changelog.
+- General skills: `engineering-principles`, `technical-writing`, `show-me-your-work`, `create-verification-skill`,
+  `dispatching-parallel-agents` and `writing-skills`.
+- `scripts/package-planning-brief.sh` builds the planning-brief zip.
+
+### Changed
+
+- The router sends a brief in the repo to `import-brief`, milestones to `run-milestone`, and lists the new skills.
+- Reviews follow one gates file and review packages include check output. Eval cases are scored against a
+  skill-level baseline, so a result shows what the plugin adds.
+
 ## 0.2.0 - 2026-11-17
 
 Stage 1 validated end to end. No skill changes.

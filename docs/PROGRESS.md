@@ -53,7 +53,7 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-11 (steps 1-5), 6b and 6c of 12 done, not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-11 (steps 1-5), 6b and 6c and Task 12 steps 1-2 done; final review and re-measure pending; not merged or pushed)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
@@ -61,6 +61,9 @@ tasks 1-6, then added 6b and 6c (spec `docs/specs/2026-11-17-review-eval-hardeni
 final whole-branch review wait for the owner's go.
 
 Next session must know:
+- Order (owner, 2026-11-19): the final whole-branch review and its fix wave (Task 12 step 3) run first, then the
+  Task 11 re-measure (steps 7-9), then publishing (Task 12 step 6, the owner's approval point). Task 12 step 4 is
+  covered by the re-measure. README, changelog and version 0.3.0 are done (the owner may pick another number).
 - From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md`. Build review packages and
   briefs with the repo's own `skills/subagent-driven-development/scripts/` (the installed plugin copy predates
   6b). Evals follow the rewritten `docs/EVALS.md`: n = 1 runs while authoring are iteration only.
@@ -154,6 +157,22 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-19: **Task 12, steps 1-2: README, changelog, version, verification.** README: stage 2 wording removed,
+  new-project area and the new general skills listed (every skill under `skills/` appears in the lists), a section
+  on building `dist/planning-brief.zip` with `scripts/package-planning-brief.sh` and uploading it in claude.ai.
+  `CHANGELOG.md` has a 0.3.0 entry (2026-11-19); `plugin.json` and `marketplace.json` say 0.3.0.
+  `docs/case-study.md` needed no change (it names no stage-2 skill as future). Owner decisions of 2026-11-19, also
+  in `docs/plans/2026-11-17-stage-2.md`: (a) deviation 5, `planning-brief` is named in the router only as the
+  owner's slash command `/jiance-stack:planning-brief` (design section 11 says absent from the router; the model
+  still cannot invoke it); (b) order change, the final whole-branch review and its fix wave (Task 12 step 3) run
+  before the Task 11 re-measure (steps 7-9), and Task 12 step 4 is covered by the re-measure. Step 6 estimate given
+  to the owner: 31 cases, 267 runs at n = 3, about 60-70 USD estimated plan usage. Verification at this commit:
+  `bash tests/run.sh` exit 0 (10 PASS lines, 0 FAIL); `scripts/validate-skills.sh skills` exit 0;
+  `scripts/check-encoding.sh` exit 0; `claude plugin validate --strict .` "Validation passed";
+  `git grep -n 'superpowers:' -- skills` nothing; personal-details scan nothing; router `wc -l` 142 (limit 150);
+  `scripts/package-planning-brief.sh` wrote `dist/planning-brief.zip` (git-ignored) holding only
+  `planning-brief/SKILL.md` and `planning-brief/references/brief-template.md`. Stopped before step 3 and step 6.
+  "Re-measure every eval case" stays unticked.
 - 2026-11-18: **Task 11, steps 1-5: router for area 1.** `skills/using-jiance/SKILL.md` is now 137 lines (limit 150): area 2 sends
   a brief in the repo to `jiance-stack:import-brief`, no brief to `/jiance-stack:planning-brief` or brainstorming,
   milestones to `run-milestone`; 14 trigger rows added (the security row says it is not the built-in

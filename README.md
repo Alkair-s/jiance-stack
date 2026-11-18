@@ -7,8 +7,8 @@ default engineering principles. It is adapted from superpowers and pstack, and i
 
 ## Status
 
-The current version is 0.2.0: stage 1, the existing-project area and the core general skills, first released as
-0.1.0 and validated end to end in 0.2.0. Stage 2, the new-project area, is planned.
+The current version is 0.3.0. Stage 1 (the existing-project area and the core general skills) was released as
+0.1.0 and validated in 0.2.0. Stage 2 adds the new-project area and the rest of the general skills.
 
 ## What is in it
 
@@ -25,7 +25,18 @@ which skill to run first.
 - `blast-radius`: find what a change could break elsewhere.
 - `how`, `why`, `teach`: explain how code works, why it is this way, and teach it plainly.
 
-**New project.** Planned for stage 2.
+**New project.** Take a planning brief to a built, checked project.
+
+- `planning-brief`: interview the owner and write a planning brief. It is a slash command,
+  `/jiance-stack:planning-brief`, that Claude does not start on its own. It is also packaged for claude.ai (below).
+- `import-brief`: review a brief in the repo, write the technical document and project files, and stop for
+  approval before any code.
+- `run-milestone`: build the next milestone of the progress file and tick it only with real verify output.
+- `performance-targets`, `benchmark-checklist`: define performance targets and vet a benchmark number.
+- `security-review`: pre-release review against the technical document's security invariants. It is not the
+  built-in `/security-review`, which checks only a diff.
+- `dependency-hygiene`: add, upgrade or audit a dependency.
+- `manual-release`: cut a release by hand: version, changelog, build, checksum, tag.
 
 **General.** Skills that work anywhere.
 
@@ -33,7 +44,21 @@ which skill to run first.
 - `testing`, `systematic-debugging`, `verification-before-completion`
 - `requesting-code-review`, `receiving-code-review`, `interrogate`, `thermo-nuclear-review`
 - `using-git-worktrees`, `finishing-a-development-branch`
+- `dispatching-parallel-agents`: split independent problems across subagents.
+- `engineering-principles`, `technical-writing`, `show-me-your-work`, `create-verification-skill`, `writing-skills`
 - `unslop`: cut AI tells from writing
+
+## The planning brief on claude.ai
+
+`planning-brief` can run in a claude.ai chat, before there is a repo. From the repo root in Git Bash:
+
+```
+scripts/package-planning-brief.sh
+```
+
+It writes `dist/planning-brief.zip`, which holds only the `planning-brief` skill folder, taken from the git index.
+In claude.ai open the Skills settings and upload the zip. Chat with it, save the brief it writes
+as `docs/brief.md` in the new repo and start Claude Code there: the router sends the brief to `import-brief`.
 
 A worked example of the method is in [docs/case-study.md](docs/case-study.md).
 What is done, what is next and every decision taken so far are in [docs/PROGRESS.md](docs/PROGRESS.md).
@@ -89,7 +114,7 @@ newest of each is used. A project can override roles with a `## Models` section 
 
 - Skills that spawn subagents say explicitly that invoking them is a request for subagents. Claude Code's own
   prompt otherwise discourages spawning, and the skill would stall.
-- The new-project area does not exist yet.
+- `planning-brief` is a command for the owner, not a skill Claude starts by itself. The zip carries only that skill.
 
 ## Credits
 
