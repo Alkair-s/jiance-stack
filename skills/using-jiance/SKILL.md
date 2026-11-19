@@ -13,7 +13,7 @@ If you were dispatched as a subagent for one specific task, skip this router and
 **First rule.** In a repo that already has code, any fix, feature or behaviour change starts with
 `jiance-stack:change-request`: load it with the Skill tool before the first edit; its step 0 settles intent (one
 question when it is open) before you read code or edit. It decides where a change starts and replaces no skill
-whose row fits: load that one too. Exception: the next milestone of a progress file uses `jiance-stack:run-milestone`.
+whose row fits: load that one too once intent is settled. Exception: the next milestone of a progress file uses `jiance-stack:run-milestone`.
 
 ## Rule precedence
 

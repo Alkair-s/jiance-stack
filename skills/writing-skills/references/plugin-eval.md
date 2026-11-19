@@ -66,7 +66,7 @@ message can settle.
   `before` or `after` tool is never called.
 - Windows traces hold backslash paths (`...\\cwd\\app\\main.py` in the JSON). Write path patterns with a separator
   class, `app[\\/]+main`, never a bare `/`.
-- A path fact belongs to the path field, not the whole input JSON: `'"file_path"\s*:\s*"[^"]*app[\\/]+main'`.
+- A path fact belongs to the path field, not the whole input JSON: `'"file_path"[ ]*:[ ]*"[^"]*app[\\/]+main'`.
   An unanchored `main[.]py` also matches a Write whose content only names the file.
 - Windows eval runs may have no shell tool: the agent cannot run tests or commit. Let the judge accept "could not
   run, here is the exact command", and never a success claim without quoted output.

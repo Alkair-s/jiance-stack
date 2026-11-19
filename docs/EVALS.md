@@ -240,6 +240,10 @@ Observed (probe case `zz-probe`, temporary and deleted, Claude Code 2.1.327, 202
 Observed (router-change-request A/B, Claude Code 2.1.327, 2026-11-19, `--ablation none`): the session-start hook
 injects the router into the plugin arm's session (checked in the kept traces).
 
+Observed (case `show-me-your-work-log`, grader `log-written`, Claude Code 2.1.328, 2026-11-19, n = 1): the anchored
+path form `"file_path"[ ]*:[ ]*"[^"]*(...)` matched a real `Write` (the grader counted 1 call for the decisions
+log).
+
 ## Unverified harness facts
 
 Not yet settled; the re-measure settles each one it meets and moves the answer to the observed list above:
@@ -254,8 +258,6 @@ Not yet settled; the re-measure settles each one it meets and moves the answer t
 - WebFetch sends only GET requests, so OSV's query API (a POST) cannot be called with it; whether the osv.dev web
   list is readable through WebFetch is unknown. `dependency-hygiene-live` therefore lets the vulnerability result
   be marked unverified with the exact OSV query.
-- Whether the anchored path form `'"file_path"[ ]*:[ ]*"[^"]*(...)'` matches as intended (adopted in the stage-2
-  final review; the re-measure is its first run).
 
 ## Rules learned the hard way
 

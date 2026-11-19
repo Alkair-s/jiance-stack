@@ -116,7 +116,7 @@ for f in evals/*/graders/*.md; do
     case "$tl" in Write|Edit) ;; *) continue ;; esac
     case "$v" in *file_path*) continue ;; esac
     if printf '%s' "$v" | grep -qE '\[\\+/\]|\[\.\]|\\\.[A-Za-z]|[A-Za-z0-9_]\.[A-Za-z]{2,}'; then
-      echo "  FAIL: $f: $tl path pattern not anchored to the path field (use '\"file_path\"\s*:\s*\"[^\"]*<path>'): $v"
+      echo "  FAIL: $f: $tl path pattern not anchored to the path field (use '\"file_path\"[ ]*:[ ]*\"[^\"]*<path>'): $v"
     fi
   done
 done > /tmp/.evpath.$$

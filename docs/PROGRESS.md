@@ -64,16 +64,16 @@ Push fact: the `stage-2` branch is on origin at 28205ac (pushed 2026-11-18 00:13
 approval not recorded (owner not sure who pushed). Nothing after 28205ac is pushed.
 
 Next session must know:
-- Step 6 is approved (owner, 2026-11-19): the final whole-branch review and its fix wave ran first (done, see the
-  log); next, re-measure every eval case once (stage 1 and 2) with S+, S- and B at n = 3 (Task 11 steps 7-9);
-  then publishing (Task 12 step 6, the owner's approval point: merge, tag, GitHub Release with
-  `planning-brief.zip`). Task 12 step 4 is covered by the re-measure. Version 0.3.0 is in the manifests; the
-  CHANGELOG heading stays "Unreleased" until the cut.
+- State: the scoped re-review of the fix wave is done (Opus; all 64 findings addressed; one Important, the handoff
+  below, fixed by the follow-up commit). The two smoke runs are done (see the log; `evals/HISTORY.md`). The
+  follow-up fix is the last change before the re-measure. Next: re-measure every eval case once (stage 1 and 2)
+  with S+, S- and B at n = 3 (Task 11 steps 7-9, owner-approved 2026-11-19); then stop before publishing (Task 12
+  step 6, the owner's approval point: merge, tag, GitHub Release with `planning-brief.zip`); the owner tests the
+  claude.ai upload of the zip first. Task 12 step 4 is covered by the re-measure. Version 0.3.0 is in the
+  manifests; the CHANGELOG heading stays "Unreleased" until the cut.
 - No eval result counts as evidence yet. The re-measure settles the "Unverified harness facts" in
-  `docs/EVALS.md`, including the anchored `file_path` path form first used there. Estimate from HISTORY rows:
-  about 0.25 USD per run (14.01 USD over the 55 runs since the rule), 267 runs, about 68 USD.
-  `writing-skills-test-first` needs a kept trace (`--keep-temp`) of its first run to settle its unexplained
-  write count.
+  `docs/EVALS.md` (the anchored `file_path` form matched a real Write in the smoke run). Estimate from HISTORY
+  rows: about 0.25 USD per run (14.01 USD over the 55 runs since the rule), 267 runs, about 68 USD.
 - planning-brief portability on claude.ai unverified until the owner's upload check (the zipped SKILL.md keeps
   `disable-model-invocation`, a Claude Code key).
 - From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md` (reviewers now get its
@@ -104,7 +104,7 @@ Next session must know:
 - [x] Templates not needed by stage 1: planning brief (it lives in `skills/planning-brief/references/`, plan
       deviation 1; technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and CHANGELOG are in `templates/`)
 - [x] Router: remove the "not shipped yet" note for these skills (Task 11)
-- [x] Final whole-branch review (Task 12 step 3) and its fix wave (2026-11-19)
+- [x] Final whole-branch review (Task 12 step 3) and its fix wave (2026-11-19); the scoped re-review of the fix wave is done
 - [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method (approved 2026-11-19: once,
       every case, S+, S- and B at n = 3)
 
@@ -164,6 +164,18 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-19: **Smoke runs and follow-up fix (final review, last change before the re-measure).** Scoped re-review
+  of the fix wave: done (Opus), all 64 findings addressed; one Important (this file's handoff sent the next session
+  straight to the re-measure), fixed here. Smoke runs, S+ only, n = 1, Claude Code 2.1.328, HEAD a012efc, 1.04 USD
+  total (two diagnostic HISTORY rows): `show-me-your-work-log` fired the skill and wrote `decisions.tsv` (log-written
+  PASS) but criteria failed 3/3 (the final message likely lacks each decision's reason and result; a behaviour gap,
+  case unchanged); `writing-skills-test-first` fired first and ran a RED/GREEN pressure test as subagents with one
+  Write (SKILL.md), so test-before-skill failed (no file under evals/ or tests/), description-use-when failed (the
+  description began "Use before every git commit"; genuine) and criteria failed; this explains the earlier 0 Write
+  count. Follow-up changes: the order grader now takes an `Agent` call as `before` (route 1; `Task` added to
+  `allowed_tools`), criterion 1 and the README accept both routes; router First rule says "once intent is settled";
+  the `\s*` spelling became `[ ]*` in the lint hint and plugin-eval.md; EVALS.md records the anchored form as
+  observed. Next: the re-measure, then stop before publishing.
 - 2026-11-19: **Task 12 step 3: final whole-branch review and fix wave.** Owner's step-6 approval (2026-11-19):
   final review and fix wave first, then re-measure every case once (S+, S- and B at n = 3); it also records the
   router A/B run. Four Opus slice reviews found no Critical code defect; this wave fixed every item of the
