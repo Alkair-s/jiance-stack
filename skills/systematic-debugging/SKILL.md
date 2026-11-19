@@ -40,6 +40,8 @@ principle). A symptom fix hides the evidence and leaves the fault free to surfac
 - If a workaround needs a paragraph-long comment to justify it, the code is wrong. Fix the code, not the comment.
 - If the deciding fact took a deep dig to find, propose the cheap, always-on signal that would have shown it at
   first look. Proposing is all: adding it is a change the owner approves.
+- For a question about what counts as the root cause, load `jiance-stack:engineering-principles` and read its
+  fix-root-causes reference.
 
 ## After the Fix
 

@@ -52,11 +52,15 @@ version number.
 ### 0. Intent check, before onboarding
 
 Before anything else, decide whether the request settles what you build. If it leaves open something that
-changes the result (what a `--dry-run` flag prints or checks, a default, an edge case, who it is for), ask the
+changes the result (which time zone a report date uses, a default, an edge case, who it is for), ask the
 owner the one question that matters most now, and stop until they answer. Do not onboard, load
 `jiance-stack:testing` or read the codebase first. You may take a short look at the file the request names and
 at the contract or doc that describes that behaviour, if there is one: if they settle the point, it is settled
 and you do not ask. When the intent is settled, say so in one sentence and go on to step 1.
+
+This skill decides where the change starts; it does not replace the skill whose router row fits the request (a
+release, a new skill, a repeatable check, a decision log, a dependency, docs). Once intent is settled, load that
+skill with the Skill tool too and follow it inside these steps.
 
 ### 1. Onboard
 

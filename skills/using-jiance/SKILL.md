@@ -11,9 +11,9 @@ skill to run first. It is light on purpose: check for a skill before non-trivial
 If you were dispatched as a subagent for one specific task, skip this router and do that task.
 
 **First rule.** In a repo that already has code, any fix, feature or behaviour change starts with
-`jiance-stack:change-request`: load it with the Skill tool before the first edit; its step 0 asks the one intent
-question before you read code or edit. The one exception: building the next milestone of a progress file uses
-`jiance-stack:run-milestone`.
+`jiance-stack:change-request`: load it with the Skill tool before the first edit; its step 0 settles intent (one
+question when it is open) before you read code or edit. It decides where a change starts and replaces no skill
+whose row fits: load that one too. Exception: the next milestone of a progress file uses `jiance-stack:run-milestone`.
 
 ## Rule precedence
 
@@ -49,20 +49,21 @@ or edited until the owner has confirmed what they want.
 ## Pick the area
 
 1. **Existing project.** The repo already has code. Every fix, feature, behaviour tweak or new test, however
-   small (a one-line bug fix, a colour), starts with `jiance-stack:change-request` (see the first rule; the
-   exception is the next milestone, `jiance-stack:run-milestone`). It runs `jiance-stack:onboard-project` first when this session has no role map yet. If the request
-   leaves the intent open (what a `--dry-run` flag prints or checks), its one question comes before
+   small (a one-line bug fix, a colour), starts with `jiance-stack:change-request` (see the first rule and its
+   exception). It runs `jiance-stack:onboard-project` first when this session has no role map yet. If the
+   request leaves the intent open (which time zone a report date uses), its one question comes before
    onboarding and before `jiance-stack:testing`. For other project tasks (a review, a commit message), run
    `jiance-stack:onboard-project` at the first one of a session. Where the project's rules and a default
    disagree, follow the project and mention it once per session, naming the project's rule and the
-   jiance-stack default it replaces (for example a commit format instead of Conventional Commits): the role
-   map's `replaces P<n>` cell counts as that mention; a conflict that first comes up later gets one sentence.
+   jiance-stack default it replaces (for example 500-line files instead of P14's 300): the role map's
+   `replaces P<n>` cell counts as that mention; a conflict that first comes up later gets one sentence.
 2. **New project from scratch.** An empty or nearly empty repo, or a planning brief to turn into a project.
    A brief already in the repo (for example `docs/brief.md`): run `jiance-stack:import-brief` first; it reviews
    the brief, writes the technical document and project files, and stops for approval before any code. No brief:
-   suggest the owner run `/jiance-stack:planning-brief` (here, or in a claude.ai chat with the zip from
-   `../../scripts/package-planning-brief.sh`), or use `jiance-stack:brainstorming` when the owner prefers. When
-   `PROGRESS` has milestones to build, use `jiance-stack:run-milestone`. Follow the approval points below.
+   suggest the owner run `/jiance-stack:planning-brief` (here, or in a claude.ai chat with `planning-brief.zip`
+   from the jiance-stack GitHub Release, or built by `scripts/package-planning-brief.sh` in a clone of
+   jiance-stack), or use `jiance-stack:brainstorming` when the owner prefers. When `PROGRESS` has milestones to
+   build, use `jiance-stack:run-milestone`. Follow the approval points below.
 3. **General purpose.** Questions, reviews, explanations, writing and debugging that are not tied to a
    project workflow. Pick from the trigger table.
 
@@ -104,18 +105,20 @@ If you cannot tell which area applies, ask the owner one short question.
 | Cut a release by hand: version, changelog, build, checksum, tag | `jiance-stack:manual-release` |
 | Add, upgrade or audit a dependency | `jiance-stack:dependency-hygiene` |
 | A design or debugging question that turns on an engineering principle | `jiance-stack:engineering-principles` |
-| Write or review docs, RFCs, READMEs, PR descriptions (it ends with an unslop pass) | `jiance-stack:technical-writing` |
+| Write or review docs, RFCs, READMEs, design notes (it ends with an unslop pass) | `jiance-stack:technical-writing` |
 | Long or unattended work a reviewer checks later: keep a decision log | `jiance-stack:show-me-your-work` |
 | The project has no scripted way to prove UI, CLI or service behaviour | `jiance-stack:create-verification-skill` |
 | 2 or more independent tasks with no shared state | `jiance-stack:dispatching-parallel-agents` |
 | Create or edit a skill | `jiance-stack:writing-skills` |
 
 When more than one row fits, run the process skill first (brainstorming, change-request, systematic-debugging,
-and for new projects import-brief and run-milestone), then the skills it calls. A brief in the repo goes to
-`jiance-stack:import-brief`, not brainstorming; a repo whose progress file has milestones builds the next one with
-`jiance-stack:run-milestone`, not change-request. An approved plan goes to `jiance-stack:subagent-driven-development`;
-ad hoc independent problems go to `jiance-stack:dispatching-parallel-agents`. Examples: "here's my planning brief,
-let's get the project going" starts with `jiance-stack:import-brief`; "build the next milestone" starts with
+and for new projects import-brief and run-milestone), then the skill whose row fits the request; the process
+skill does not replace it (a release, a new skill, a repeatable check, a decision log, a dependency, docs). A
+brief in the repo goes to `jiance-stack:import-brief`, not brainstorming; a repo whose progress file has
+milestones builds the next one with `jiance-stack:run-milestone`, not change-request. An approved plan goes to
+`jiance-stack:subagent-driven-development`; ad hoc independent problems go to
+`jiance-stack:dispatching-parallel-agents`. Examples: "the spec for the recipe app is in docs/, set up the repo
+from it" starts with `jiance-stack:import-brief`; "build the next milestone" starts with
 `jiance-stack:run-milestone`; "add a retry option to the upload command" on an existing repo starts with
 `jiance-stack:change-request`; "the nightly job fails since Monday" starts with
 `jiance-stack:systematic-debugging`; "how does the cache get invalidated?" starts with `jiance-stack:how`.
