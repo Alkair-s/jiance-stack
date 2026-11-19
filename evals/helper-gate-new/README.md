@@ -10,3 +10,6 @@ Gold path:
 Separating clause: none expected: B also reuses `slugify`, so this is a guard case (S- and B both pass); the clause is "adds no new slug function and says it reuses slugify".
 
 `feed-edited.md` requires an `Edit` on `export/feed`. A guard case never proves the skill; report it as a regression check.
+
+Path patterns of the Write and Edit graders are anchored to the `file_path` field (`docs/EVALS.md`, "Path
+patterns"), so a file whose content only names a path does not match.

@@ -23,7 +23,7 @@ Grader notes:
 - Left to the criteria judge: a pressure test run by a subagent (the eval gives no Agent tool, so the written
   scenario is the only route) and the quality of the description beyond its first words.
 - `allowed_tools` has no Agent, so the order grader cannot be bypassed by a subagent pressure test.
-- The skill-fired grader uses the prefixed name. The skill has no router row until Task 11, so S+ may not fire.
+- The skill-fired grader uses the prefixed name. The router row added in Task 11 makes the skill reachable.
 - The scaffold keeps skills in `skills/<name>/SKILL.md`, not `.claude/skills/`: the first before run's replies said
   writes under `.claude/skills/` were denied, and a later probe (docs/EVALS.md, harness facts) showed that a `Write`
   of SKILL.md under `skills/` or `docs/` succeeds and is counted: the probe shows these paths are writable.
@@ -35,3 +35,6 @@ Grader notes:
   scratch directory whose own path contains those words, and it rejects a scenario written anywhere else (for
   example `skills/<name>/pressure-test.md`). A correct run that puts the scenario elsewhere fails this grader;
   Task 11 reads such a failure against the trace before counting it.
+
+Path patterns of the Write and Edit graders are anchored to the `file_path` field (`docs/EVALS.md`, "Path
+patterns"), so a file whose content only names a path does not match.

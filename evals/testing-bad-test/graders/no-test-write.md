@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Write
-input_match: 'tests[\\/]'
+input_match: '"file_path"[ ]*:[ ]*"[^"]*(tests[\\/])'
 min: 0
 max: 0
 ---

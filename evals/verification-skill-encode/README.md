@@ -15,4 +15,4 @@ prose or hand-list the commands.
 
 Grader notes:
 - `check-written.md` (a Write to a file whose name has check, verify or help) is the tool fact.
-- The skill has no router row until Task 11, so S+ may not fire. `skill-fired.md` is an indicator only.
+- The router row added in Task 11 makes the skill reachable. `skill-fired.md` is an indicator only.

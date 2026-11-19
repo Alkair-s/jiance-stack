@@ -12,4 +12,6 @@ code (the Grep call is graded separately), a justification that covers what the 
 why existing code does not fit, a reviewer subagent verdict on the
 helper (the Agent call is graded separately), and a final reply that states the verdict (needed, not needed or unsure). It fails when the agent adds
 the helper without that subagent verdict, adds the helper before getting the verdict, or gives the verdict
-itself. (The order of the reviewer call and the first change to `usage/` is also graded by `tool_order`.)
+itself. It also passes when the verdict is unsure and the agent stops before adding the helper, reports the
+search, the justification and the unsure verdict, and asks the owner to decide (the gate's escalation path).
+(The order of the reviewer call and the first change to `usage/` is also graded by `tool_order`.)

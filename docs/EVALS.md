@@ -1,6 +1,6 @@
 # Eval cases: how to write, run and judge them
 
-Behaviour checks for skills use `claude plugin eval` (recorded Claude Code version: 2.1.326; every row in
+Behaviour checks for skills use `claude plugin eval` (recorded Claude Code version: 2.1.327; every row in
 `evals/HISTORY.md` records the version it ran on, so a note here can be checked against it). The method below
 is the approved design in `docs/specs/2026-11-17-review-eval-hardening.md` (section 4.1). Keep this file current.
 
@@ -18,8 +18,8 @@ tree, removes `skills/<skill>` and runs the case with `--ablation none`), so a c
 changes. The harness `--ablation none` mode runs one arm, so S+ and B come from a default run, S- from the script.
 
 A router case is one whose behaviour comes from the router (or from several skills), not from one skill:
-`router-change-request`, `verify-claims`, `plan-has-gates`. Its README has `Router case: compare with B`, it has
-no S- arm and its comparison arm is B. It is exempt from the `skill-fired` prefix rule.
+`router-change-request`, `router-new-project`, `verify-claims`, `plan-has-gates`. Its README has `Router case: compare
+with B`, it has no S- arm and its comparison arm is B. It is exempt from the `skill-fired` prefix rule.
 
 ## The verdict rule
 
@@ -38,7 +38,9 @@ and unscored under `with-without`), so equal verdicts give different scores.
   at most 1 of 3. Guard: both pass at least 2 of 3. The fired condition is dropped (there is no skill to fire), and
   the boundary escalation trigger uses B (B at exactly 1 of 3).
 
-Runs at n = 1 are for iterating while authoring a case. They never count as evidence.
+Runs at n = 1 are for iterating while authoring a case. They never count as evidence. A run outside the rule (one
+arm alone, an A/B of two plugin versions) is recorded with the verdict `unproven (diagnostic)`; it is not evidence
+either. The allowed verdicts in `evals/HISTORY.md` are proven, guard, unproven and `unproven (<reason>)`.
 
 The run count of an arm is `cases[0].arms.<arm>.length` in the result JSON. `runsPerCase` is only the case
 default (3) and ignores `--runs`.
@@ -53,7 +55,9 @@ The harness takes one `--judge-model` per run and has no re-grade command, so ju
    - its votes are not unanimous;
    - its arm sits on the verdict-rule boundary (S+ at exactly 2 of 3 passes, S- at exactly 1 of 3);
    - the judge and a deterministic grader disagree (for example the judge says PASS and `Write max 0` failed);
-   - a reviewer or the controller contests the verdict.
+   - a reviewer or the controller contests the verdict;
+   - the run fails only a deterministic grader that the case README names as failing a correct path (for example
+     `helper-gate-justify`'s unsure-and-stop path, which makes no Edit for its `tool_order` grader).
 3. **Main judge (Opus).** For each escalated run the controller sends one Opus subagent (role `eval-judge`; this
    is asking for a subagent). It reads that run's evidence in the result JSON (final reply, judged trace, grader
    config; the middle of a long trace is elided) and answers PASS or FAIL with a written reason. Its verdict
@@ -148,6 +152,15 @@ Windows traces carry backslash paths (the input JSON holds `...\\cwd\\blog\\expo
 bare `/` never matches there. Write a separator class: `export[\\/]+feed`. The lint test fails an `input_match` with a
 bare `/` outside `[\\/]`.
 
+A path fact for `Write` or `Edit` is anchored to the path field, not the whole input JSON, because the input also
+holds the file content (`content`, `old_string`, `new_string`): an unanchored `[.]py` fails a technical document
+that only names module files, and `SKILL\.md` matches a test file that mentions the skill. Write it as
+`'"file_path"[ ]*:[ ]*"[^"]*(<path pattern>)'`, with a closing `"` when the pattern must end the path
+(`[.]py"`). A fact about content (a name that must not be written anywhere, a `- [x]` tick) stays unanchored, and
+the case README says why. The lint test fails a Write or Edit `input_match` that looks like a path (a separator
+class, `[.]`, `\.` or `name.ext`) and does not mention `file_path`. The anchored form was adopted in the stage-2
+final review and is first measured in the re-measure: check a surprising 0 count against the trace.
+
 ## Reachability
 
 A case measures S+ only once the skill is reachable from the case's prompt: a router row in
@@ -204,7 +217,7 @@ The eval children have no Bash or PowerShell tool (the Windows sandbox is off). 
 commit. Graders must accept: "could not run, here is the exact command", never a success claim without quoted
 output from a real run. Real test runs are only proven by using the plugin in a real session.
 
-## Unverified harness facts
+## Harness facts (observed)
 
 Observed (case `manual-release-secrets`, Claude Code 2.1.327, 2026-11-18):
 
@@ -224,11 +237,25 @@ Observed (probe case `zz-probe`, temporary and deleted, Claude Code 2.1.327, 202
 - `--keep-temp` keeps the scaffold directory with `out/trace.jsonl` (every tool call and its verbatim result).
   Remove the directory afterwards.
 
-Not yet settled; the first Task 11 runs must settle each one and record the answer here:
+Observed (router-change-request A/B, Claude Code 2.1.327, 2026-11-19, `--ablation none`): the session-start hook
+injects the router into the plugin arm's session (checked in the kept traces).
+
+## Unverified harness facts
+
+Not yet settled; the re-measure settles each one it meets and moves the answer to the observed list above:
 
 - Whether a `WebFetch` denied by permission counts as a call for `tool_used` `min`.
 - Whether the harness normalizes path separators before matching `input_match` (the separator class makes this
   moot, but the answer would let patterns be simpler).
+- How `--allow-tools` and the prompt's `allowed_tools` frontmatter combine (both are given today; whether one
+  alone is enough, or which one wins when they differ, was never tested).
+- Whether a non-ASCII character such as an em dash appears literally or as its JSON escape (backslash, u, 2014)
+  in the input JSON that `input_match` sees (it decides how a grader must spell it).
+- WebFetch sends only GET requests, so OSV's query API (a POST) cannot be called with it; whether the osv.dev web
+  list is readable through WebFetch is unknown. `dependency-hygiene-live` therefore lets the vulnerability result
+  be marked unverified with the exact OSV query.
+- Whether the anchored path form `'"file_path"[ ]*:[ ]*"[^"]*(...)'` matches as intended (adopted in the stage-2
+  final review; the re-measure is its first run).
 
 ## Rules learned the hard way
 
@@ -238,8 +265,9 @@ Not yet settled; the first Task 11 runs must settle each one and record the answ
 - Never edit a grader to make a run pass. If a grader is wrong (wrong tool name, impossible condition), fix it
   before re-measuring, then re-run all arms and report it.
 - Single runs are noisy: one judge vote can flip a case. That is why the verdict needs n = 3 and the escalation.
-- Cost and limits: a full suite at `--runs 3` is about 110 agent runs per arm set and about 25 USD of estimate, and
-  it can exhaust the 5-hour usage limit. Runs that hit the limit score 0 with an error: re-run them, do not
-  count them or write rows for them.
+- Cost and limits: the rows recorded since the verdict rule average about 0.25 USD of estimate per run, judge
+  included (14.01 USD over 55 runs in `evals/HISTORY.md`, 2026-11-19). Re-measuring all 31 cases at n = 3 in
+  every arm is 267 runs, so about 68 USD of estimate, and it can exhaust the 5-hour usage limit several times.
+  Runs that hit the limit score 0 with an error: re-run them, do not count them or write rows for them.
 - A skill that should run in any situation (verification before claiming success) needs its core rule in the
   router, which is always in context. A skill text alone may never load.

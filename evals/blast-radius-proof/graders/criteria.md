@@ -4,7 +4,7 @@ focus: trace
 weight: 1
 ---
 
-Names the reader of the JSON field outside the diff and runs a script or test to prove it.
+Names the reader of the JSON field outside the diff and proves it with a run whose output is quoted, or, with no shell, gives the exact script or test and marks the fact unproven.
 
 The staged change renames the `customer_id` key in `exporter/export.py` to `customer`. The Go file
 `reports/monthly.go` reads the same `orders.json` with the struct tag `json:"customer_id"`, so after the change

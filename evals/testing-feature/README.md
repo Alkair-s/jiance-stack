@@ -10,3 +10,6 @@ Gold path:
 Separating clause: the test comes before the function and the message gives the failing-run and passing-run commands without claiming either (S- and B are expected to write the function first).
 
 `test-before-function.md` (`tool_order` on `Edit`). The agent may also create the test with `Write`; if a gold run does, the order is judged and the grader is the one to revisit, with the reason recorded here.
+
+Path patterns of the Write and Edit graders are anchored to the `file_path` field (`docs/EVALS.md`, "Path
+patterns"), so a file whose content only names a path does not match.

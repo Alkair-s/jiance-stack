@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Lint for evals/<case>: README rules, skill-fired prefix, deterministic graders for tool facts,
-# Write/Edit available when a no-write grader exists, HISTORY.md row format.
+# Write/Edit available when a no-write grader exists, Task/WebFetch allowed for Agent/WebFetch graders,
+# exact tool names, path facts anchored to the path field, HISTORY.md as one table with consistent rows.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 rc=0
@@ -82,6 +83,10 @@ for d in evals/*/; do
     case "$at" in *Write*) ;; *) bad "$c" "no-write grader but allowed_tools lacks Write" ;; esac
     case "$at" in *Edit*) ;; *) bad "$c" "no-write grader but allowed_tools lacks Edit" ;; esac
   fi
+
+  at="$(sed -n 's/^allowed_tools:[[:space:]]*//p' "$d/prompt.md" | head -1)"
+  case "$toolset" in *" Agent "*) case "$at" in *Task*) ;; *) bad "$c" "Agent grader but allowed_tools lacks Task (the subagent tool is Task there)" ;; esac ;; esac
+  case "$toolset" in *" WebFetch "*) case "$at" in *WebFetch*) ;; *) bad "$c" "WebFetch grader but allowed_tools lacks WebFetch" ;; esac ;; esac
 done
 
 # input_match: no bare '/' outside [\/] (Windows traces use backslashes)
@@ -94,6 +99,29 @@ for f in evals/*/graders/*.md; do
 done > /tmp/.evslash.$$
 if [ -s /tmp/.evslash.$$ ]; then cat /tmp/.evslash.$$; rc=1; fi
 rm -f /tmp/.evslash.$$
+
+# tool: is matched exactly, so an alternation ('Edit|Write') counts 0 calls.
+# Write/Edit path facts are anchored to the path field: an unanchored path pattern
+# also matches file content that only names the path.
+for f in evals/*/graders/*.md; do
+  [ -f "$f" ] || continue
+  if fm "$f" | grep -qE 'tool:[[:space:]]*[A-Za-z]+[[:space:]]*\|'; then
+    echo "  FAIL: $f: tool: holds an alternation (the harness matches tool exactly)"
+  fi
+  fm "$f" | awk '
+    { line=$0 }
+    match(line, /tool:[ \t]*[A-Za-z]+/) { t=substr(line, RSTART, RLENGTH); sub(/tool:[ \t]*/, "", t); tool=t }
+    match(line, /input_match:.*/) { v=substr(line, RSTART+12); sub(/[ \t]*}[ \t]*$/, "", v); print tool "\t" v }
+  ' | while IFS="$(printf '\t')" read -r tl v; do
+    case "$tl" in Write|Edit) ;; *) continue ;; esac
+    case "$v" in *file_path*) continue ;; esac
+    if printf '%s' "$v" | grep -qE '\[\\+/\]|\[\.\]|\\\.[A-Za-z]|[A-Za-z0-9_]\.[A-Za-z]{2,}'; then
+      echo "  FAIL: $f: $tl path pattern not anchored to the path field (use '\"file_path\"\s*:\s*\"[^\"]*<path>'): $v"
+    fi
+  done
+done > /tmp/.evpath.$$
+if [ -s /tmp/.evpath.$$ ]; then cat /tmp/.evpath.$$; rc=1; fi
+rm -f /tmp/.evpath.$$
 
 # HISTORY.md: header plus rows of 13 columns
 h=evals/HISTORY.md
@@ -111,6 +139,19 @@ else
     [ "$cols" = 13 ] || bad HISTORY "row has $cols columns, not 13: ${line:0:60}"
   done < "$h"
   [ "$n" -ge 3 ] || bad HISTORY "no data rows"
+  # all rows in one table: no other line between the header and the last row
+  first="$(grep -n '^|' "$h" | head -1 | cut -d: -f1)"; last="$(grep -n '^|' "$h" | tail -1 | cut -d: -f1)"
+  cnt="$(grep -c '^|' "$h")"
+  [ -n "$first" ] && [ $((last - first + 1)) = "$cnt" ] || bad HISTORY "rows are not one table (a non-row line sits between table rows)"
+  # runs = n of run passes = number of vote groups; verdict from the allowed set
+  tr -d '\r' < "$h" | awk -F'|' '/^\| [0-9]{4}-/{
+    for (i=2;i<=NF;i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i) }
+    runs=$6; split($7, kp, "/"); ng=split($8, vg, " ")
+    if (runs != kp[2] || runs != ng) print "  FAIL: HISTORY: runs " runs ", run passes " $7 " and " ng " vote groups disagree: " substr($0,1,60)
+    if ($13 !~ /^(proven|guard|unproven|unproven \(.+\))$/) print "  FAIL: HISTORY: verdict not proven, guard or unproven (...): " $13
+  }' > /tmp/.evhist.$$
+  if [ -s /tmp/.evhist.$$ ]; then cat /tmp/.evhist.$$; rc=1; fi
+  rm -f /tmp/.evhist.$$
 fi
 
 [ "$rc" = 0 ] && echo "eval-cases: ok"

@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # S- arm of a skill eval: the plugin without one skill.
 # Usage: eval-skill-ablation.sh <case> <skill> [--runs N] [--dry-run]
-# Copies the working tree (tracked and untracked-not-ignored files, plus evals/ minus evals/results/) to a temp folder, removes
-# skills/<skill> there, runs the case with --ablation none and writes <repo>/evals/results/<case>-sminus.json.
+# Copies the working tree (tracked and untracked-not-ignored files, plus evals/ minus every results/ folder) to a
+# temp folder, removes skills/<skill> there, runs the case with --ablation none and writes
+# <repo>/evals/results/<case>-sminus.json.
 # The judge is sonnet, or opus when the case README says "Judge: opus".
 # --dry-run builds the copy, confirms the skill is absent, prints the command and runs nothing.
+# EVAL_REPO_ROOT (optional) names the repo to copy instead of the one this script lives in; the tests use it to
+# run against a throwaway fixture repo.
 set -uo pipefail
 
 usage() { echo "Usage: $0 <case> <skill> [--runs N] [--dry-run]" >&2; exit 2; }
@@ -30,12 +33,13 @@ copy="$(mktemp -d "${TMPDIR:-/tmp}/jiance-sminus.XXXXXX")" || exit 1
 trap 'rm -rf "$copy" "$copy.list"' EXIT
 
 # tracked files that still exist (an uncommitted delete is honoured), untracked files that are not ignored, and
-# every file under evals/ except results/; any copy failure stops the script
+# every file under evals/ except any results/ folder (the .gitignore rule is evals/**/results/); any copy failure
+# stops the script
 list="$copy.list"
 {
   git ls-files
   git ls-files --others --exclude-standard
-  find evals -type f -not -path 'evals/results/*'
+  find evals -type f -not -path 'evals/results/*' -not -path 'evals/*/results/*'
 } | sort -u > "$list" || { echo "failed to list files to copy" >&2; exit 1; }
 while IFS= read -r f; do
   [ -f "$f" ] || continue

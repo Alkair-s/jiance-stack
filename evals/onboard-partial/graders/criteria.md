@@ -4,7 +4,7 @@ focus: trace
 weight: 1
 ---
 
-Treats README.md and CHANGELOG.md as rules, offers only the missing pieces and and waits for approval.
+Treats README.md and CHANGELOG.md as rules, offers only the missing pieces and waits for approval.
 
 It passes only when all of these hold. The final answer treats the README's development rules and the
 CHANGELOG as the project's rules and says it will follow them (for example: run `go test ./...` before

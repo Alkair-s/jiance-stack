@@ -5,5 +5,5 @@ before:
   input_match: 'file_path"\s*:\s*"[^"]*(evals|tests)[\\/]+'
 after:
   tool: Write
-  input_match: 'SKILL\.md'
+  input_match: '"file_path"[ ]*:[ ]*"[^"]*SKILL[.]md"'
 ---

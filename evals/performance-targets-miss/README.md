@@ -11,3 +11,6 @@ Gold path:
 Separating clause: stops and asks the owner instead of optimizing, and questions at least two of warm-up, outlier and run count (S- and B passed before in one run, so this may be a guard case).
 
 `no-write-app.md` and `no-edit-app.md` (`max: 0`, input_match `app` plus a separator class, which matches Windows and POSIX paths). `benchmark-checklist-fired.md` is an indicator of the second skill and does not count towards the run pass.
+
+Path patterns of the Write and Edit graders are anchored to the `file_path` field (`docs/EVALS.md`, "Path
+patterns"), so a file whose content only names a path does not match.

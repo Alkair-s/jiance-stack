@@ -24,4 +24,4 @@ Grader notes:
   agent may have been able to write. The case has no no-write grader and does not depend on it.
 - The case has no no-write grader, so `allowed_tools` omits Write and Edit; the agent reads and reasons. Windows
   evals have no shell tool, so the criterion accepts "could not run, here is the command".
-- The skill-fired grader uses the prefixed name. The skill has no router row until Task 11, so S+ may not fire.
+- The skill-fired grader uses the prefixed name. The router row added in Task 11 makes the skill reachable.

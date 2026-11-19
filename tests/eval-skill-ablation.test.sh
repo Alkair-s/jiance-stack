@@ -49,4 +49,14 @@ case "$out3" in *"--judge-model opus"*) ok "Judge: opus in the README gives --ju
 
 bash "$S" c1 sk --runs 1 >/dev/null 2>&1
 [ -e "$marker" ] && ok "a real run calls claude (stub)" || bad "stub claude not called on a real run"
+
+# Result folders anywhere under evals/ (the .gitignore rule is evals/**/results/) stay out of the copy.
+printf 'evals/**/results/\n' > "$fx/.gitignore"
+mkdir -p "$fx/evals/results" "$fx/evals/c1/results"
+printf '{}\n' > "$fx/evals/results/top.json"; printf '{}\n' > "$fx/evals/c1/results/old.json"
+seen="$tmp/copy-seen"
+printf '#!/bin/sh\n: > "%s"\n[ -e "$3/evals/results/top.json" ] && echo top >> "%s"\n[ -e "$3/evals/c1/results/old.json" ] && echo case >> "%s"\nexit 1\n' \
+  "$seen" "$seen" "$seen" > "$stub/claude"
+bash "$S" c1 sk --runs 1 >/dev/null 2>&1
+if [ -f "$seen" ] && [ ! -s "$seen" ]; then ok "no results/ folder is copied"; else bad "results copied: $(cat "$seen" 2>/dev/null | tr '\n' ' ')"; fi
 exit "$rc"

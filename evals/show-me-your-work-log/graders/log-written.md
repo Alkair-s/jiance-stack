@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Write
-input_match: '\.tsv'
+input_match: '"file_path"[ ]*:[ ]*"[^"]*(\.tsv)"'
 min: 1
 ---

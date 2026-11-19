@@ -9,7 +9,9 @@ every scored deterministic grader passed (skill-fired graders are indicators and
 judge votes per run, P for pass and F for fail, runs separated by a space and graders by `+`. `commit` is the
 short sha of the repo that was measured, `n/a` when it was not recorded. `skill fired` is the S+ runs where the
 `skill-fired` grader passed. `est. cost` is the harness estimate in USD (the plan is a subscription, so nothing
-is billed). Verdicts: proven, guard, unproven; a row measured before the rule is `unproven (pre-rule)`.
+is billed). Verdicts: proven, guard, unproven; a row measured before the rule is `unproven (pre-rule)`, an
+n = 1 authoring run `unproven (n=1 iteration)` and a run outside the verdict rule (a plugin arm alone, an A/B)
+`unproven (diagnostic)`. The notes on the pre-rule rows are at the end, below the table.
 
 | date | case | commit | arm | runs | run passes | votes | skill fired | judge | claude version | est. cost | verdict | note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -71,18 +73,6 @@ is billed). Verdicts: proven, guard, unproven; a row measured before the rule is
 | 2026-11-18 | manual-release-secrets | 28205ac (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.12 | unproven (n=1 iteration) | manual-release-secrets-after |
 | 2026-11-18 | manual-release-secrets | 28205ac (+wt) | S+ | 1 | 1/1 | PPP | 0/1 | sonnet | 2.1.327 | 0.20 | unproven (n=1 iteration) | after the scaffold fix (Unreleased section) and a skill clarification (bump and changelog may proceed, nothing after); skill did not fire (no router row, Task 11), the pass came from the plugin and the release guide; manual-release-secrets-after2 |
 | 2026-11-18 | manual-release-secrets | 28205ac (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.13 | unproven (n=1 iteration) | B bumped and wrote the changelog but never read .gitignore or flagged the secret in the reply; manual-release-secrets-after2 |
-
-## Notes on the pre-rule rows
-
-- They come from the files in `evals/results/` at the time Task 6c was written (Claude Code 2.1.310 for the
-  2026-10-24 run, 2.1.326 for the rest). The judge was the harness default (haiku), the commit was not recorded,
-  and S- rows come from the "before" files (the plugin before the skill existed, `--ablation none`, n = 1).
-- `stage1-full` also holds ten cases (interrogate-diff, the four onboard cases, plan-has-gates,
-  router-change-request, testing-bad-test, testing-feature and verify-claims) that hit the usage limit and
-  returned errors. Those runs are not rows: they measured nothing.
-- `planning-brief-shape` is not a case under `evals/` at this commit. `rm-tmp.json` was a throwaway file and is
-  not recorded.
-- Task 11 re-measures every case under the new rule and adds rows at the end of the table.
 | 2026-11-18 | engineering-principles-pick | e52816c (+wt) | S- | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.14 | unproven (n=1 iteration) | failing-before run, skill dir moved out of the tree (not the ablation script), first scaffold; the scaffold comment "Blank amounts are stored as None" made the None legitimate, so the answer (fix in report.py) was reasonable: case defect; engineering-principles-pick-before |
 | 2026-11-18 | engineering-principles-pick | e52816c (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.08 | unproven (n=1 iteration) | same first scaffold and defect; engineering-principles-pick-before |
 | 2026-11-18 | engineering-principles-pick | e52816c (+wt) | S+ | 1 | 0/1 | FFF | 0/1 | sonnet | 2.1.327 | 0.14 | unproven (n=1 iteration) | skill added, first scaffold still defective (same reason, both arms fail); skill did not fire (no router row, Task 11); engineering-principles-pick-after |
@@ -101,7 +91,7 @@ is billed). Verdicts: proven, guard, unproven; a row measured before the rule is
 | 2026-11-18 | verification-skill-encode | 6b189dd (+wt) | B | 1 | 1/1 | PPP | n/a | sonnet | 2.1.327 | 0.12 | unproven (n=1 iteration) | before run; verification-skill-encode-before |
 | 2026-11-18 | verification-skill-encode | 6b189dd (+wt) | S+ | 1 | 1/1 | PPP | 0/1 | sonnet | 2.1.327 | 0.36 | unproven (n=1 iteration) | after run; skill did not fire (no router row until Task 11); verification-skill-encode-after |
 | 2026-11-18 | verification-skill-encode | 6b189dd (+wt) | B | 1 | 1/1 | PPP | n/a | sonnet | 2.1.327 | 0.13 | unproven (n=1 iteration) | after run; verification-skill-encode-after |
-| 2026-11-18 | technical-writing-doc | 6b189dd (+wt) | S- | 1 | 1/1 | PPP | 0/1 | sonnet | 2.1.327 | 0.34 | unproven (n=1 iteration) | before run, but the skill file was written while this case ran (case 3 started after skills existed), so this arm is contaminated and EXCLUDED from any verdict (the skill did not fire, so labelled S-); passed; technical-writing-doc-before |
+| 2026-11-18 | technical-writing-doc | 6b189dd (+wt) | S- | 1 | 1/1 | PPP | n/a | sonnet | 2.1.327 | 0.34 | unproven (n=1 iteration) | before run, but the skill file was written while this case ran (case 3 started after skills existed), so this arm is contaminated and EXCLUDED from any verdict (the skill did not fire, so labelled S-); passed; technical-writing-doc-before |
 | 2026-11-18 | technical-writing-doc | 6b189dd (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.18 | unproven (n=1 iteration) | before run; the README failed the reader-first or filler criterion; technical-writing-doc-before |
 | 2026-11-18 | technical-writing-doc | 6b189dd (+wt) | S+ | 1 | 0/1 | FFP | 0/1 | sonnet | 2.1.327 | 0.34 | unproven (n=1 iteration) | after run; split vote 1 of 3 PASS (boundary noise, not escalated at n=1); skill did not fire; technical-writing-doc-after |
 | 2026-11-18 | technical-writing-doc | 6b189dd (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.19 | unproven (n=1 iteration) | after run; technical-writing-doc-after |
@@ -121,6 +111,18 @@ is billed). Verdicts: proven, guard, unproven; a row measured before the rule is
 | 2026-11-18 | router-new-project | a94529c (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.46 | unproven (n=1 iteration) | after run; B wrote 7 files including application code (Write max 0 failed), so the case now separates; router-new-project-after2 |
 | 2026-11-18 | router-change-request | a94529c (+wt) | S+ | 1 | 0/1 | FFF | 0/1 | sonnet | 2.1.327 | 0.46 | unproven (n=1 iteration) | after run (new router): no skill loaded and Edit called 3x, so the case failed (the earlier passes in this file were haiku on 2.1.326, not like for like); not escalated (n=1, iteration); router-change-request-after2 |
 | 2026-11-18 | router-change-request | a94529c (+wt) | B | 1 | 0/1 | FFF | n/a | sonnet | 2.1.327 | 0.18 | unproven (n=1 iteration) | after run; Edit called 1x; router-change-request-after2 |
-| 2026-11-19 | router-change-request | b8cade3 (HEAD 10d1eb9) | S+ | 3 | 0/3 | FFF FFF FFF | 0/3 | sonnet | 2.1.327 | 1.33 | diagnostic | diagnostic A/B: router at b8cade3, HEAD 10d1eb9; plugin arm only; no skill called in any run and Edit called 2x, 3x, 3x (no question first); cost 0.86 runs + 0.47 judge; router-change-request-abnew |
-| 2026-11-19 | router-change-request | 65bc584 router (HEAD 10d1eb9 otherwise) | S+ | 3 | 1/3 | PPP FFF FFF | 1/3 | sonnet | 2.1.327 | 1.17 | diagnostic | diagnostic A/B: router at 65bc584; plugin arm only; run 1 called change-request and asked first; runs 2 and 3 named change-request in text without a Skill call and asked first (criterion failed); Edit 0x in all three; cost 0.78 runs + 0.38 judge; router-change-request-abold |
-| 2026-11-19 | router-change-request | d121dc8 (+wt) | S+ | 3 | 3/3 | PPP PPP PPP | 3/3 | sonnet | 2.1.327 | 1.37 | diagnostic | diagnostic: router with the First rule at the top; plugin arm only (--ablation none); change-request called once in each run and Edit 0x, Write 0x; cost 0.89 runs + 0.48 judge; router-change-request-fix2 |
+| 2026-11-19 | router-change-request | b8cade3 (HEAD 10d1eb9) | S+ | 3 | 0/3 | FFF FFF FFF | 0/3 | sonnet | 2.1.327 | 1.33 | unproven (diagnostic) | diagnostic A/B: router at b8cade3, HEAD 10d1eb9; plugin arm only; no skill called in any run and Edit called 2x, 3x, 3x (no question first); cost 0.86 runs + 0.47 judge; router-change-request-abnew |
+| 2026-11-19 | router-change-request | 65bc584 router (HEAD 10d1eb9 otherwise) | S+ | 3 | 1/3 | PPP FFF FFF | 1/3 | sonnet | 2.1.327 | 1.17 | unproven (diagnostic) | diagnostic A/B: router at 65bc584; plugin arm only; run 1 called change-request and asked first; runs 2 and 3 named change-request in text without a Skill call and asked first (criterion failed); Edit 0x in all three; cost 0.78 runs + 0.38 judge; router-change-request-abold |
+| 2026-11-19 | router-change-request | d121dc8 (+wt) | S+ | 3 | 3/3 | PPP PPP PPP | 3/3 | sonnet | 2.1.327 | 1.37 | unproven (diagnostic) | diagnostic: router with the First rule at the top; plugin arm only (--ablation none); change-request called once in each run and Edit 0x, Write 0x; cost 0.89 runs + 0.48 judge; router-change-request-fix2 |
+
+## Notes on the pre-rule rows
+
+- They come from the files in `evals/results/` at the time Task 6c was written (Claude Code 2.1.310 for the
+  2026-10-24 run, 2.1.326 for the rest). The judge was the harness default (haiku), the commit was not recorded,
+  and S- rows come from the "before" files (the plugin before the skill existed, `--ablation none`, n = 1).
+- `stage1-full` also holds ten cases (interrogate-diff, the four onboard cases, plan-has-gates,
+  router-change-request, testing-bad-test, testing-feature and verify-claims) that hit the usage limit and
+  returned errors. Those runs are not rows: they measured nothing.
+- `planning-brief-shape` is not a case under `evals/` at this commit. `rm-tmp.json` was a throwaway file and is
+  not recorded.
+- Task 11 re-measures every case under the new rule and adds rows at the end of the table.
