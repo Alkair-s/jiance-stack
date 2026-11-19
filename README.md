@@ -32,10 +32,9 @@ which skill to run first.
 - `import-brief`: review a brief in the repo, write the technical document and project files, and stop for
   approval before any code.
 - `run-milestone`: build the next milestone of the progress file and tick it only with real verify output.
-- `performance-targets`, `benchmark-checklist`: define performance targets and vet a benchmark number.
+- `performance-targets`: define performance targets and measure them (it uses `benchmark-checklist`).
 - `security-review`: pre-release review against the technical document's security invariants. It is not the
   built-in `/security-review`, which checks only a diff.
-- `dependency-hygiene`: add, upgrade or audit a dependency.
 - `manual-release`: cut a release by hand: version, changelog, build, checksum, tag.
 
 **General.** Skills that work anywhere.
@@ -45,20 +44,27 @@ which skill to run first.
 - `requesting-code-review`, `receiving-code-review`, `interrogate`, `thermo-nuclear-review`
 - `using-git-worktrees`, `finishing-a-development-branch`
 - `dispatching-parallel-agents`: split independent problems across subagents.
+- `benchmark-checklist`: vet a benchmark number or a claimed speedup before reporting it.
+- `dependency-hygiene`: add, upgrade or audit a dependency (new dependencies need the owner's OK first).
 - `engineering-principles`, `technical-writing`, `show-me-your-work`, `create-verification-skill`, `writing-skills`
 - `unslop`: cut AI tells from writing
 
 ## The planning brief on claude.ai
 
-`planning-brief` can run in a claude.ai chat, before there is a repo. From the repo root in Git Bash:
+`planning-brief` can run in a claude.ai chat, before there is a repo. Download `planning-brief.zip` from the
+jiance-stack GitHub Release, or build it from a clone of jiance-stack in Git Bash:
 
 ```
 scripts/package-planning-brief.sh
 ```
 
-It writes `dist/planning-brief.zip`, which holds only the `planning-brief` skill folder, taken from the git index.
-In claude.ai open the Skills settings and upload the zip. Chat with it, save the brief it writes
-as `docs/brief.md` in the new repo and start Claude Code there: the router sends the brief to `import-brief`.
+The script writes `dist/planning-brief.zip`, which holds only the `planning-brief` skill folder, taken from the
+git index. To upload it in claude.ai, open Settings > Capabilities and add it under Skills. Skills need code
+execution and file creation turned on, and a plan that offers Skills. The zipped `SKILL.md` keeps one Claude
+Code frontmatter key, `disable-model-invocation`, which claude.ai may not use; whether claude.ai accepts the
+upload as it is has not been checked yet (the owner checks one real upload before the release). Chat with it,
+save the brief it writes as `docs/brief.md` in the new repo and start Claude Code there: the router sends the
+brief to `import-brief`.
 
 A worked example of the method is in [docs/case-study.md](docs/case-study.md).
 What is done, what is next and every decision taken so far are in [docs/PROGRESS.md](docs/PROGRESS.md).
@@ -106,9 +112,10 @@ newest of each is used. A project can override roles with a `## Models` section 
 - Skill structure: `scripts/validate-skills.sh skills`.
 - Encoding rules (ASCII source, no BOM, no em dashes in docs): `scripts/check-encoding.sh`.
 - Manifest: `claude plugin validate --strict .`.
-- Behaviour: `claude plugin eval` cases, each run with the plugin and against a no-plugin baseline, so the
-  difference the plugin makes is measured. On Windows the evals run without a shell tool, so the cases judge
-  transcripts.
+- Behaviour: `claude plugin eval` cases with three arms: the plugin with the skill (S+), the plugin with that
+  skill removed (S-) and no plugin (B). A skill counts as proven only when S+ beats S- over three runs each; B is
+  kept for context. The method is in `docs/EVALS.md`. On Windows the evals run without a shell tool, so the
+  cases judge transcripts.
 
 ## Known limits
 

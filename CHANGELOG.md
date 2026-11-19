@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.3.0 - 2026-11-19
+## Unreleased
+
+Planned as 0.3.0 (the manifests already say 0.3.0; the heading gets the version and date when the release is cut).
 
 Stage 2: the new-project area and the rest of the general skills.
 
@@ -16,9 +18,12 @@ Stage 2: the new-project area and the rest of the general skills.
 
 ### Changed
 
+- The router opens with a first rule: any change in a repo that already has code starts with `change-request`
+  (the next milestone uses `run-milestone`), which decides where the change starts and does not replace the
+  skill whose row fits the request.
 - The router sends a brief in the repo to `import-brief`, milestones to `run-milestone`, and lists the new skills.
-- Reviews follow one gates file and review packages include check output. Eval cases are scored against a
-  skill-level baseline, so a result shows what the plugin adds.
+- Reviews follow one gates file and review packages include check output. Eval cases compare the plugin with
+  and without each skill.
 
 ## 0.2.0 - 2026-11-17
 

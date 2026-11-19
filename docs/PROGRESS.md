@@ -53,30 +53,36 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`, tasks 1-11 (steps 1-5), 6b and 6c and Task 12 steps 1-2 done; final review and re-measure pending; not merged or pushed)
+### Stage 2: new projects (in progress on branch `stage-2`: tasks 1-11 steps 1-5 with fix rounds 1 and 2 (7737fb6), 6b and 6c, Task 12 steps 1-3 (final review and its fix wave) done; re-measure and publishing pending; not merged)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
-tasks 1-6, then added 6b and 6c (spec `docs/specs/2026-11-17-review-eval-hardening.md`). Tasks 7-12 and the
-final whole-branch review wait for the owner's go.
+tasks 1-6, then added 6b and 6c (spec `docs/specs/2026-11-17-review-eval-hardening.md`). The owner gave the go
+for Tasks 7-12 on 2026-11-18.
+
+Push fact: the `stage-2` branch is on origin at 28205ac (pushed 2026-11-18 00:13, before the 2026-11-19 session);
+approval not recorded (owner not sure who pushed). Nothing after 28205ac is pushed.
 
 Next session must know:
-- Order (owner, 2026-11-19): the final whole-branch review and its fix wave (Task 12 step 3) run first, then the
-  Task 11 re-measure (steps 7-9), then publishing (Task 12 step 6, the owner's approval point). Task 12 step 4 is
-  covered by the re-measure. README, changelog and version 0.3.0 are done (the owner may pick another number).
-- From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md`. Build review packages and
-  briefs with the repo's own `skills/subagent-driven-development/scripts/` (the installed plugin copy predates
-  6b). Evals follow the rewritten `docs/EVALS.md`: n = 1 runs while authoring are iteration only.
-- No eval result counts as evidence yet. Task 11, step 6 stops for the owner with the run count and the
-  estimated usage, then re-measures every case (stage 1 and 2) with S+, S- and B. The first runs settle the
-  "Unverified harness facts" in `docs/EVALS.md`. Use `evals/HISTORY.md` costs for the estimate (the 6c spike cost
-  about 1.54 USD for one case at n = 1, well above the 0.2 USD guess).
-- Deferred minors for the final review: the ablation script's header does not document `EVAL_REPO_ROOT`; some
-  new lines in `gates.md` and the SDD files run past the 120-column wrap; performance-targets red flag 2 calls a single over-limit run an
-  "apparent miss" (the definition needs every run over the limit; say "report it to the owner"), and its
-  step 4 should point to the inconclusive-with-a-run-over-limit rule; security-review step 3 does not name its
-  severity levels; dependency-hygiene should say an OSV answer with no `vulns` key also means no known
-  vulnerability; one long line in import-brief step 4.
+- Step 6 is approved (owner, 2026-11-19): the final whole-branch review and its fix wave ran first (done, see the
+  log); next, re-measure every eval case once (stage 1 and 2) with S+, S- and B at n = 3 (Task 11 steps 7-9);
+  then publishing (Task 12 step 6, the owner's approval point: merge, tag, GitHub Release with
+  `planning-brief.zip`). Task 12 step 4 is covered by the re-measure. Version 0.3.0 is in the manifests; the
+  CHANGELOG heading stays "Unreleased" until the cut.
+- No eval result counts as evidence yet. The re-measure settles the "Unverified harness facts" in
+  `docs/EVALS.md`, including the anchored `file_path` path form first used there. Estimate from HISTORY rows:
+  about 0.25 USD per run (14.01 USD over the 55 runs since the rule), 267 runs, about 68 USD.
+  `writing-skills-test-first` needs a kept trace (`--keep-temp`) of its first run to settle its unexplained
+  write count.
+- planning-brief portability on claude.ai unverified until the owner's upload check (the zipped SKILL.md keeps
+  `disable-model-invocation`, a Claude Code key).
+- From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md` (reviewers now get its
+  absolute path as `[GATES_FILE]`). Build review packages and briefs with the repo's own
+  `skills/subagent-driven-development/scripts/`.
+- Deferred minors still open after the fix wave: long lines in gates.md, the SDD files, PROGRESS, writing-skills,
+  import-brief and setup-structure, and one long checklist line in planning-brief; the zip test greps raw bytes;
+  the check-written pattern; upstream node/npm examples in writing-skills; elision risk in plan-has-gates and
+  technical-writing-doc; test-before-fix is Edit-only; the migrate-callers reference has no approval pointer.
 
 - [x] `planning-brief` (portable; also packaged as a zip for claude.ai; not model-invocable in Claude Code;
       behaviour checked by a pressure test, see the log)
@@ -90,16 +96,17 @@ Next session must know:
       evidence state on completion), spec `docs/specs/2026-11-17-review-eval-hardening.md`
 - [x] Task 6c: eval method hardening (skill-level ablation, verdict rule, Sonnet checks with an Opus main judge,
       deterministic graders, case READMEs, `evals/HISTORY.md`, lint test)
-- [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method, after telling the owner the
-      run count and the estimated usage
 - [x] built, eval open (Task 11): `manual-release` (with the `BUILD_AND_RELEASE.md` and `CHANGELOG.md` templates)
 - [x] built, eval open (Task 11): `engineering-principles` (pstack `principle-*`, one skill with one reference per principle)
 - [x] built, eval open (Task 11): `dependency-hygiene` (new, from the Wall Rose D29 rule)
 - [x] built, eval open (Task 11): `technical-writing`, `show-me-your-work`, `create-verification-skill` (from pstack)
 - [x] built, eval open (Task 11): `dispatching-parallel-agents`, `writing-skills` (from superpowers)
-- [ ] Templates not needed by stage 1: planning brief (technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and
-      CHANGELOG are done)
+- [x] Templates not needed by stage 1: planning brief (it lives in `skills/planning-brief/references/`, plan
+      deviation 1; technical document, TEST_CHECKLIST, BUILD_AND_RELEASE and CHANGELOG are in `templates/`)
 - [x] Router: remove the "not shipped yet" note for these skills (Task 11)
+- [x] Final whole-branch review (Task 12 step 3) and its fix wave (2026-11-19)
+- [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method (approved 2026-11-19: once,
+      every case, S+, S- and B at n = 3)
 
 ### Later
 
@@ -109,7 +116,7 @@ Next session must know:
 
 ## Parked items (decided, revisit when convenient)
 
-- `systematic-debugging/SKILL.md` (313 lines) and `subagent-driven-development/SKILL.md` (306 lines) are slightly
+- `systematic-debugging/SKILL.md` (315 lines) and `subagent-driven-development/SKILL.md` (308 lines) are slightly
   over the ~300-line guideline (P14).
 - `systematic-debugging/references/condition-based-waiting-example.ts` is the upstream TypeScript example; add a
   Python or Go one next to it.
@@ -157,11 +164,33 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-11-19: **Task 12 step 3: final whole-branch review and fix wave.** Owner's step-6 approval (2026-11-19):
+  final review and fix wave first, then re-measure every case once (S+, S- and B at n = 3); it also records the
+  router A/B run. Four Opus slice reviews found no Critical code defect; this wave fixed every item of the
+  findings list (`.jiance-stack/sdd/2026-11-17-stage-2/final/fix-wave-findings.md`, not tracked).
+  Commits: 4f38c98 `fix(scripts)` (package-planning-brief.sh resolves its own clone; new test cases from another
+  directory and another repo failed before, pass after; mode 100755 restored on six scripts), fff720f
+  `fix(router)` (First rule: change-request decides where a change starts and replaces no skill whose row fits;
+  examples off eval scenarios; Release asset named; router 150 lines), ac0128f `fix(skills)` (`[GATES_FILE]`
+  for reviewers, approval-point wording as the union, run-milestone scope check, import-brief personal-data flag,
+  dependency-hygiene approval line and OSV POST note, P-cites, security severity labels, dispatching
+  general-purpose root-cause agents with Go and Python examples, the 24 upstream principle descriptions, plugin-eval
+  method, show-me-your-work no-shell path, examples off eval scenarios, release template secret name and named
+  staging, UPSTREAM rows), ddad1a1 `fix(evals)` (path graders anchored to `file_path`, honest separating clauses,
+  HISTORY as one table, lint checks that each failed first, ablation script skips every `results/`, EVALS.md
+  harness facts split and cost note from HISTORY rows) and this commit (README: S+/S-/B method, Release asset,
+  hedged claude.ai upload wording; CHANGELOG "Unreleased"; spec note on 418ba84; this file). No eval was run.
+  Verification at this commit: `bash tests/run.sh` exit 0 (10 PASS, 0 FAIL); `scripts/validate-skills.sh skills`
+  exit 0; `scripts/check-encoding.sh` exit 0; `claude plugin validate --strict .` "Validation passed" (one
+  icon warning); `git grep -n 'superpowers:' -- skills` nothing; personal-details scan nothing; router `wc -l` 150;
+  `log.sh` and `package-planning-brief.sh` mode 100755. Next session must know: run the re-measure (about 68 USD
+  estimate from HISTORY rows), then stop for publishing.
+
 - 2026-11-19: **Task 11 fix round 2: existing-project rule first.** The A/B showed the longer router diluted the rule
   (new router 0/3, old 1/3). `skills/using-jiance/SKILL.md` now opens with a "First rule" (any change in a repo with
   code starts with `change-request`, loaded before the first edit; exception: the next milestone, `run-milestone`);
   area 1 points to it. Router 147 lines. Diagnostic rerun `router-change-request` S+ n = 3: 3/3 passes, Skill
-  fired 3/3, Edit 0x in all three (1.37 USD estimate from the row). Not evidence under the verdict rule; step 6 stays open.
+  fired 3/3, Edit 0x in all three (1.37 USD estimate from the row). Not evidence under the verdict rule; step 6 stayed open (approved later that day, see the fix-wave entry).
 - 2026-11-19: **Task 12, steps 1-2: README, changelog, version, verification.** README: stage 2 wording removed,
   new-project area and the new general skills listed (every skill under `skills/` appears in the lists), a section
   on building `dist/planning-brief.zip` with `scripts/package-planning-brief.sh` and uploading it in claude.ai.
@@ -176,8 +205,16 @@ Rulings made while building (each can be revisited):
   `scripts/check-encoding.sh` exit 0; `claude plugin validate --strict .` "Validation passed";
   `git grep -n 'superpowers:' -- skills` nothing; personal-details scan nothing; router `wc -l` 142 (limit 150);
   `scripts/package-planning-brief.sh` wrote `dist/planning-brief.zip` (git-ignored) holding only
-  `planning-brief/SKILL.md` and `planning-brief/references/brief-template.md`. Stopped before step 3 and step 6.
+  `planning-brief/SKILL.md` and `planning-brief/references/brief-template.md`. Stopped before step 3 and step 6 (both approved later that day, see the fix-wave entry).
   "Re-measure every eval case" stays unticked.
+- 2026-11-19: **Task 11: router A/B (11e98e6).** `router-change-request` S+ only (`--ablation none`, n = 3, Sonnet
+  judge): the router at b8cade3 passed 0/3 (no skill loaded, Edit 2x, 3x, 3x), the router at 65bc584 passed 1/3.
+  Rows in `evals/HISTORY.md` (now verdict `unproven (diagnostic)`): 1.33 + 1.17 = 2.50 USD estimate. Reading: the
+  longer router diluted the existing-project rule; it led to fix round 2 (the First rule, entry above). The
+  owner's step-6 approval of 2026-11-19 records this run.
+- 2026-11-19: **Task 10 fix round 2 (10d1eb9).** `writing-skills-test-first` README and HISTORY notes now state
+  the unexplained write count as unexplained (replies claimed a SKILL.md, the graders counted no matching
+  `Write`); follow-up: keep a trace (`--keep-temp`) of the first re-measure run of that case.
 - 2026-11-18: **Task 11, steps 1-5: router for area 1.** `skills/using-jiance/SKILL.md` is now 137 lines (limit 150): area 2 sends
   a brief in the repo to `jiance-stack:import-brief`, no brief to `/jiance-stack:planning-brief` or brainstorming,
   milestones to `run-milestone`; 14 trigger rows added (the security row says it is not the built-in

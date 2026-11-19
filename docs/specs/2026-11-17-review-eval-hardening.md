@@ -172,6 +172,8 @@ one.
   - **Approval points:** use the list the dispatch gives (the brief's "Approval points binding this task",
     built from the plan's Approval Points section plus the project's own list). Fall back to the router's list,
     with its exception, only when the project has none.
+    (Superseded: 418ba84 replaced this fallback with the union rule, the router's list plus the plan's plus the
+    project's; see gates.md section 1.)
   - **Severity floors:** a passed approval point is Critical; a broken Global Constraint or project hard rule
     is at least Important, labelled constraint-violation; missing or unverifiable evidence is a WARN to the
     controller.
