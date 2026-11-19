@@ -53,12 +53,14 @@ Use the Agent tool with `subagent_type: general-purpose` and fill the template a
 - `[PLAN_OR_REQUIREMENTS]` - What it should do (the plan task, its "New helpers" list and any approval points)
 - `[BASE_SHA]` - Starting commit
 - `[HEAD_SHA]` - Ending commit
+- `[GATES_FILE]` - The absolute path of `references/gates.md` (this skill's base directory plus
+  `/references/gates.md`), so the reviewer can read it from an installed plugin
 
 The reviewer applies [references/gates.md](references/gates.md): approval points, severity floors, the computed
 verdict and the eval-evidence checklist. Give it what it needs: the plan's list of approved new helpers, the plan's
 Approval Points section, the project's own approval-point list from its CLAUDE.md, and the project's check
-commands (`scripts/review-package` runs them when the plan has a `Checks:` line). A passed approval point is
-Critical; a broken Global Constraint or project hard rule is at least Important.
+commands (`../subagent-driven-development/scripts/review-package` runs them when the plan has a `Checks:` line).
+A passed approval point is Critical; a broken Global Constraint or project hard rule is at least Important.
 
 **3. Act on feedback** (with `jiance-stack:receiving-code-review`):
 - Fix Critical issues immediately, except security findings: those go to the owner before any fix

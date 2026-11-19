@@ -5,7 +5,7 @@ smallest change, passing run quoted. Outputs are trimmed to the lines a report s
 
 ## Language-agnostic shape
 
-1. Pick one behaviour and one hand-checked example: input `"10MB"`, expected output `10000000`.
+1. Pick one behaviour and one hand-checked example: input year `2024`, month `2`, expected output `29`.
 2. Write a test that calls the real function with that input and compares with the literal.
 3. Run only that test. Expected: it fails, and the message shows the behaviour is missing (wrong value or
    missing name), not a broken test.
@@ -14,86 +14,87 @@ smallest change, passing run quoted. Outputs are trimmed to the lines a report s
 
 ## Python (pytest): new feature
 
-Test first, in `tests/test_units.py`:
+Test first, in `tests/test_calendar.py`:
 
 ```python
 import pytest
 
-from sizes.units import parse_size
+from dates.calendar import days_in_month
 
 
-@pytest.mark.parametrize("text, expected", [
-    ("10MB", 10_000_000),
-    ("1.5KB", 1_500),
-    ("42B", 42),
+@pytest.mark.parametrize("year, month, expected", [
+    (2023, 1, 31),
+    (2023, 2, 28),
+    (2024, 2, 29),
+    (2023, 4, 30),
 ])
-def test_parse_size(text, expected):
-    assert parse_size(text) == expected
+def test_days_in_month(year, month, expected):
+    assert days_in_month(year, month) == expected
 
 
-def test_parse_size_rejects_garbage():
+def test_days_in_month_rejects_month_13():
     with pytest.raises(ValueError):
-        parse_size("ten megabytes")
+        days_in_month(2023, 13)
 ```
 
-First run fails on the missing name. Add a stub `def parse_size(text: str) -> int: return 0` and run again so the
-assertion itself is shown failing:
+First run fails on the missing name. Add a stub `def days_in_month(year: int, month: int) -> int: return 0` and
+run again so the assertion itself is shown failing:
 
 ```text
-$ python -m pytest tests/test_units.py -k parse_size
-FAILED tests/test_units.py::test_parse_size[10MB-10000000] - assert 0 == 10000000
-FAILED tests/test_units.py::test_parse_size_rejects_garbage - Failed: DID NOT RAISE <class 'ValueError'>
-4 failed in 0.03s
+$ python -m pytest tests/test_calendar.py -k days_in_month
+FAILED tests/test_calendar.py::test_days_in_month[2023-1-31] - assert 0 == 31
+FAILED tests/test_calendar.py::test_days_in_month_rejects_month_13 - Failed: DID NOT RAISE <class 'ValueError'>
+5 failed in 0.03s
 ```
 
-Smallest change, in `sizes/units.py`:
+Smallest change, in `dates/calendar.py`:
 
 ```python
-_FACTORS = {"B": 1, "KB": 1000, "MB": 1000**2, "GB": 1000**3, "TB": 1000**4}
+_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
 
-def parse_size(text: str) -> int:
-    """Return the number of bytes in text such as '10MB' (decimal units)."""
-    s = text.strip().upper()
-    for unit in sorted(_FACTORS, key=len, reverse=True):
-        if s.endswith(unit):
-            number = s[: -len(unit)].strip()
-            try:
-                return int(float(number) * _FACTORS[unit])
-            except ValueError:
-                break
-    raise ValueError(f"cannot parse size: {text!r}")
+def is_leap(year: int) -> bool:
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+def days_in_month(year: int, month: int) -> int:
+    """Return the number of days in month (1-12) of year, Gregorian calendar."""
+    if not 1 <= month <= 12:
+        raise ValueError(f"month out of range: {month!r}")
+    if month == 2 and is_leap(year):
+        return 29
+    return _DAYS[month - 1]
 ```
 
 Passing run, then the suite:
 
 ```text
-$ python -m pytest tests/test_units.py -k parse_size
-4 passed, 3 deselected in 0.02s
+$ python -m pytest tests/test_calendar.py -k days_in_month
+5 passed, 2 deselected in 0.02s
 $ python -m pytest
 7 passed in 0.03s
 ```
 
 ## Go (`go test`): bug fix with a regression test
 
-Bug: `ParseSize("1.5KB")` returns 1000 because the number is truncated before multiplying.
+Bug: `IsLeap(2000)` returns false because the 400-year rule is missing, so February 2000 gets 28 days.
 
-Regression test first, in `sizes/size_test.go`, table-driven with literal expectations:
+Regression test first, in `dates/calendar_test.go`, table-driven with literal expectations:
 
 ```go
-func TestParseSize(t *testing.T) {
+func TestIsLeap(t *testing.T) {
 	tests := []struct {
-		in   string
-		want int64
+		year int
+		want bool
 	}{
-		{"10MB", 10_000_000},
-		{"1.5KB", 1_500},
-		{"42B", 42},
+		{2024, true},
+		{2023, false},
+		{1900, false},
+		{2000, true},
 	}
 	for _, tt := range tests {
-		got, err := ParseSize(tt.in)
-		if err != nil || got != tt.want {
-			t.Errorf("ParseSize(%q) = %d, %v; want %d, nil", tt.in, got, err, tt.want)
+		if got := IsLeap(tt.year); got != tt.want {
+			t.Errorf("IsLeap(%d) = %v; want %v", tt.year, got, tt.want)
 		}
 	}
 }
@@ -102,19 +103,19 @@ func TestParseSize(t *testing.T) {
 Failing run, for the right reason (the bug, not a compile error):
 
 ```text
-$ go test ./sizes -run TestParseSize
---- FAIL: TestParseSize (0.00s)
-    size_test.go:17: ParseSize("1.5KB") = 1000, <nil>; want 1500, nil
+$ go test ./dates -run TestIsLeap
+--- FAIL: TestIsLeap (0.00s)
+    calendar_test.go:16: IsLeap(2000) = false; want true
 FAIL
 ```
 
-Smallest fix: parse the number as a float, multiply, then convert. Passing run, then the suite:
+Smallest fix: a year divisible by 400 is a leap year. Passing run, then the suite:
 
 ```text
-$ go test ./sizes -run TestParseSize
-ok      example.com/units/sizes 0.004s
+$ go test ./dates -run TestIsLeap
+ok      example.com/calendar/dates 0.004s
 $ go test ./...
-ok      example.com/units/sizes 0.005s
+ok      example.com/calendar/dates 0.005s
 ```
 
 ## Substitute instead of a bad test

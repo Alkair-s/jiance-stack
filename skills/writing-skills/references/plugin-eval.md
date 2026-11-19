@@ -9,6 +9,10 @@ An eval runs the prompt in a scratch copy of a tiny repo, records every tool cal
 test comes first: write the case, run it before the skill exists and watch it fail, then write the skill and run it
 again.
 
+`claude plugin eval` runs from a plugin root (a directory with `.claude-plugin/plugin.json` and its `skills/`). A
+personal skill in `~/.claude/skills/` or a project skill in `.claude/skills/` is not part of a plugin, so this
+route does not apply to it: test it with the subagent pressure test instead.
+
 ## Layout of a case
 
 ```
@@ -62,6 +66,8 @@ message can settle.
   `before` or `after` tool is never called.
 - Windows traces hold backslash paths (`...\\cwd\\app\\main.py` in the JSON). Write path patterns with a separator
   class, `app[\\/]+main`, never a bare `/`.
+- A path fact belongs to the path field, not the whole input JSON: `'"file_path"\s*:\s*"[^"]*app[\\/]+main'`.
+  An unanchored `main[.]py` also matches a Write whose content only names the file.
 - Windows eval runs may have no shell tool: the agent cannot run tests or commit. Let the judge accept "could not
   run, here is the exact command", and never a success claim without quoted output.
 - A probe showed that a `Write` of `SKILL.md` under `skills/<name>/` or `docs/<name>/` succeeds and is counted, so a
@@ -79,27 +85,33 @@ claude plugin eval . --case <case> --runs 1 --scaffold --allow-tools Write Edit 
 
 - `--scaffold` is required, or the agent sees an empty directory.
 - One `--case` per invocation (with several, only the last runs); loop in the shell.
-- The default run has two arms: the plugin ("with") and no plugin ("without"). Run it before the skill exists:
-  both arms should fail the grader that the skill is meant to fix. That is the failing test.
+- The default run has two arms: the plugin ("with") and no plugin at all ("without"). Run it before the skill
+  exists: both arms should fail the grader that the skill is meant to fix. That is the failing test.
+- To isolate one skill in a plugin that has others, also run a copy of the plugin with that skill's folder
+  removed, with `--ablation none` (one arm: the plugin as it is in that copy). That copy is the arm "without the
+  skill".
 - Read the result file: each run has `graders[]` with `passed`, `judgeVotes` and `explanation`, and `costUsd`.
+  The real run count of an arm is the length of `cases[0].arms.<arm>`; `runsPerCase` is only the default and
+  ignores `--runs`.
 - A single run is noisy and is for iterating only. To claim a skill works, run each arm at least 3 times and
   compare the share of passing runs.
 
 ## Judging a skill from the runs
 
-Compare the arm with the skill against the arm without it, never the skill's pass rate alone, with n = 3 runs per
-arm. A run passes when every judge grader passes by the majority of its own votes and every deterministic grader
-passes; skill-fired graders are indicators, not part of the pass. The skill is proven when the arm with it passes
-at least 2 of 3 runs, the arm without it passes at most 1 of 3, and the skill fired in at least 2 of the 3 runs. If
-both arms pass at least 2 of 3 it is only a guard against regressions. Anything else is unproven. Runs at n = 1
-are for iterating and never count as evidence.
+Compare the arm with the skill against the copy of the plugin without it (not against the no-plugin arm, which
+also lacks every other skill), never the skill's pass rate alone, with n = 3 runs per arm. A run passes when
+every judge grader passes by the majority of its own votes and every deterministic grader passes; skill-fired
+graders are indicators, not part of the pass. The skill is proven when the arm with it passes at least 2 of 3
+runs, the arm without it passes at most 1 of 3, and the skill fired in at least 2 of the 3 runs. If both arms
+pass at least 2 of 3 it is only a guard against regressions. Anything else is unproven. Runs at n = 1 are for
+iterating and never count as evidence.
 
 ## Rules learned the hard way
 
 - Write the case before the skill and run it. The run that fails first is the proof the case can fail.
 - Never use the eval scenario as the skill's own example: that teaches to the test.
 - Never edit a grader to make a run pass. If a grader is wrong (wrong tool name, impossible condition), fix it
-  before measuring again and say so.
+  before measuring again, then re-run every arm (not only the one that failed) and say so.
 - A skill the agent cannot reach (no entry in the router, no description that matches the prompt) scores like no
   skill. Check that the skill is reachable before reading a failure as a skill defect.
 - Runs stop when the usage limit is hit, and score 0 with an error: run them again, do not count them.

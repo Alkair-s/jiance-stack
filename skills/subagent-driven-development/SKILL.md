@@ -169,7 +169,8 @@ and fix-round diffs need it.
   (3) interfaces and decisions from earlier tasks that the brief cannot
   know; (4) your resolution of any ambiguity you noticed in the brief;
   (5) the report-file path and report contract; (6) the Approval point line of the brief, restated, and the model
-  from the `implementer` role. Exact values (numbers,
+  from the `implementer` role; (7) `[GATES_FILE]`, the absolute path of the gates file (this skill's base
+  directory plus `/../requesting-code-review/references/gates.md`). Exact values (numbers,
   magic strings, signatures, test cases) appear only in the brief. Never
   make a subagent read the whole plan file. The brief carries the task's "New helpers" list, which is what
   the implementer may build without the gate.
@@ -234,7 +235,8 @@ needed.
   dispatch a task reviewer without a diff file.
 - **Reviewer inputs:** the task reviewer gets three paths - the same brief
   file, the report file, and the review package - plus the global
-  constraints that bind the task and `[PROJECT_APPROVAL_POINTS]`, copied verbatim from the project's CLAUDE.md
+  constraints that bind the task, `[GATES_FILE]` (the absolute gates path, as for the implementer) and
+  `[PROJECT_APPROVAL_POINTS]`, copied verbatim from the project's CLAUDE.md
   or role map (the template says what to do when the project has none).
 - The global-constraints block you hand the reviewer is its attention
   lens. Copy the binding requirements verbatim from the plan's Global

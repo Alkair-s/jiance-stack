@@ -50,7 +50,9 @@ ran.
 
 **A security finding goes to the owner before any fix.** Merge duplicates, then report:
 
-- each finding: `file:line`, the invariant it violates (quote the line), the path that shows it, severity;
+- each finding: `file:line`, the invariant it violates (quote the line), the path that shows it, and a severity
+  from `jiance-stack:interrogate`'s labels: `critical` (a broken invariant: a leak, a bypass, data loss),
+  `warning` (a weakness that is not exploitable yet) or `nit`; a suspicion with no path is marked so;
 - the invariants and review-focus items checked with no finding, one line each;
 - for each finding, a proposed choice: fix now, or accept as a known limitation.
 

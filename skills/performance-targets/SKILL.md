@@ -10,7 +10,7 @@ enough" is an opinion. This skill defines the targets, measures them at the end,
 what happens when one is missed.
 
 **Core principle:** a number is only a result after `jiance-stack:benchmark-checklist` has vetted it, and a missed
-target goes to the owner before any optimizing starts (P4, P8).
+target goes to the owner before any optimizing starts (P10, with P4 for the reported numbers).
 
 ## Step 1: Define the targets
 
@@ -61,7 +61,9 @@ Record the table in the project's log (`PROGRESS.md` or the place its rules name
 
 ## Step 4: A miss goes to the owner
 
-A missed target is an approval point (the router lists it): **stop before any optimizing.** Do not edit code. Report it also when the verdict is "apparent miss": the owner decides whether to remeasure first. Report:
+A missed target is an approval point (the router lists it): **stop before any optimizing.** Do not edit code.
+Report it also when the verdict is "apparent miss", and when it is "inconclusive" with any run over the hard
+limit (Step 3 table): the owner decides whether to remeasure first. Report:
 
 1. the target, the hard limit and the measured number with its range and run count;
 2. what the checklist found about the measurement (limiter if known, gaps if not);
@@ -79,6 +81,6 @@ leave `measured` empty with the verdict "not measured". Never write a number you
 | Thought | Reality |
 |---|---|
 | "It missed, I'll just speed it up" | Optimizing is the owner's call. Report first. |
-| "One run was over the limit, that is a miss" | One run is not a measurement. Vet it, and report it as an apparent miss. |
+| "One run was over the limit, that is a miss" | One run is not a measurement. Vet it; runs on both sides of the limit are inconclusive: report it to the owner before any optimizing. |
 | "The timing code is cheap, ship it" | Instrumentation stays out of release builds. |
 | "We met it, but more speed is free" | Do not optimize past a met target. |

@@ -52,7 +52,7 @@ State what happens if the key is lost (for example: users cannot upgrade in plac
 tracked code.>
 
 ```
-# publish.env (git-ignored)
+# release.env (git-ignored, listed in .gitignore above)
 SIGNING_KEY_PATH=<absolute path outside the repository>
 SIGNING_PASSPHRASE=<set locally, never committed>
 ```
@@ -89,10 +89,12 @@ The output is `<path of the artifact>`. <What a wrong output name or location wo
 
 ## 8. Every release: tag and publish
 
-Tag, push and upload are owner approval points.
+Tag, push and upload are owner approval points. Stage the release files by name, never with `git add -A`: a
+secret whose ignore rule is missing would go in with them.
 
 ```bash
-git add -A && git commit -m "release: v<version>"
+git add <every file that holds the version> CHANGELOG.md
+git commit -m "release: v<version>"
 git tag -a v<version> -m "v<version>"
 git push && git push origin v<version>
 ```

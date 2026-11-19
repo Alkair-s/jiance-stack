@@ -119,11 +119,12 @@ Agent tool, subagent_type general-purpose:
 
     ## Gates: Approval Points, Severity Floors, Verdict, Eval Evidence
 
-    Read `../requesting-code-review/references/gates.md` (relative to this
-    template; the full path is in the controller's dispatch if it is not
-    found) before you grade anything, and apply it whatever the rest of
-    the review finds. It holds the approval points to check (the brief's
-    "Approval points binding this task" plus the project's own list), the
+    Read [GATES_FILE] (the gates file of jiance-stack:requesting-code-review,
+    an absolute path the controller built from the skill base directory)
+    before you grade anything, and apply it whatever the rest of
+    the review finds. It holds the approval points to check (the router's
+    list, plus the brief's "Approval points binding this task", plus the
+    project's own list: gates.md section 1), the
     severity floors, the computed verdict, and the eval-evidence checklist
     for a task with eval steps. If the dispatch adds a "Checks at HEAD"
     section to the diff file, those exit codes are your evidence for the
@@ -212,6 +213,8 @@ Agent tool, subagent_type general-purpose:
   the plan's Global Constraints section or the spec: exact values, formats,
   and stated relationships between components (not process rules - those
   are already in this template)
+- `[GATES_FILE]` - REQUIRED: absolute path of `references/gates.md` in jiance-stack:requesting-code-review
+  (that skill's base directory plus `/references/gates.md`; from this skill: `<base>/../requesting-code-review/references/gates.md`)
 - `[PROJECT_APPROVAL_POINTS]` - the approval-point list from the project's CLAUDE.md or role map, copied
   verbatim; if the project has none, write "none given: read the project's CLAUDE.md"
 - `[REPORT_FILE]` - REQUIRED: the file the implementer wrote its detailed

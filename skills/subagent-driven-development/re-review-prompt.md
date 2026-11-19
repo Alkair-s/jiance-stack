@@ -67,8 +67,8 @@ Agent tool, subagent_type general-purpose:
 
     ## Gates
 
-    Read `../requesting-code-review/references/gates.md` (relative to this
-    template) and apply its approval points, severity floors and verdict rule
+    Read [GATES_FILE] (absolute path, as in task-reviewer-prompt.md)
+    and apply its approval points, severity floors and verdict rule
     to the fix diff. The project's own approval points are in
     [PROJECT_APPROVAL_POINTS]. A finding that is a controller ruling (a changed
     criterion, grader or skill rule) is judged like any other change.
@@ -119,6 +119,7 @@ Agent tool, subagent_type general-purpose:
 - `[FINDINGS]` - the Critical/Important findings and spec gaps from the
   previous review, copied verbatim, one per bullet; add any controller ruling that changed a criterion, a
   grader or a skill rule as one more finding
+- `[GATES_FILE]` - REQUIRED: as in task-reviewer-prompt.md
 - `[PROJECT_APPROVAL_POINTS]` - as in task-reviewer-prompt.md
 - `[REPORT_FILE]` - the implementer's report file (fix reports appended)
 - `[FIX_BASE_SHA]` - the head the previous review saw

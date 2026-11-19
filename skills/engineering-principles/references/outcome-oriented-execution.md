@@ -2,6 +2,8 @@
 
 > Adapted from cursor/plugins `pstack/skills/principle-outcome-oriented-execution/SKILL.md` at `e73df47` by Lauren Tan, MIT License. See NOTICE and UPSTREAM.md.
 
+Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.
+
 Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
 
 **Why:** Keeping every intermediate step fully stable often creates temporary compatibility code that becomes long-lived debt. Converge on the target architecture and prove correctness at explicit verification boundaries.

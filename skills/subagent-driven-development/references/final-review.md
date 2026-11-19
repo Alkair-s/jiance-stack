@@ -38,8 +38,8 @@ residual load-bearing findings surface to your human partner when
 finishing-a-development-branch presents the options.
 
 **Approval points stay out of the fix wave.** The approval points are the ones in
-[gates.md](../../requesting-code-review/references/gates.md) (the plan's list plus the project's own). A finding
-that a task passed one without the owner's OK, and every security finding, goes to the owner before any fix. The
+[gates.md](../../requesting-code-review/references/gates.md) section 1: the router's list plus the plan's plus the
+project's. A finding that a task passed one without the owner's OK, and every security finding, goes to the owner before any fix. The
 fix subagent does not fix it and you do not rule on it; ledger `Approval: <point> - asked` and wait for the answer
 (see "Not for the breaker" in fix-loop.md). An unlisted, ungated helper goes back through
 `jiance-stack:helper-gate` first.

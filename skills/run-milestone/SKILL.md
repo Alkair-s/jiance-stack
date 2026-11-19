@@ -39,8 +39,10 @@ the implementer and reviewer subagents that `jiance-stack:subagent-driven-develo
 Agent tool; do not do their job inline and do not ask first. If the Agent tool is not available, use
 `jiance-stack:executing-plans` and say so.
 
-If the code for the milestone already exists (written earlier or by someone else), do not skip to ticking:
-go straight to Step 3, and write tests first for any behaviour that has none.
+If the code for the milestone already exists (written earlier or by someone else), do not skip to ticking. Skip
+only the build in Steps 1 and 2, never the scope check: state which boxes and files the milestone covers, check
+them against its plan or `PROGRESS.md`, and ask the owner only when they disagree. Write tests first for any
+behaviour that has none, then go to Step 3.
 
 ## Step 3: Run every Verify command
 
@@ -85,7 +87,7 @@ Merge the milestone branch only after the owner's OK
 - You ticked a box and no Verify output from this session is in the log.
 - You ticked a box from an earlier session's output, or from reading the code.
 - You wrote "done" for a milestone with an open box.
-- You skipped the plan because "the code is already written".
+- The code was already written and you went to Step 3 without checking the milestone scope against the plan.
 - The log entry has no "Next session must know" line.
 - You wrote code before the owner approved the plan.
 

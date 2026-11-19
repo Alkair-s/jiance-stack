@@ -76,13 +76,14 @@ Pick the agent by what the task does, with the model from `../../config/models.m
 
 | Task | Agent tool call | Role |
 |---|---|---|
-| Find the root cause, read-only (read excerpts, no edits) | `subagent_type: Explore` | `explorer` |
+| Find the root cause, read-only (reads whole files, no edits) | `subagent_type: general-purpose`, told to edit nothing | `explorer` |
 | Find the cause and fix it (reads whole files, edits, runs tests) | `subagent_type: general-purpose` | `implementer` |
 
-Set the `model` parameter to the role's alias (`sonnet` or `opus` today); never `haiku` or a pinned old ID. Use
-`general-purpose` too when the agent needs MCP tools. A fixer agent follows `jiance-stack:testing` (a failing test
-first where one does not already exist, the smallest fix, the rerun quoted) and, for an unclear cause,
-`jiance-stack:systematic-debugging` (root cause before the fix).
+Root-cause work reads whole files, so it is `general-purpose`; `Explore` reads excerpts and suits only a search
+for where something lives. Set the `model` parameter to the role's alias (`sonnet` or `opus` today); never `haiku`
+or a pinned old ID. Use `general-purpose` too when the agent needs MCP tools. A fixer agent follows
+`jiance-stack:testing` (a failing test first where one does not already exist, the smallest fix, the rerun
+quoted) and, for an unclear cause, `jiance-stack:systematic-debugging` (root cause before the fix).
 
 ### 3. Dispatch in Parallel
 
@@ -98,6 +99,11 @@ Agent (general-purpose, model implementer): "Fix tool-approval-race-conditions.t
 Agent (general-purpose, model implementer): "Fix the failures in tests/test_abort.py"
 Agent (general-purpose, model implementer): "Fix the failures in tests/test_batch.py"
 Agent (general-purpose, model implementer): "Fix the failures in tests/test_approval_race.py"
+
+# The same in a Go project:
+Agent (general-purpose, model implementer): "Fix the failures of TestAbort* in ./abort"
+Agent (general-purpose, model implementer): "Fix the failures of TestBatch* in ./batch"
+Agent (general-purpose, model implementer): "Fix the failures of TestApprovalRace in ./approval"
 ```
 
 Multiple Agent calls in one response = parallel execution. One per response = sequential.
@@ -156,12 +162,13 @@ Return: Summary of what you found and what you fixed.
 ```
 
 In a Python project the same prompt names `tests/test_abort.py` and its test functions
-(`test_abort_keeps_partial_output`, and so on); the structure is the same.
+(`test_abort_keeps_partial_output`, and so on); in a Go project it names the package and the test functions
+(`./abort`, `TestAbortKeepsPartialOutput`, run with `go test ./abort -run TestAbort`). The structure is the same.
 
 ## Common Mistakes
 
 **Bad - too broad:** "Fix all the tests" - agent gets lost
-**Good - specific:** "Fix agent-tool-abort.test.ts" - focused scope
+**Good - specific:** "Fix agent-tool-abort.test.ts" (Python: "Fix tests/test_abort.py"; Go: "Fix ./abort") - focused scope
 
 **Bad - no context:** "Fix the race condition" - agent doesn't know where
 **Good - context:** Paste the error messages and test names

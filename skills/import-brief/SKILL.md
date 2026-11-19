@@ -26,10 +26,12 @@ you flag and the owner decides. Nothing is changed silently.
 Read it as a skeptical engineer and list every point that is:
 
 - **Unworkable:** cannot be built as written (a missing capability, a limit that cannot be met).
-- **Contradictory:** two statements that cannot both hold (for example "works fully offline" and "syncs to a
-  cloud bucket on every save"), including a decision against a constraint.
+- **Contradictory:** two statements that cannot both hold (for example "keeps every sensor reading for ten
+  years" and "runs on a board with 64 MB of storage"), including a decision against a constraint.
 - **Better done another way:** works, but a simpler or safer option exists.
 - **Thin:** a decision with no reason, or an open item the technical document cannot avoid answering.
+- **Personal data:** the owner's name, device models, local paths, accounts or emails that would land in a
+  tracked file (see Step 4). List them by kind, never the value.
 
 See `references/review-checklist.md` for what to look for. Then:
 
@@ -102,6 +104,7 @@ Do not write application code. Finish with:
 - the review decisions made and the open items left;
 - the versions checked (one evidence line each, per `jiance-stack:dependency-hygiene`) and any unverified;
 - which optional files were skipped and why;
+- personal data found in the brief and left out (by kind, not the value);
 - the words: no application code before the owner approves the technical document.
 
 Then wait. Approval is the owner saying so after reading the document. The first milestone starts only after it.

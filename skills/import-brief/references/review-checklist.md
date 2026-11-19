@@ -6,8 +6,8 @@ never a silent fix.
 ## Contradictions
 
 - Does any decision break a non-negotiable constraint? (Constraints win unless the owner says otherwise.)
-- Do two decisions assume opposite things (offline against always-online, no accounts against per-user data,
-  one writer against many)?
+- Do two decisions assume opposite things (a fixed schema against user-defined fields, no accounts against
+  per-user data, one writer against many)?
 - Does an error-handling rule rely on something a decision rules out?
 - Does the testing strategy test something the brief rejected?
 

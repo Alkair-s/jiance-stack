@@ -98,12 +98,12 @@ Project: partial
 | Role | File(s) | Notes |
 |---|---|---|
 | router | none | defaults apply; offer below |
-| contract | none | defaults P7 apply; offer below |
-| decisions | none | defaults P6 apply |
-| principles | `README.md` "Development", `ruff.toml` | `python -m pytest` before every commit; `core` does no I/O; ruff rules |
-| progress | none | defaults P13 apply |
-| changelog | `CHANGELOG.md` | entry under `## Unreleased` in the same commit as each user-visible change |
-| test checklist | none | substitutes go in the commit message (see jiance-stack:testing) |
+| contract | `docs/api.md` | the HTTP API of the service; a change to it needs the owner's OK |
+| decisions | `docs/adr/` | one numbered ADR per decision |
+| principles | `CONTRIBUTING.md`, `.editorconfig` | `make check` before every push; files up to 600 lines; replaces P14 (300 lines) |
+| progress | none | defaults P13 apply; offer below |
+| changelog | none | release notes are written at release time, from the merged pull requests |
+| test checklist | `docs/manual-tests.md` | substitutes and their reasons go here (see jiance-stack:testing) |
 ```
 
 After the table, say in a few lines how you will work here: the project's rules first, the defaults only where

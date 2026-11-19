@@ -36,7 +36,7 @@ Purpose: one short paragraph a stranger can read in a minute. Who uses it, what 
 
 Purpose: the non-negotiable rules from the brief, each with its reason. Everything below must respect them.
 
-- The project MUST run offline, because the operator's host has no outbound network.
+- The project MUST run on the operator's existing host, because no new server is budgeted.
 - Source and docs MUST be English and UTF-8, because tooling and reviewers assume it.
 
 ## 3. Architecture
@@ -136,8 +136,8 @@ Purpose: the properties that must hold for every change, so a reviewer can check
 
 ## 9. Non-functional targets
 
-Purpose: measurable numbers set before building. They are measured at the end (see `performance-targets`). A
-missed target is reported with the measured number before anyone optimizes. Do not optimize past a met target.
+Purpose: measurable numbers set before building. They are measured at the end (see `jiance-stack:performance-targets`).
+A missed target is reported with the measured number before anyone optimizes. Do not optimize past a met target.
 
 | # | Metric | Target | Hard limit | How to measure | Reason |
 |---|---|---|---|---|---|

@@ -52,7 +52,7 @@ Do these in order, before you write the helper.
 
 Search the codebase before writing anything:
 
-- Grep for the obvious names and their synonyms (`slug`, `slugify`, `to_slug`, `url_name`), for the core
+- Grep for the obvious names and their synonyms (`money`, `format_money`, `to_price`, `currency`), for the core
   operation (the regex, the format string, the API call) and for the types involved.
 - Glob for shared places: `utils/`, `helpers/`, `common/`, `lib/`, `internal/`, `pkg/`, string or date modules.
 - Check the standard library and the dependencies the project already has.
@@ -137,17 +137,18 @@ deleting or reusing code over adding it.
 
 ## Examples
 
-**Reuse (Python).** The task asks for a function that turns titles into URL slugs. The search finds
-`slugify` in `utils/strings.py`, already used by the site pages. The change imports it and calls it where the
-slug is needed:
+**Reuse (Python).** The task asks for invoice lines to show prices as text. The search finds `format_money`
+in `shop/utils/currency.py`, already used by the cart page. The change imports it and calls it where the price
+text is needed:
 
 ```python
-from blog.utils.strings import slugify
+from shop.utils.currency import format_money
 
-entry["slug"] = slugify(article["title"])
+line["price_text"] = format_money(item["price_cents"])
 ```
 
-No `title_to_slug` wrapper, no reviewer. Reply: "Reused `slugify` from `utils/strings.py`; no new helper."
+No `cents_to_text` wrapper, no reviewer. Reply: "Reused `format_money` from `shop/utils/currency.py`; no new
+helper."
 
 **Private one-off code (Python).** Sorting rows inside `build_report` needs a key:
 

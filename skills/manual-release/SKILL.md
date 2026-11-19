@@ -71,10 +71,11 @@ them or accepts the risk in writing. Do not go on to Step 7.
 
 ## Step 7: Tag and publish (owner approval points)
 
-Tag, push and upload are each an approval point (`../requesting-code-review/references/gates.md` section 1).
-Show the owner what each will do, with the exact command, and wait for the OK before each one:
+Tag, push and upload are approval points this skill adds: anything published waits for the owner. They join the
+router's list and the project's own (`../requesting-code-review/references/gates.md` section 1). Show the owner
+what each will do, with the exact command, and wait for the OK before each one:
 
-1. Commit the bump and the changelog, then `git tag -a v<version> -m "v<version>"`.
+1. Commit the bump and the changelog, staged by name (never `git add -A`), then `git tag -a v<version> -m "v<version>"`.
 2. `git push` and `git push origin v<version>`.
 3. Create the release and upload the artifact and its checksum.
 

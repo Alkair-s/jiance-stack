@@ -84,8 +84,8 @@ argues from the spec, so the spec travels with it; executors read both]
 naming and copy rules, platform requirements - one line each, with exact
 values copied verbatim from the spec. Every task's requirements implicitly
 include this section. End it with one line starting `- Checks:` that holds the project's check commands (tests,
-lint, validation), each in backticks and separated by `;`. `scripts/review-package` runs them at HEAD for every
-review.]
+lint, validation), each in backticks and separated by `;`. `../subagent-driven-development/scripts/review-package`
+runs them at HEAD for every review.]
 
 ## Approval Points
 

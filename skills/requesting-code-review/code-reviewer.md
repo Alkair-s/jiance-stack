@@ -95,10 +95,10 @@ Agent tool, subagent_type general-purpose:
     - Documentation complete?
     - No obvious bugs?
 
-    **Gates (jiance-stack):** read `references/gates.md` (relative to this
-    template's skill directory) before you grade. It holds the approval points to
-    check (the dispatch's list plus the project's own), the severity floors, the
-    computed verdict and the eval-evidence checklist.
+    **Gates (jiance-stack):** read [GATES_FILE] before you grade. It holds the
+    approval points to check (the router's list plus the plan's plus the
+    project's: gates.md section 1), the severity floors, the computed verdict and
+    the eval-evidence checklist.
 
     ## Calibration
 
@@ -166,6 +166,8 @@ Agent tool, subagent_type general-purpose:
 - `[PLAN_OR_REQUIREMENTS]` - what it should do (plan file path, task text, or requirements)
 - `[BASE_SHA]` - starting commit
 - `[HEAD_SHA]` - ending commit
+- `[GATES_FILE]` - absolute path of this skill's `references/gates.md` (the skill base directory plus
+  `/references/gates.md`)
 
 **Reviewer returns:** Strengths, Issues (Critical / Important / Minor), Recommendations, Assessment
 

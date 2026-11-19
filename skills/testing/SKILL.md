@@ -65,7 +65,7 @@ Wrote production code before the test? Set it aside, write the test, watch it fa
 the change, then bring the change back. A test written after the code passes at once and proves nothing.
 
 **Missing names.** A first run that fails only because the new function does not exist yet (Go
-`undefined: ParseSize`, a Python `ImportError` for the new name) shows the test reaches the right code, but it
+`undefined: DaysInMonth`, a Python `ImportError` for the new name) shows the test reaches the right code, but it
 does not show the assertion works. Add an empty stub (returns a zero value), run again, and quote the assertion
 failure. That is the red run to report.
 
@@ -180,8 +180,8 @@ Language-agnostic shape, then concrete ones in `references/examples.md`:
 3. Smallest code change.
 4. Run the same command, then the whole suite: both pass.
 
-- Python (pytest): `python -m pytest tests/test_units.py::test_parse_size_megabytes` then `python -m pytest`.
-- Go: `go test ./sizes -run TestParseSize` then `go test ./...`.
+- Python (pytest): `python -m pytest tests/test_calendar.py::test_days_in_month` then `python -m pytest`.
+- Go: `go test ./dates -run TestIsLeap` then `go test ./...`.
 
 ## Related skills
 

@@ -7,9 +7,12 @@ description: "Use when adding, upgrading or auditing dependencies: check the new
 
 Every toolchain and dependency version a project writes down is a claim about the world today. A model's memory
 of "the latest version" is stale by months, and a stale or vulnerable dependency ships to every user. This skill
-makes the claim checkable (principle P1: verify, do not assume).
+makes the claim checkable (P1: newest stable, no known vulnerabilities; P4: real output, never claims).
 
 **Core principle:** check live, never from memory. A version number you recall is a guess, not a fact.
+
+A new dependency is an approval point (the router's list): get the owner's OK before you add one, then run this
+skill. Upgrades and audits follow the project's own rules.
 
 Run this skill for every dependency, plugin, toolchain, runtime and lockfile-pinned tool you add, upgrade or
 audit, including the versions a project brief or a new `requirements`, `go.mod`, `package.json` or build file
@@ -31,8 +34,13 @@ names.
    {"package": {"name": "<name>", "ecosystem": "<PyPI|Go|npm|Maven>"}, "version": "<version>"}
    ```
 
-   An empty `{}` answer means no known vulnerability. A `vulns` list means do not use that version: pick a fixed
-   release, or hold back with a reason (rule 5).
+   An answer with no `vulns` key (often an empty `{}`) means no known vulnerability. A `vulns` list means do not
+   use that version: pick a fixed release, or hold back with a reason (rule 5).
+
+   The query is a POST. With a shell: `curl -s -X POST -d '<the JSON above>' https://api.osv.dev/v1/query`. A
+   fetch tool that only sends GET (Claude Code's WebFetch) cannot send it, and whether the osv.dev web list
+   (`https://osv.dev/list?ecosystem=<ecosystem>&q=<name>`) is readable that way is unverified: without a shell,
+   write the OSV result as unverified with the curl command (see "When you cannot check").
 4. **Record it.** Put the result in the project's progress log in the same change: name, version, where the
    version came from, the OSV result and the date. If the project has no progress log, put it in the commit
    message and say so.
