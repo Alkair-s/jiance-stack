@@ -13,9 +13,11 @@ is the approved design in `docs/specs/2026-11-17-review-eval-hardening.md` (sect
 | B | no plugin at all | the harness `without` arm |
 
 A new skill is judged by S+ against S-, not by S+ against B: the question is what the skill adds to a plugin that
-already works. B stays in the record for context. S- can be measured at any time (the script copies the working
-tree, removes `skills/<skill>` and runs the case with `--ablation none`), so a case can be re-measured after later
-changes. The harness `--ablation none` mode runs one arm, so S+ and B come from a default run, S- from the script.
+already works. S- can be measured at any time (the script copies the working tree, removes `skills/<skill>` and
+runs the case with `--ablation none`), so a case can be re-measured after later changes. B never enters a skill
+case's verdict, so since 2026-11-24 (owner decision D5 in the eval-hardening spec) a skill case runs S+ alone
+with `--ablation none` and S- from the script; only router cases run B (the default run gives S+ and B). Older
+HISTORY rows keep their B rows for context.
 
 A router case is one whose behaviour comes from the router (or from several skills), not from one skill:
 `router-change-request`, `router-new-project`, `verify-claims`, `plan-has-gates`. Its README has `Router case: compare
@@ -37,6 +39,12 @@ and unscored under `with-without`), so equal verdicts give different scores.
 - **Router cases** (no S- arm): B takes S-'s place in the thresholds. Proven: S+ passes at least 2 of 3 runs and B
   at most 1 of 3. Guard: both pass at least 2 of 3. The fired condition is dropped (there is no skill to fire), and
   the boundary escalation trigger uses B (B at exactly 1 of 3).
+
+**Stop when decided (D5).** An arm runs 2 runs first (`--runs 2`) and a third (`--runs 1`, into a separate file)
+only when it could change the verdict: the two run passes split, or in S+ the skill fired in 1 of 2. S+ runs
+first. When S+ can no longer reach 2 passes (0 of 2, or 1 of 3), the case is unproven and S- is not run. For a
+router case B plays S-'s part. The verdict equals the one a full n = 3 gives; a HISTORY row then has `runs` 2. The
+escalation triggers apply to the runs that exist (an arm at 2 of 2 or 0 of 2 is not on the boundary).
 
 Runs at n = 1 are for iterating while authoring a case. They never count as evidence. A run outside the rule (one
 arm alone, an A/B of two plugin versions) is recorded with the verdict `unproven (diagnostic)`; it is not evidence
@@ -170,18 +178,24 @@ skill before it is reachable, the task marks its eval step "measured in Task N" 
 
 ## Running
 
-Default arms (S+ and B):
+S+ arm of a skill case (add `--runs 1` and a `-r3` file name for a third run):
 
 ```bash
-claude plugin eval . --case <case> --runs 3 --scaffold --allow-tools Write Edit Task WebFetch \
+claude plugin eval . --case <case> --runs 2 --ablation none --scaffold --allow-tools Write Edit Task WebFetch \
   --trust-plugin --no-publish --threshold 0 --judge-model sonnet --json evals/results/<case>.json
 ```
+
+Router case (S+ and B): the same command without `--ablation none`.
 
 S- arm:
 
 ```bash
-scripts/eval-skill-ablation.sh <case> <skill> [--runs 3] [--dry-run]
+scripts/eval-skill-ablation.sh <case> <skill> [--runs 2] [--dry-run]
 ```
+
+The script writes `<case>-sminus.json`; copy it aside before a third `--runs 1` run.
+`--max-cost-usd <usd>` stops a command cleanly before the usage window runs out; the run that crosses the
+ceiling has its llm graders skipped, so it does not count.
 
 The script writes `evals/results/<case>-sminus.json`. `--dry-run` shows the copy path, confirms the skill is absent
 there and prints the command without running it. It needs no tool beyond bash, git and `claude`.

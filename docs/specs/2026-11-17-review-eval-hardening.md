@@ -121,9 +121,13 @@ one.
   arm, kept for context). S- is the plugin without the skill: a new script, `scripts/eval-skill-ablation.sh <case>
   <skill>`, copies the repo to a temp folder minus `skills/<skill>` and runs the case there with
   `--ablation none`. S- can be measured at any time, not only before the skill exists, so a case can be
-  re-measured after later changes (fixes E1).
+  re-measured after later changes (fixes E1). Since D5, a skill case runs S+ and S- only (`--ablation none`
+  for S+); B runs only for router cases, where it is the comparison arm.
 - **Verdict rule** (fixes E2, E7). Use n = 3 runs per arm. A run passes when the majority of its judge votes pass
   and every scored deterministic grader passes. Compare only these per-run passes, never `score`.
+  - **Stop when decided (D5).** An arm runs 2 runs first and the third only when it could change the verdict
+    (the two passes split, or for S+ the skill fired in 1 of 2). S+ runs first; when it can no longer reach 2
+    passes, the case is unproven and S- is not run. The verdict is the one a full n = 3 would give.
   - **Proven:** S+ passes at least 2 of 3 runs, S- passes at most 1 of 3, and the skill fired in at least 2 of
     3 S+ runs.
   - **Guard:** S+ and S- both pass at least 2 of 3. It is a regression check only, and must be reported as one.
@@ -214,6 +218,9 @@ one.
   the owner can give it the time it needs (approval point in Task 11).
 - **D4, placement.** New tasks on `stage-2` before Task 7: 6b for the review system, 6c for the eval method. They
   are split because a reviewer could approve one and reject the other.
+- **D5, cheaper re-measure (2026-11-24).** The owner approved two changes after M01 cost twice the estimate: stop
+  an arm when its verdict is decided, and drop B for skill cases (B never entered their verdict). Replayed on
+  M01's real runs, the four verdicts were unchanged and the cost fell from 21.35 to about 10.4 USD.
 
 ## 6. What this does not fix
 

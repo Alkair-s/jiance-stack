@@ -106,7 +106,9 @@ Next session must know:
 - [x] Router: remove the "not shipped yet" note for these skills (Task 11)
 - [x] Final whole-branch review (Task 12 step 3) and its fix wave (2026-11-19); the scoped re-review of the fix wave is done
 - [ ] Task 11 adds: re-measure every eval case (stage 1 and 2) under the new method (approved 2026-11-19: once,
-      every case, S+, S- and B at n = 3)
+      every case, S+, S- and B at n = 3). 2026-11-24: M01 done under that method (4 cases, `evals/HISTORY.md`);
+      owner approved D5 (eval-hardening spec): stop an arm when its verdict is decided, B only for router cases.
+      Replayed on M01: same 4 verdicts, 21.35 to about 10.4 USD. The remaining cases use D5.
 
 ### Later
 
