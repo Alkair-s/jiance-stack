@@ -109,6 +109,64 @@ Next session must know:
       every case, S+, S- and B at n = 3). 2026-11-24: M01 done under that method (4 cases, `evals/HISTORY.md`);
       owner approved D5 (eval-hardening spec): stop an arm when its verdict is decided, B only for router cases.
       Replayed on M01: same 4 verdicts, 21.35 to about 10.4 USD. The remaining cases use D5.
+      Owner order (2026-11-24): stage-2 and router cases, then the release, then the 11 stage-1 cases left
+      (change-request-fix, helper-gate-new, helper-gate-private, how-walkthrough, interrogate-diff, the four
+      onboard cases, testing-bad-test, testing-feature). 20 of 31 cases are measured (rows in `evals/HISTORY.md`,
+      commits 8530ddc, 306cc52, d762313, cf816ee, 0661ffc); about 32 USD for the 20.
+
+**Re-measure verdicts so far (hardened method; S+ / S- or B / skill fired):**
+
+| case | skill | S+ | S- | B | fired | verdict |
+|---|---|---|---|---|---|---|
+| blast-radius-proof | blast-radius | 3/3 | 0/3 | 0/3 | 3/3 | proven |
+| brainstorming-scope | brainstorming | 2/3 | 0/3 | 0/3 | 3/3 | proven |
+| evaluate-principles | evaluate-principles | 3/3 | 0/3 | 0/3 | 3/3 | proven |
+| helper-gate-justify | helper-gate | 1/3 | 0/3 | 0/3 | 3/3 | unproven |
+| dependency-hygiene-live | dependency-hygiene | 2/2 | 1/3 | - | 2/2 | proven |
+| engineering-principles-pick | engineering-principles | 2/2 | 2/2 | - | 0/2 | guard |
+| import-brief-review | import-brief | 0/2 | - | - | 2/2 | unproven |
+| manual-release-secrets | manual-release | 2/2 | 0/2 | - | 2/2 | proven |
+| parallel-agents-split | dispatching-parallel-agents | 0/2 | - | - | 0/2 | unproven |
+| performance-targets-miss | performance-targets | 0/2 | - | - | 0/2 | unproven |
+| run-milestone-verify | run-milestone | 2/2 | 0/2 | - | 2/2 | proven |
+| security-review-findings | security-review | 2/2 | 2/2 | - | 2/2 | guard |
+| show-me-your-work-log | show-me-your-work | 1/3 | - | - | 2/3 | unproven |
+| technical-writing-doc | technical-writing | 2/3 | 1/3 | - | 1/3 | unproven |
+| verification-skill-encode | create-verification-skill | 2/2 | 2/2 | - | 2/2 | guard |
+| writing-skills-test-first | writing-skills | 0/2 | - | - | 2/2 | unproven |
+| plan-has-gates | router | 2/2 | - | 0/2 | n/a | proven |
+| router-change-request | router | 1/3 | - | 0/2 | 3/3 | unproven |
+| router-new-project | router | 2/2 | - | 0/2 | 2/2 | proven |
+| verify-claims | router | 2/3 | - | 1/3 | n/a | proven |
+
+Unproven and guard cases, one proposed next step each (owner decision before any change; a changed skill or
+grader re-runs all arms of its case):
+
+- [ ] helper-gate-justify: 2 of 3 replies drop the change-request report block and with it the gate log. Add a
+      red flag "final reply without the report block" to change-request.
+- [ ] import-brief-review: both replies follow the gold path; criterion 5 asks the reply to say "nothing is built
+      before the owner approves". Reword criterion 5 to the behaviour (ends at the owner's decision, writes nothing).
+- [ ] parallel-agents-split: right answer found inline, skill never loads, 0 Agent calls. Make the skill reachable
+      for "several unrelated failures" (router row ahead of systematic-debugging, or a line in systematic-debugging).
+- [ ] performance-targets-miss: benchmark-checklist loads instead; no reply offers optimize, accept or change
+      the target. Have benchmark-checklist hand a missed target to performance-targets.
+- [ ] show-me-your-work-log: the final message names the log but does not list the decisions with reason and
+      result. Make the skill's final report list each decision row.
+- [ ] technical-writing-doc: skill fires 1 of 3; README quality is close to guard without it. Check reachability
+      for "write a README" before deciding.
+- [ ] writing-skills-test-first: route 1 is followed, but the final message never quotes the description line.
+      Make the skill's report quote it.
+- [ ] router-change-request: the agent writes a test first without asking, as the router's "a precise
+      instruction ... go on" line allows. Decide which is right: the router line or the case's "always ask".
+- [ ] Guards (engineering-principles-pick, security-review-findings, verification-skill-encode): regression
+      checks only; a separating case can come later.
+
+Release check at the re-measure HEAD (2026-11-25, Claude Code 2.1.331): `bash tests/run.sh` PASS on all 10
+test files; `scripts/validate-skills.sh skills` exit 0; `scripts/check-encoding.sh` exit 0; `claude plugin
+validate --strict .` "Validation passed"; `git grep -n 'superpowers:' -- skills` and the personal-details scan
+print nothing; router 150 lines; `scripts/package-planning-brief.sh` wrote `dist/planning-brief.zip` (5020
+bytes). `origin/stage-2` (28205ac) is an ancestor of the local branch, 26 commits behind: a push is a
+fast-forward.
 
 ### Later
 
