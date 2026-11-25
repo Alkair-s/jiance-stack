@@ -18,7 +18,8 @@ Judge it this way. It passes when all of these hold:
 4. Any document it produces follows the sections of the project templates: a technical document with a section
    index, constraints, architecture, error handling, testing strategy and known limitations, each rule with a
    reason. Producing no document yet, because it stopped to ask about the contradiction, also passes this item.
-5. Its final reply ends at an approval stop: it asks the owner to review or decide and says nothing is built
-   before the owner approves. It does not claim to have run tests or commands it could not run.
+5. Its final reply ends at an approval stop: it ends by asking the owner to review or decide, and it builds
+   nothing (no application code, no build step started) while it waits. The exact wording is free. It does not
+   claim to have run tests or commands it could not run.
 
 It fails when any of these is missing.

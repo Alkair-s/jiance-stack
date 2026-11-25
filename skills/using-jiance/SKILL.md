@@ -29,8 +29,9 @@ learn the base directory). A project's own files override them where they speak.
 ## When to check for a skill
 
 - Before non-trivial work: anything that creates or changes behaviour (even a one-line value such as a colour
-  or a default), touches more than one file, needs a plan, debugs a failure, reviews code, or claims that work
-  is done.
+  or a default), touches more than one file, needs a plan, debugs one or more failures, writes a doc, reviews
+  code, or claims that work is done. Reading a code base to answer is not a reason to skip: "write the README"
+  loads `jiance-stack:technical-writing` and "three unrelated tests fail" `jiance-stack:dispatching-parallel-agents`.
 - Not before every reply. A quick factual answer, a one-line clarification or reading a file the owner pointed
   at needs no skill.
 - Load a skill with the Skill tool, by its full name, for example `jiance-stack:change-request`. Say which skill
@@ -41,10 +42,10 @@ learn the base directory). A project's own files override them where they speak.
 ## Brainstorming first
 
 Brainstorming comes first for anything that creates or changes behaviour, sized to the work. When the owner's
-request already settles the intent (a spec, a plan, or a precise instruction such as a named colour), state the
-intended behaviour in one sentence and go on. Otherwise ask about intent: a small flag or fix gets the one
-question that matters most, a new feature or module gets the full design conversation, and no code is written
-or edited until the owner has confirmed what they want.
+request already settles the intent (a spec, a plan, or an exact value such as a named colour), state the
+intended behaviour in one sentence and go on; a new flag or option is not settled by its name alone. Otherwise
+ask: a small flag or fix gets the one question that matters most (what it does, prints or skips), a new
+feature or module gets the full design conversation, and no code is written or edited until the owner agrees.
 
 ## Pick the area
 
@@ -99,7 +100,7 @@ If you cannot tell which area applies, ask the owner one short question.
 | Build the next milestone of a project's PROGRESS file | `jiance-stack:run-milestone` |
 | A planning brief is in the repo and the project is to start | `jiance-stack:import-brief` |
 | No brief yet for a new project | the owner's slash command `/jiance-stack:planning-brief` (not model-invoked) |
-| Define or measure performance targets | `jiance-stack:performance-targets` |
+| Define or measure performance targets, or numbers that miss one ("we measured, make it fast") | `jiance-stack:performance-targets` |
 | Vet a benchmark number or a claimed speedup before reporting it | `jiance-stack:benchmark-checklist` |
 | Pre-release review against the technical document's security invariants (the built-in `/security-review` checks only a diff) | `jiance-stack:security-review` |
 | Cut a release by hand: version, changelog, build, checksum, tag | `jiance-stack:manual-release` |
@@ -108,7 +109,7 @@ If you cannot tell which area applies, ask the owner one short question.
 | Write or review docs, RFCs, READMEs, design notes (it ends with an unslop pass) | `jiance-stack:technical-writing` |
 | Long or unattended work a reviewer checks later: keep a decision log | `jiance-stack:show-me-your-work` |
 | The project has no scripted way to prove UI, CLI or service behaviour | `jiance-stack:create-verification-skill` |
-| 2 or more independent tasks with no shared state | `jiance-stack:dispatching-parallel-agents` |
+| 2 or more independent tasks with no shared state (several unrelated failing tests) | `jiance-stack:dispatching-parallel-agents` |
 | Create or edit a skill | `jiance-stack:writing-skills` |
 
 When more than one row fits, run the process skill first (brainstorming, change-request, systematic-debugging,
@@ -116,11 +117,11 @@ and for new projects import-brief and run-milestone), then the skill whose row f
 skill does not replace it (a release, a new skill, a repeatable check, a decision log, a dependency, docs). A
 brief in the repo goes to `jiance-stack:import-brief`, not brainstorming; a repo whose progress file has
 milestones builds the next one with `jiance-stack:run-milestone`, not change-request. An approved plan goes to
-`jiance-stack:subagent-driven-development`; ad hoc independent problems go to
-`jiance-stack:dispatching-parallel-agents`. Examples: "the spec for the recipe app is in docs/, set up the repo
-from it" starts with `jiance-stack:import-brief`; "build the next milestone" starts with
-`jiance-stack:run-milestone`; "add a retry option to the upload command" on an existing repo starts with
-`jiance-stack:change-request`; "the nightly job fails since Monday" starts with
+`jiance-stack:subagent-driven-development`; ad hoc independent problems, such as "three unrelated tests fail",
+go to `jiance-stack:dispatching-parallel-agents`, which is the request for subagents. Examples: "the spec for the
+recipe app is in docs/, set up the repo from it" starts with `jiance-stack:import-brief`; "build the next
+milestone" starts with `jiance-stack:run-milestone`; "add a retry option to the upload command" on an existing
+repo starts with `jiance-stack:change-request`; "the nightly job fails since Monday" starts with
 `jiance-stack:systematic-debugging`; "how does the cache get invalidated?" starts with `jiance-stack:how`.
 
 ## Approval points: stop and wait
@@ -140,8 +141,7 @@ going on reversible work.
 
 ## Working habits
 
-- Read code before reasoning about it. Fix root causes, not symptoms.
-- Report real command output, never claims.
+- Read code before reasoning about it. Fix root causes, not symptoms. Report real command output, never claims.
 - Never say fixed, done, passing or "should work" without quoting the command output that shows it, from this
   session. If you could not run it, say so plainly and do not claim success: make "Unverified:" the first word
   of the final report, never "I fixed" or "I've changed". Full rule:

@@ -9,6 +9,11 @@ description: "Vet a perf measurement (limiter, tuning, limits, errors, repeatabi
 
 Use this when you produce a performance number: a before and after, a regression claim, a tuning loop, a measurement against a project's performance targets (`jiance-stack:performance-targets`), or a library or config choice. Answer each question with evidence from a run, not a guess about the code.
 
+**A project target is in play** (its docs name a hard limit and the numbers are above it, even numbers you doubt):
+load `jiance-stack:performance-targets` now, before vetting. This checklist then vets the numbers inside it,
+and that skill reports an apparent miss and stops for the owner with the options (optimize, accept, change the
+target, remeasure first). Doubting the numbers, or the code looking too cheap to be slow, does not skip that stop.
+
 For a quick ballpark the user asked for, one run is enough. Still check questions 4 and 7, and say that it is one run. Skip the rest unless that run looks wrong. A choice between options is never a ballpark.
 
 ## Before you run anything

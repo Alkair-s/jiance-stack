@@ -76,6 +76,10 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
+Before it, the reply names the log file and lists each decision row in one line: the decision, its why and its
+result or evidence (a test outcome with quoted output, or "not run" with the command to run). Naming the file
+alone is not enough: the owner reads the reply, not always the log.
+
 Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
 
 ## Reviewing the trail

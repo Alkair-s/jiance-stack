@@ -195,6 +195,10 @@ What each skill type needs from its test (rules, techniques, patterns, reference
 [references/testing-skill-types.md](references/testing-skill-types.md), with the excuses for skipping tests and why
 they fail.
 
+**Final report.** End with the route you took and where its scenario or case lives, whether it ran (quoted
+output, or "not run" with the command), and the new skill's `description:` line quoted verbatim so the owner can
+check it starts with "Use when" and names only the trigger.
+
 ## Match the Form to the Failure
 
 Classify the baseline failure before you write guidance: a skipped rule needs a prohibition with a rationalization

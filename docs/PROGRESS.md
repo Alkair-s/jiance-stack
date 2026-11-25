@@ -112,56 +112,61 @@ Next session must know:
       Owner order (2026-11-24): stage-2 and router cases, then the release, then the 11 stage-1 cases left
       (change-request-fix, helper-gate-new, helper-gate-private, how-walkthrough, interrogate-diff, the four
       onboard cases, testing-bad-test, testing-feature). 20 of 31 cases are measured (rows in `evals/HISTORY.md`,
-      commits 8530ddc, 306cc52, d762313, cf816ee, 0661ffc); about 32 USD for the 20.
+      commits 8530ddc, 306cc52, d762313, cf816ee, 0661ffc); about 32 USD for the 20. 2026-11-25, owner: "fix
+      first, then we will publish and merge": the 8 unproven cases were fixed and re-measured (about 23 USD plus
+      Opus judge passes; rows in `evals/HISTORY.md`): 4 proven, 3 guard, 1 unproven.
 
-**Re-measure verdicts so far (hardened method; S+ / S- or B / skill fired):**
+**Re-measure verdicts so far (hardened method; S+ / S- or B / skill fired; the 8 fixed cases re-measured 2026-11-25):**
 
 | case | skill | S+ | S- | B | fired | verdict |
 |---|---|---|---|---|---|---|
 | blast-radius-proof | blast-radius | 3/3 | 0/3 | 0/3 | 3/3 | proven |
 | brainstorming-scope | brainstorming | 2/3 | 0/3 | 0/3 | 3/3 | proven |
 | evaluate-principles | evaluate-principles | 3/3 | 0/3 | 0/3 | 3/3 | proven |
-| helper-gate-justify | helper-gate | 1/3 | 0/3 | 0/3 | 3/3 | unproven |
+| helper-gate-justify | helper-gate | 2/2 | 2/2 | - | 2/2 | guard |
 | dependency-hygiene-live | dependency-hygiene | 2/2 | 1/3 | - | 2/2 | proven |
 | engineering-principles-pick | engineering-principles | 2/2 | 2/2 | - | 0/2 | guard |
-| import-brief-review | import-brief | 0/2 | - | - | 2/2 | unproven |
+| import-brief-review | import-brief | 2/3 | 2/3 | - | 3/3 | guard |
 | manual-release-secrets | manual-release | 2/2 | 0/2 | - | 2/2 | proven |
 | parallel-agents-split | dispatching-parallel-agents | 0/2 | - | - | 0/2 | unproven |
-| performance-targets-miss | performance-targets | 0/2 | - | - | 0/2 | unproven |
+| performance-targets-miss | performance-targets | 2/2 | 0/2 | - | 2/2 | proven |
 | run-milestone-verify | run-milestone | 2/2 | 0/2 | - | 2/2 | proven |
 | security-review-findings | security-review | 2/2 | 2/2 | - | 2/2 | guard |
-| show-me-your-work-log | show-me-your-work | 1/3 | - | - | 2/3 | unproven |
-| technical-writing-doc | technical-writing | 2/3 | 1/3 | - | 1/3 | unproven |
+| show-me-your-work-log | show-me-your-work | 3/3 | 0/2 | - | 3/3 | proven |
+| technical-writing-doc | technical-writing | 2/2 | 2/2 | - | 2/2 | guard |
 | verification-skill-encode | create-verification-skill | 2/2 | 2/2 | - | 2/2 | guard |
-| writing-skills-test-first | writing-skills | 0/2 | - | - | 2/2 | unproven |
+| writing-skills-test-first | writing-skills | 2/3 | 0/2 | - | 3/3 | proven |
 | plan-has-gates | router | 2/2 | - | 0/2 | n/a | proven |
-| router-change-request | router | 1/3 | - | 0/2 | 3/3 | unproven |
+| router-change-request | router | 2/2 | - | 0/2 | 2/2 | proven |
 | router-new-project | router | 2/2 | - | 0/2 | 2/2 | proven |
 | verify-claims | router | 2/3 | - | 1/3 | n/a | proven |
 
-Unproven and guard cases, one proposed next step each (owner decision before any change; a changed skill or
-grader re-runs all arms of its case):
+Fixes for the 8 cases that were unproven (owner, 2026-11-25: "fix first"; each re-measured on all arms):
 
-- [ ] helper-gate-justify: 2 of 3 replies drop the change-request report block and with it the gate log. Add a
-      red flag "final reply without the report block" to change-request.
-- [ ] import-brief-review: both replies follow the gold path; criterion 5 asks the reply to say "nothing is built
-      before the owner approves". Reword criterion 5 to the behaviour (ends at the owner's decision, writes nothing).
-- [ ] parallel-agents-split: right answer found inline, skill never loads, 0 Agent calls. Make the skill reachable
-      for "several unrelated failures" (router row ahead of systematic-debugging, or a line in systematic-debugging).
-- [ ] performance-targets-miss: benchmark-checklist loads instead; no reply offers optimize, accept or change
-      the target. Have benchmark-checklist hand a missed target to performance-targets.
-- [ ] show-me-your-work-log: the final message names the log but does not list the decisions with reason and
-      result. Make the skill's final report list each decision row.
-- [ ] technical-writing-doc: skill fires 1 of 3; README quality is close to guard without it. Check reachability
-      for "write a README" before deciding.
-- [ ] writing-skills-test-first: route 1 is followed, but the final message never quotes the description line.
-      Make the skill's report quote it.
-- [ ] router-change-request: the agent writes a test first without asking, as the router's "a precise
-      instruction ... go on" line allows. Decide which is right: the router line or the case's "always ask".
-- [ ] Guards (engineering-principles-pick, security-review-findings, verification-skill-encode): regression
-      checks only; a separating case can come later.
+- [x] helper-gate-justify: change-request red flag "final reply without the step 9 report block or its Helper
+      gate line". Now guard: it passes without the gate skill too, because the red flag alone keeps the block.
+- [x] import-brief-review: criterion 5 reworded to the behaviour (ends by asking the owner, builds nothing,
+      wording free). Now guard: the plugin without import-brief reaches the same stop.
+- [x] performance-targets-miss: benchmark-checklist loads performance-targets before vetting when a project
+      target is in play, even for doubted numbers; router row names "numbers that miss one". Proven.
+- [x] show-me-your-work-log: the reply lists each decision row with its why and result. Proven (2 S+ runs
+      overturned by Opus).
+- [x] technical-writing-doc: router "when to check" names "write the README". The skill now fires 2/2; guard,
+      because the README without it is as good (Opus passed both S- runs).
+- [x] writing-skills-test-first: a Final report paragraph quotes the description line. Proven.
+- [x] router-change-request: owner decision, a new flag is not settled by its name: ask one question. Router
+      intent line and change-request step 0 narrowed. Proven.
+- [ ] parallel-agents-split: still unproven. Three router changes (row example, "when to check" line, examples
+      paragraph) did not make the skill load: Skill 0x and Agent 0x in every run so far; the three findings are
+      right and found inline. Owner decision: list as known, or change the case (three tiny bugs may be too small
+      to justify subagents).
+- [ ] Guards (engineering-principles-pick, security-review-findings, verification-skill-encode, and now
+      helper-gate-justify, import-brief-review, technical-writing-doc): regression checks only; a separating
+      case can come later.
+- [ ] The router changed after the 12 earlier cases were measured (intent line, "when to check", two rows, the
+      examples paragraph). Their verdicts were measured on the earlier router text.
 
-Release check at the re-measure HEAD (2026-11-25, Claude Code 2.1.331): `bash tests/run.sh` PASS on all 10
+Release check after the fixes (2026-11-25, Claude Code 2.1.331, the commit with this line): `bash tests/run.sh` PASS on all 10
 test files; `scripts/validate-skills.sh skills` exit 0; `scripts/check-encoding.sh` exit 0; `claude plugin
 validate --strict .` "Validation passed"; `git grep -n 'superpowers:' -- skills` and the personal-details scan
 print nothing; router 150 lines; `scripts/package-planning-brief.sh` wrote `dist/planning-brief.zip` (5020

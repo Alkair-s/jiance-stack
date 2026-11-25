@@ -52,7 +52,8 @@ version number.
 ### 0. Intent check, before onboarding
 
 Before anything else, decide whether the request settles what you build. If it leaves open something that
-changes the result (which time zone a report date uses, a default, an edge case, who it is for), ask the
+changes the result (which time zone a report date uses, a default, an edge case, what a new flag or option
+does, prints or skips, who it is for), ask the
 owner the one question that matters most now, and stop until they answer. Do not onboard, load
 `jiance-stack:testing` or read the codebase first. You may take a short look at the file the request names and
 at the contract or doc that describes that behaviour, if there is one: if they settle the point, it is settled
@@ -202,6 +203,8 @@ Commit: <made: hash and message | to make: files + message>
 - About to edit a contract or a second module without the owner's OK on the plan.
 - Editing a README, CLAUDE.md or contract the change did not need.
 - "Fixed", "done" or "should pass" in a reply with no quoted output from this session.
+- A final reply without the step 9 report block, or with its Helper gate line left out: the block is the
+  owner's proof of the gate verdict and the test order.
 
 ## Common mistakes
 
