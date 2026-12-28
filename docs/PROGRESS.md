@@ -248,6 +248,9 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-12-28: **Author credit (owner's request, handle `Alkair-s`).** `planning-brief.zip` includes the repo's
+  `LICENSE` (test first: the new case failed before the script change); the README Credits name the author. In the
+  repo only: the published 0.3.0 zip is unchanged; both ship with the next version.
 - 2026-12-28: **Release preparation for 0.3.0.** Owner's order: the predicted-result rule, a cheap safety check on the
   final router, an eval for `setup-structure`, the list of gaps, then the release. The rule: one router line (150
   lines kept) and `change-request` step 9, whose "Expected when you run it:" instruction contradicted it. New case

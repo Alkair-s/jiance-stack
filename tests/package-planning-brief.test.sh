@@ -23,6 +23,8 @@ run_case "zip created" assert_exit 0 bash "$S" "$out"
 run_case "zip starts with PK" zip_starts_with_pk
 run_case "zip holds the skill" zip_has 'planning-brief/SKILL.md'
 run_case "zip holds the template" zip_has 'planning-brief/references/brief-template.md'
+zip_license_matches() { [ "$(unzip -p "$zip" planning-brief/LICENSE 2>/dev/null)" = "$(git show :LICENSE)" ]; }
+run_case "zip holds the repo's LICENSE" zip_license_matches
 run_case "nothing else (no skills/)" zip_lacks 'skills/'
 run_case "nothing else (no templates/)" zip_lacks 'templates/'
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `planning-brief.zip` now includes the license.
+- The README names the author and asks forks to keep `LICENSE` and `NOTICE`.
+
 ## 0.3.0 - 2026-12-28
 
 Stage 2: the new-project area and the rest of the general skills.

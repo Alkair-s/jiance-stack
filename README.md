@@ -58,8 +58,8 @@ jiance-stack GitHub Release, or build it from a clone of jiance-stack in Git Bas
 scripts/package-planning-brief.sh
 ```
 
-The script writes `dist/planning-brief.zip`, which holds only the `planning-brief` skill folder, taken from the
-git index. To upload it in claude.ai, turn on code execution and file creation under Settings > Capabilities, then
+The script writes `dist/planning-brief.zip`, which holds only the `planning-brief` skill folder and the license, taken
+from the git index. To upload it in claude.ai, turn on code execution and file creation under Settings > Capabilities, then
 open Plugins, choose Add > Upload plugin and pick the zip (on accounts that still show Customize: Customize >
 Skills > + > Create skill > Upload a skill). Start it in a chat with `/planning-brief`: it runs only when you
 invoke it, so asking for it in a plain message does not start it. Answer its questions, save the brief it writes
@@ -120,9 +120,13 @@ newest of each is used. A project can override roles with a `## Models` section 
 
 - Skills that spawn subagents say explicitly that invoking them is a request for subagents. Claude Code's own
   prompt otherwise discourages spawning, and the skill would stall.
-- `planning-brief` is a command for the owner, not a skill Claude starts by itself. The zip carries only that skill.
+- `planning-brief` is a command for the owner, not a skill Claude starts by itself. The zip carries only that skill
+  and the license.
 
 ## Credits
+
+jiance-stack is created and maintained by [Alkair-s](https://github.com/Alkair-s). If you fork it, please keep
+[LICENSE](LICENSE) and [NOTICE](NOTICE); a link back is appreciated.
 
 jiance-stack stands on the work of others, and we owe them a lot for the effort they put into it. Thank you.
 
