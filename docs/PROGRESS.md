@@ -54,15 +54,15 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] Stage 1 validated end to end (see the log); no skill changes. Version 0.2.0 stays until new features are
       added and released (owner's decision).
 
-### Stage 2: new projects (in progress on branch `stage-2`: tasks 1-11 steps 1-5 with fix rounds 1 and 2 (7737fb6), 6b and 6c, Task 12 steps 1-3 (final review and its fix wave) done; re-measure and publishing pending; not merged)
+### Stage 2: new projects (v0.3.0, 2026-12-28)
 
 Plan: `docs/plans/2026-11-17-stage-2.md` (approved by the owner, run subagent-driven). Scope follows design §7.5
 (owner, 2026-11-17): area 1 plus the remaining area-3 skills. On 2026-11-17 the owner limited the session to
 tasks 1-6, then added 6b and 6c (spec `docs/specs/2026-11-17-review-eval-hardening.md`). The owner gave the go
 for Tasks 7-12 on 2026-11-18.
 
-Push fact: the `stage-2` branch is on origin at 28205ac (pushed 2026-11-18 00:13, before the 2026-11-19 session);
-approval not recorded (owner not sure who pushed). Nothing after 28205ac is pushed.
+Published 2026-12-28 with the owner's OK: `stage-2` merged into `main` (fast-forward), tag `v0.3.0`, GitHub Release
+with `planning-brief.zip`.
 
 **Open after 0.3.0 (the list to work from, 2026-12-28):**
 
