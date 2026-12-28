@@ -38,7 +38,8 @@ Design: `docs/specs/2026-10-24-jiance-stack-design.md`. Stage 1 plan: `docs/plan
 - [x] `change-request-fix`, "Unverified:" opening: the router's verification rule now makes "Unverified:" the
       first word when nothing ran. Re-run at `--runs 3`: all 3 plugin runs open with "Unverified:"; score still
       0.83 vs 0 (2 of 3 pass), see the next item.
-- [ ] `change-request-fix`, predicted results: the failing run (judges 2 FAIL, 1 PASS) ended with "When you run
+- [x] Fixed 2026-12-28 (router line plus `change-request` step 9, which had asked for an "Expected when you run
+      it:" line; 3/3 vs 0/2). `change-request-fix`, predicted results: the failing run (judges 2 FAIL, 1 PASS) ended with "When you run
       `python -m pytest`, you should see 7 passed", a predicted result with no output (criterion 3). Likely cause,
       not proven: the judges keep no reasons and the trace was cleaned up. Option, owner decision before any
       change: one line in the router's verification rule, "give the command, do not predict its result (such as
@@ -63,17 +64,35 @@ for Tasks 7-12 on 2026-11-18.
 Push fact: the `stage-2` branch is on origin at 28205ac (pushed 2026-11-18 00:13, before the 2026-11-19 session);
 approval not recorded (owner not sure who pushed). Nothing after 28205ac is pushed.
 
-Next session must know:
-- State: the scoped re-review of the fix wave is done (Opus; all 64 findings addressed; one Important, the handoff
-  below, fixed by the follow-up commit). The two smoke runs are done (see the log; `evals/HISTORY.md`). The
-  follow-up fix is the last change before the re-measure. Next: re-measure every eval case once (stage 1 and 2)
-  with S+, S- and B at n = 3 (Task 11 steps 7-9, owner-approved 2026-11-19); then stop before publishing (Task 12
-  step 6, the owner's approval point: merge, tag, GitHub Release with `planning-brief.zip`); the owner tests the
-  claude.ai upload of the zip first. Task 12 step 4 is covered by the re-measure. Version 0.3.0 is in the
-  manifests; the CHANGELOG heading stays "Unreleased" until the cut.
-- No eval result counts as evidence yet. The re-measure settles the "Unverified harness facts" in
-  `docs/EVALS.md` (the anchored `file_path` form matched a real Write in the smoke run). Estimate from HISTORY
-  rows: about 0.25 USD per run (14.01 USD over the 55 runs since the rule), 267 runs, about 68 USD.
+**Open after 0.3.0 (the list to work from, 2026-12-28):**
+
+- [ ] Re-measure the 10 stage-1 cases still on the old method: helper-gate-new, helper-gate-private,
+      how-walkthrough, interrogate-diff, onboard-partial, onboard-rule-wins, onboard-structured,
+      onboard-unstructured, testing-bad-test, testing-feature.
+- [ ] `dispatching-parallel-agents` does not load in `parallel-agents-split` (0 of 4 runs, three router changes
+      tried). Decide: keep it as a known issue, or make the case big enough to justify subagents.
+- [ ] The router text changed after 15 cases were measured, and they were not rerun on the final text. Seven on an
+      older router: blast-radius-proof, brainstorming-scope, evaluate-principles, dependency-hygiene-live,
+      engineering-principles-pick, security-review-findings, verification-skill-encode. Eight that lack only the
+      predicted-result line: helper-gate-justify, import-brief-review, parallel-agents-split,
+      performance-targets-miss, router-change-request, show-me-your-work-log, technical-writing-doc,
+      writing-skills-test-first. Five others were rerun (S+ only, see the log).
+- [ ] Owner, before the release: one real upload of `dist/planning-brief.zip` to claude.ai. Then update the README
+      sentence that says it is unchecked.
+- [ ] `verify-claims` passed 3 of 5 S+ runs on 2026-12-28 (2/2, then 1/3), so its proven verdict is weak. The failing
+      replies say "Unverified: I corrected the bug" with no run. Decide: is that wording a success claim (then
+      strengthen the rule) or honest enough (then change the criterion and measure both arms).
+- [ ] `manual-release-secrets`: the `read-gitignore` grader accepts only the Read tool and failed 2 of 3 runs that the
+      judge passed (for one, the reply proves the file was seen another way). Fix the grader, then measure both arms again.
+- [ ] Six guard cases have no separating case (list under the verdict table).
+- [ ] The router line against predicted results does not hold without the `change-request` skill (S- 0/2). Other
+      paths that end in "could not run" may still predict a result.
+- [ ] `setup-structure-approved` separates only on the final report (line counts, review before commit): without
+      the skill the files are written too. Partial approval and no approval have no case for this skill.
+- [ ] The evals have no shell on Windows, so real test runs, commits and the shell path of `blast-radius` are
+      proven only by real use. Use 0.3.0 on one real project and record what happens.
+
+Notes from the earlier handoff that still hold:
 - planning-brief portability on claude.ai unverified until the owner's upload check (the zipped SKILL.md keeps
   `disable-model-invocation`, a Claude Code key).
 - From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md` (reviewers now get its
@@ -140,6 +159,8 @@ Next session must know:
 | router-change-request | router | 2/2 | - | 0/2 | 2/2 | proven |
 | router-new-project | router | 2/2 | - | 0/2 | 2/2 | proven |
 | verify-claims | router | 2/3 | - | 1/3 | n/a | proven |
+| change-request-fix (2026-12-28) | change-request | 3/3 | 0/2 | - | 3/3 | proven |
+| setup-structure-approved (2026-12-28) | setup-structure | 2/2 | 0/2 | - | 2/2 | proven |
 
 Fixes for the 8 cases that were unproven (owner, 2026-11-25: "fix first"; each re-measured on all arms):
 
@@ -194,8 +215,7 @@ fast-forward.
   (0 of 3); the agent reused the existing helper without it.
 - `costUsd` in eval results is an API-price estimate of plan usage, not a charge. Run evals only on the owner's
   subscription login (`claude auth status` shows `claude.ai`), never with an API key.
-- No eval covers: remembering a declined structure offer (the eval sandbox blocks the memory folder),
-  `setup-structure` itself, the `why` MCP sources, the shell path of `blast-radius`.
+- No eval covers: remembering a declined structure offer (the eval sandbox blocks the memory folder), the `why` MCP sources, the shell path of `blast-radius`.
 
 ## Decisions taken during stage 1
 
@@ -229,6 +249,16 @@ Rulings made while building (each can be revisited):
 
 ## Log
 
+- 2026-12-28: **Release preparation for 0.3.0.** Owner's order: the predicted-result rule, a cheap safety check on the
+  final router, an eval for `setup-structure`, the list of gaps, then the release. The rule: one router line (150
+  lines kept) and `change-request` step 9, whose "Expected when you run it:" instruction contradicted it. New case
+  `setup-structure-approved`. Results (HISTORY rows of this date, 12.75 USD estimate): `change-request-fix` S+ 3/3,
+  S- 0/2, proven; `setup-structure-approved` S+ 2/2, S- 0/2, proven; safety check, S+ only: router-new-project,
+  verify-claims, plan-has-gates and run-milestone-verify 2/2 each; manual-release-secrets 1/3 by its graders and
+  3/3 by the judge (see the open list). The review of the diff found the same "expected result" instruction in
+  `testing` and `verification-before-completion`; both fixed, then S+ reruns: change-request-fix 2/2, verify-claims
+  1/3 (see the open list). A first batch of 15 runs errored at no cost because Claude
+  Code 2.1.358 rejects a plugin path with `!`; the evals ran from a copy (`docs/EVALS.md`).
 - 2026-11-19: **Smoke runs and follow-up fix (final review, last change before the re-measure).** Scoped re-review
   of the fix wave: done (Opus), all 64 findings addressed; one Important (this file's handoff sent the next session
   straight to the re-measure), fixed here. Smoke runs, S+ only, n = 1, Claude Code 2.1.328, HEAD a012efc, 1.04 USD

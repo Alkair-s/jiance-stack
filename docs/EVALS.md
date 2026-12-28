@@ -258,6 +258,14 @@ Observed (case `show-me-your-work-log`, grader `log-written`, Claude Code 2.1.32
 path form `"file_path"[ ]*:[ ]*"[^"]*(...)` matched a real `Write` (the grader counted 1 call for the decisions
 log).
 
+Observed (Claude Code 2.1.358, 2026-12-28):
+
+- `claude plugin eval` refuses a plugin whose path contains one of `( ) [ ] { } * ? ! #` or a backslash: every run
+  ends with an error, cost 0 and score 0. Run the S+ arm from a copy of the working tree at a plain path (the S-
+  script already does).
+- `tool_used` counts attempted calls: with the skill removed, a `Skill` call that returned "Unknown skill" still
+  counted, so a `skill-fired` PASS in S- is not a load. Check the trace before reading it as one.
+
 ## Unverified harness facts
 
 Not yet settled; the re-measure settles each one it meets and moves the answer to the observed list above:

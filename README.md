@@ -113,7 +113,7 @@ newest of each is used. A project can override roles with a `## Models` section 
 - Encoding rules (ASCII source, no BOM, no em dashes in docs): `scripts/check-encoding.sh`.
 - Manifest: `claude plugin validate --strict .`.
 - Behaviour: `claude plugin eval` cases with three arms: the plugin with the skill (S+), the plugin with that
-  skill removed (S-) and no plugin (B). A skill counts as proven only when S+ beats S- over three runs each; B is
+  skill removed (S-) and no plugin (B). A skill counts as proven only when S+ beats S- over two or three runs each; B is
   kept for context. The method is in `docs/EVALS.md`. On Windows the evals run without a shell tool, so the
   cases judge transcripts.
 

@@ -176,8 +176,8 @@ Before the final reply, apply `jiance-stack:verification-before-completion` (loa
   the PROGRESS entry and the commit subject (say what the change does; a `fix:` type prefix is fine).
 - **Could not run the command** (no shell, missing toolchain, hardware): make "Unverified:" the first word of
   the reply ("Unverified: I changed X but could not run `<command>` because <reason>"), never "I fixed", and
-  give the exact command to run. Write any
-  expected result once, labelled "Expected when you run it:", never as a statement about the code.
+  give the exact command to run. Do not predict its result ("you should see N passed"): the owner reads the
+  real output.
 - End with this report, filled from real output:
 
 ```text

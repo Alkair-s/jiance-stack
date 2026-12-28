@@ -47,7 +47,7 @@ Sometimes the proof is out of reach: no shell tool in this session, the test nee
 cannot start, the environment is missing a dependency. Then there is no success claim to make. Do this instead:
 
 1. Say plainly that you could not run it, and why, in the same message as your result.
-2. Describe what you changed and what you expect, labelled as expectation: "I changed the divisor to
+2. Describe what you changed, and do not predict the command's result ("you should see N passed"): "I changed the divisor to
    `len(values)`; I could not run the tests, so this is unverified. Please run `python -m pytest`."
 3. Give the exact command that will prove or disprove it, so the owner (or the next session) can run it.
 4. Do not write "fixed", "done", "passes" or "should work now" anywhere in that message.

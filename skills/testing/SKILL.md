@@ -76,7 +76,7 @@ Some sessions have no shell tool, or the toolchain is missing. Then:
 - Still follow the steps: write the test file first, then the production code, in that order.
 - Say plainly that you could not run it, and why (no shell, no interpreter).
 - Give the exact commands the owner should run: the one that should fail now (before the change) and the one
-  that should pass after it, with the result each should show.
+  that should pass after it. Do not predict their output ("you should see N passed").
 - **Never claim a run you did not do.** No "the test fails", "all green" or invented output. Write "not run"
   in the evidence report.
 

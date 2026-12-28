@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-Planned as 0.3.0 (the manifests already say 0.3.0; the heading gets the version and date when the release is cut).
+## 0.3.0 - 2026-12-28
 
 Stage 2: the new-project area and the rest of the general skills.
 
@@ -24,6 +22,13 @@ Stage 2: the new-project area and the rest of the general skills.
 - The router sends a brief in the repo to `import-brief`, milestones to `run-milestone`, and lists the new skills.
 - Reviews follow one gates file and review packages include check output. Eval cases compare the plugin with
   and without each skill.
+- When a command could not be run, the skills tell the agent to give the command and not to predict its result.
+
+### Known issues
+
+- `dispatching-parallel-agents` did not load by itself in its eval case: Claude solved three small unrelated
+  failures inline. Ask for the skill by name when you want subagents.
+- Ten stage-1 eval cases were last measured with the older method. The full list of gaps is in `docs/PROGRESS.md`.
 
 ## 0.2.0 - 2026-11-17
 
