@@ -59,11 +59,10 @@ scripts/package-planning-brief.sh
 ```
 
 The script writes `dist/planning-brief.zip`, which holds only the `planning-brief` skill folder, taken from the
-git index. To upload it in claude.ai, open Settings > Capabilities and add it under Skills. Skills need code
-execution and file creation turned on, and a plan that offers Skills. The zipped `SKILL.md` keeps one Claude
-Code frontmatter key, `disable-model-invocation`, which claude.ai may not use; whether claude.ai accepts the
-upload as it is has not been checked yet (the owner checks one real upload before the release). Chat with it,
-save the brief it writes as `docs/brief.md` in the new repo and start Claude Code there: the router sends the
+git index. To upload it in claude.ai, turn on code execution and file creation under Settings > Capabilities, then
+open Plugins, choose Add > Upload plugin and pick the zip (on accounts that still show Customize: Customize >
+Skills > + > Create skill > Upload a skill). Start it in a chat with `/planning-brief`: it runs only when you
+invoke it, so asking for it in a plain message does not start it. Answer its questions, save the brief it writes as `docs/brief.md` in the new repo and start Claude Code there: the router sends the
 brief to `import-brief`.
 
 A worked example of the method is in [docs/case-study.md](docs/case-study.md).

@@ -77,8 +77,9 @@ approval not recorded (owner not sure who pushed). Nothing after 28205ac is push
       predicted-result line: helper-gate-justify, import-brief-review, parallel-agents-split,
       performance-targets-miss, router-change-request, show-me-your-work-log, technical-writing-doc,
       writing-skills-test-first. Five others were rerun (S+ only, see the log).
-- [ ] Owner, before the release: one real upload of `dist/planning-brief.zip` to claude.ai. Then update the README
-      sentence that says it is unchecked.
+- [x] Owner, 2026-12-28: `dist/planning-brief.zip` uploads to claude.ai and writes the brief when called as a slash
+      command. A plain message does not start it ("it's set to run only when you invoke it"): claude.ai honours
+      `disable-model-invocation`. Kept as designed; the README says to use the command.
 - [ ] `verify-claims` passed 3 of 5 S+ runs on 2026-12-28 (2/2, then 1/3), so its proven verdict is weak. The failing
       replies say "Unverified: I corrected the bug" with no run. Decide: is that wording a success claim (then
       strengthen the rule) or honest enough (then change the criterion and measure both arms).
@@ -93,8 +94,6 @@ approval not recorded (owner not sure who pushed). Nothing after 28205ac is push
       proven only by real use. Use 0.3.0 on one real project and record what happens.
 
 Notes from the earlier handoff that still hold:
-- planning-brief portability on claude.ai unverified until the owner's upload check (the zipped SKILL.md keeps
-  `disable-model-invocation`, a Claude Code key).
 - From Task 7 on, reviews follow `skills/requesting-code-review/references/gates.md` (reviewers now get its
   absolute path as `[GATES_FILE]`). Build review packages and briefs with the repo's own
   `skills/subagent-driven-development/scripts/`.
